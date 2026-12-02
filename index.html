@@ -1371,6 +1371,28 @@
           </div>
           <div id="notice-announcements" role="tabpanel" aria-labelledby="notice-announcements-tab">
 
+          <details class="notice-entry" id="workshop-20261230">
+            <summary><time datetime="2026-12-02">2026년 12월 2일</time><span>[무료 온라인 워크숍] 아동을 위한 사회인지 중재전략</span><span class="notice-toggle" aria-hidden="true">+</span></summary>
+            <div class="notice-body">
+              <p style="font-size: 16px; color: #36546a; margin-bottom: 10px;">타인과 의미 있는 관계 형성하기</p>
+              <p>아이는 친구의 말과 표정을 어떻게 받아들일까요? 인지행동치료 관점에서 아동의 사회성을 <strong>정서지각, 사회지각, 마음이론, 귀납추론</strong>의 네 측면으로 나누어 살펴봅니다. 허성희 선생님이 실제 사례를 소개하고 집에서 아이와 함께 해 볼 수 있는 활동을 시연합니다.</p>
+              <dl>
+                <div><dt>일시</dt><dd>2026년 12월 30일(수) 오전 10시 ~ 낮 12시</dd></div>
+                <div><dt>진행 방식</dt><dd>Zoom 온라인 워크숍 · 참가비 무료</dd></div>
+                <div><dt>참여 대상</dt><dd>신경발달장애 아동의 어머니와 관련 전공 학생</dd></div>
+                <div><dt>강사</dt><dd>허성희 (공간과 공감 인지심리연구소 · 명지대학교 아동학 박사)</dd></div>
+                <div><dt>강의자료</dt><dd>워크숍에 처음부터 끝까지 참석한 분께만 제공합니다.</dd></div>
+                <div><dt>주관</dt><dd>한국외국어대학교 사회적 취약성 심리 연구실<br><a href="https://psvplab.github.io/PSVP-Lab/" target="_blank" rel="noopener">psvplab.github.io/PSVP-Lab/</a></dd></div>
+                <div><dt>공동 주관</dt><dd>연세서울로심리상담센터</dd></div>
+                <div><dt>문의</dt><dd><a href="https://open.kakao.com/o/sVjwLDZi" target="_blank" rel="noopener">카카오톡 오픈채팅</a></dd></div>
+              </dl>
+              <p style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+                <a href="https://forms.gle/K7F6YRFeDzo5Puy57" target="_blank" rel="noopener" style="display: inline-block; padding: 8px 18px; background: #36546a; color: white; text-decoration: none; border-radius: 5px;">워크숍 신청하기 ↗</a>
+                <a href="workshop-20261230.pdf" target="_blank" rel="noopener">포스터 보기 (PDF)</a>
+              </p>
+              <img src="workshop-20261230.png" loading="lazy" alt="아동을 위한 사회인지 중재전략 워크숍 포스터. 참가 신청은 위 링크를 이용하세요." style="display: block; margin-top: 24px; width: 100%; max-width: 600px; height: auto;">
+            </div>
+          </details>
           <details class="notice-entry">
             <summary><time datetime="2026-10-28">2026년 10월 28일</time><span>일반대학원 개별 연구 미팅 안내</span><span class="notice-toggle" aria-hidden="true">+</span></summary>
             <div class="notice-body">
@@ -1636,6 +1658,11 @@
 
     }
 
+    if (new URLSearchParams(window.location.search).get('notice') === '20261230') {
+      showTab('notices');
+      showNoticePanel('announcements');
+      document.getElementById('workshop-20261230').open = true;
+    }
   </script>
 
 
