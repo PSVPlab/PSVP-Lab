@@ -834,34 +834,14 @@ nav.site-nav {
   .counsel-process { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
 
-/* Keep Korean words intact while justifying prose within its section or column. */
-.tab-content :where(
-  p, dd, .dot-list li, .pub-list li, .counsel-facts li,
-  .study-key li > :last-child, .prof-detail li.plain, .prof-detail li > span:last-child
-) {
-  text-align: justify;
-  text-justify: inter-word;
-  word-break: keep-all;
-  line-break: strict;
-  overflow-wrap: break-word;
-  hyphens: manual;
-  text-wrap: pretty;
-}
-/* Wrap at the clause boundary and align the words within each line. */
-.tab-content .counsel-lead {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: .25em;
-  inline-size: fit-content;
-  max-inline-size: 100%;
-}
-.counsel-lead > span {
-  flex: 1 1 max-content;
-  min-inline-size: 0;
-  text-align-last: justify;
-  text-wrap: balance;
-}
-.tab-content .reading-phrase { white-space: nowrap; }
+/* Let text flow naturally at every screen size. */
+.tab-content :where(p, dd, li, h1, h2, h3, h4) {text-align:start;text-align-last:auto;text-justify:auto;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap;hyphens:manual;}
+.tab-content .counsel-lead {display:block;inline-size:auto;max-inline-size:100%;}
+.counsel-lead > span, .tab-content .reading-phrase {display:inline;white-space:normal;text-align-last:auto;text-wrap:wrap;}
+.tab-content .counsel-process li p {max-inline-size:none;text-wrap:wrap;text-align:center;}
+@media(max-width:680px){.lab-interior .member-grid.degree-row{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:400px){.site-nav .nav-primary{flex-wrap:wrap;gap:0;padding-top:12px;}.site-nav .nav-groups{width:100%;justify-content:space-between;}.site-nav .nav-groups a{min-height:44px;}}
+
   </style>
 </head>
 <body>
@@ -896,7 +876,7 @@ nav.site-nav {
           <header class="landing-hero">
             <div class="landing-hero-content">
               <p class="landing-affiliation">한국외국어대학교 <span aria-hidden="true">/</span> 상담심리전공</p>
-              <h1>사회적 취약성<br>심리 연구실</h1>
+              <h1>사회적 취약성 심리 연구실</h1>
               <p class="landing-english" lang="en">Psychology of Social Vulnerability Lab</p>
               <p class="landing-intro">사람들이 일상에서 겪는 심리적 어려움을 관계와 사회적 환경 속에서 살펴보고, 적응과 회복을 도울 방법을 연구합니다.</p>
               <a class="landing-hero-link" href="#lab-people">연구실 구성원 <span aria-hidden="true">→</span></a>
@@ -1500,7 +1480,7 @@ nav.site-nav {
           <div class="counsel-intro">
             <p class="counsel-crumb">상담</p>
             <h1>상담문의</h1>
-            <p class="counsel-lead"><span>상담 실습생이 직접 무료 상담을 진행하고,</span> <span>지도교수와 수퍼바이저가 함께 지도합니다.</span></p>
+            <p class="counsel-lead">상담 실습생이 직접 무료 상담을 진행하고, 지도교수와 수퍼바이저가 함께 지도합니다.</p>
             <a class="counsel-jump" href="#counsel-inquiry-title">상담 문의서 작성하기 <span aria-hidden="true">↓</span></a>
           </div>
         </header>
@@ -1519,7 +1499,7 @@ nav.site-nav {
               </div>
               <div>
                 <dt>상담 장소</dt>
-                <dd>한국외국어대학교 사회적 취약성 심리 연구실 또는 <span class="reading-phrase">서울역 근방 상담센터</span></dd>
+                <dd>한국외국어대학교 사회적 취약성 심리 연구실 또는 서울역 근방 상담센터</dd>
               </div>
             </dl>
           </section>
@@ -1529,7 +1509,7 @@ nav.site-nav {
             <ol class="counsel-process" role="list">
               <li>
                 <h3>사례 논의</h3>
-                <p>실습생과 지도교수, 수퍼바이저<span class="reading-phrase">(한국상담심리학회</span> 상담심리사 1급)가 함께 상담받는 분의 상황을 살펴봅니다.</p>
+                <p>실습생과 지도교수, 수퍼바이저(한국상담심리학회 상담심리사 1급)가 함께 상담받는 분의 상황을 살펴봅니다.</p>
               </li>
               <li>
                 <h3>상담 계획 수립</h3>
