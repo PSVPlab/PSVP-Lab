@@ -5,570 +5,203 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>PSVP Lab | 사회적 취약성 심리 연구실</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap"
-    rel="stylesheet"
-  >
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&amp;display=swap">
   <style>
-    body {
-      font-family: 'Nanum Gothic', sans-serif;
-    }
+:root {
+  --page-space: clamp(40px, 5vw, 80px);
+  --page-padding: clamp(22px, 4vw, 72px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Nanum Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  line-height: 1.5;
+  color: #283f43;
+}
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+[hidden], .tab-content:not(.active) { display: none !important; }
+.tab-content { scroll-margin-top: 124px; }
+:focus-visible { outline: 2px solid #24685e; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tab-content.active { animation: panel-in .25s ease-out; }
+  @keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
+}
 
-    .tab-content {
-      display: none;
-    }
+.workshop-heading {
+  background: #174b4b;
+  color: #fff;
+  word-break: keep-all;
+}
+.workshop-heading > div { width: var(--chrome-width); margin-inline: auto; padding-block: clamp(24px, 3vw, 37px); }
+.workshop-heading p { margin: 0 0 6px; color: #d5ebe3; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.workshop-heading h1 { margin: 0; color: #fff; font-size: clamp(34px, 3.8vw, 46px); font-weight: 800; letter-spacing: -.045em; line-height: 1.25; }
+.program-page { padding-block: clamp(32px, 4vw, 56px) clamp(54px, 7vw, 92px); color: #304a48; word-break: keep-all; overflow-wrap: anywhere; }
+.program-page > section + section { margin-top: clamp(40px, 5vw, 68px); }
+.program-page > section > h2, .workshop-research-heading {
+  margin: 0 0 20px; padding-bottom: 12px; border-bottom: 2px solid #224d49;
+}
+.program-page > section > h2, .workshop-research-heading h2 {
+  color: #203f40; font-size: clamp(20px, 2vw, 25px); font-weight: 700; letter-spacing: -.03em; line-height: 1.5;
+  scroll-margin-top: 135px;
+}
+.workshop-research-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.workshop-research-heading h2 { margin: 0; }
+.workshop-research-heading a { color: #235f56; font-weight: 700; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.program-page > section > p { margin: 0; font-size: 15px; line-height: 1.85; }
+.workshop-topics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(12px, 1.7vw, 22px); margin: 0; padding: 0; list-style: none; }
+.workshop-topics > li {
+  display: flex; flex-direction: column; align-items: flex-start; padding: clamp(17px, 2vw, 25px);
+  border-top: 3px solid #336d61; border-radius: 6px; background: #eff5f1;
+}
+.workshop-topics h3 { margin: 0; color: #214740; font-size: clamp(16px, 1.5vw, 19px); font-weight: 700; letter-spacing: -.03em; line-height: 1.5; }
+.workshop-topics p { margin: 9px 0 14px; color: #3e5550; font-size: 14px; line-height: 1.8; }
+.workshop-topics .map-keywords { margin: auto 0 0; padding-top: 9px; border-top: 1px solid #ccdad3; color: #48635a; font-size: 12px; line-height: 1.7; }
+@media (max-width: 760px) {
+  .workshop-topics { grid-template-columns: 1fr; }
+  .workshop-topics p { margin: 6px 0 10px; }
+}
 
-    .tab-content.active {
-      display: block;
-    }
+.workshop-announcement {
+  display: grid;
+  grid-template-columns: minmax(15rem, .75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 56px);
+  scroll-margin-top: 9rem;
+}
+.workshop-poster-frame {
+  display: grid;
+  justify-items: center;
+  padding: clamp(10px, 1.2vw, 16px);
+  border: 1px solid #d5e2dc;
+  border-radius: 8px;
+  background: #eef4f0;
+}
+.workshop-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 6px 18px -9px #20463c70;
+}
+.workshop-information { min-width: 0; color: #334c4b; }
+.workshop-information h3 {
+  margin: 10px 0 4px;
+  color: #183e41;
+  font-size: clamp(23px, 2.35vw, 32px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -.04em;
+}
+.workshop-information .workshop-deadline {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid #bbd2c7;
+  border-radius: 4px;
+  background: #eaf3ed;
+  color: #235b4d;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.workshop-subtitle { margin: 0; font-size: 16px; color: #506965; }
+.workshop-description { margin: 15px 0 0; font-size: 15px; line-height: 1.85; }
+.workshop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin: 17px 0 21px; }
+.workshop-announcement a { color: #205e58; text-decoration: underline; text-underline-offset: .18em; }
+.workshop-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.workshop-actions .workshop-register {
+  padding: 8px 18px; border-radius: 5px; background: #205e58;
+  color: #fff; font-weight: 700; text-decoration: none;
+}
+.workshop-actions .workshop-register:hover { background: #143f3c; }
+.workshop-facts { margin: 0; border-block: 1px solid #c7d8d1; }
+.workshop-facts > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 16px; padding: 9px 0; font-size: 14px; line-height: 1.6; }
+.workshop-facts > div + div { border-top: 1px solid #e0e9e3; }
+.workshop-facts dt { color: #385b59; font-weight: 700; }
+.workshop-facts dd { margin: 0; }
+@media (max-width: 760px) {
+  .workshop-announcement { grid-template-columns: 1fr; gap: 22px; }
+  .workshop-poster-frame { justify-self: start; width: min(100%, 365px); }
+  .workshop-facts > div { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 12px; }
+}
 
-    .hufs-blue {
-      color: #003366;
-    }
+/* 여성심리 워크샵의 대상화 이론 도식 */
+.objectification-theory {
+  --path-ink: #175951;
+  --path-text: #203f43;
+  --study-ink: #884525;
+  --theory-line: #ceded8;
+}
+#eating-workshops .objectification-theory .theory-lead {
+  max-width: 58em;
+  margin: 0 0 10px;
+  color: #435954;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.objectification-theory .theory-figure {
+  margin: 23px 0;
+  padding: clamp(12px, 2.2vw, 26px);
+  border: 1px solid var(--theory-line);
+  border-radius: 12px;
+  background: #fbfdfb;
+}
+.theory-figure svg {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  margin-inline: auto;
+  font-family: inherit;
+}
+.theory-figure .fig-box rect { fill: #eef5f1; stroke: var(--path-ink); stroke-width: 1.5; }
+.theory-figure .fig-group { fill: #fff; stroke: #9fbab0; stroke-width: 1.5; }
+.theory-figure .fig-group-label { font-size: 15px; font-weight: 700; fill: var(--path-ink); }
+.theory-figure .fig-arrow line { stroke: var(--path-ink); stroke-width: 2; }
+.theory-figure .fig-title { font-size: 17px; font-weight: 700; fill: var(--path-text); }
+.theory-figure .fig-title-sm { font-size: 15px; }
+.theory-figure .fig-sub, .theory-figure .fig-legend { font-size: 13px; fill: #4b635e; }
+.theory-figure .fig-study-line { fill: none; stroke: var(--study-ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.theory-figure .fig-study-title { font-size: 15px; font-weight: 700; fill: var(--study-ink); }
+.theory-figure .fig-study-sub { font-size: 13px; fill: var(--study-ink); }
+.theory-figure .theory-mobile { display: none; }
+.objectification-theory .study-heading {
+  margin: 26px 0 10px;
+  color: var(--path-text);
+  font-weight: 700;
+  font-size: 18px;
+}
+.objectification-theory .study-key { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--theory-line); }
+.objectification-theory .study-key li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--theory-line);
+  color: #415750;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.objectification-theory .study-key .mark { color: var(--study-ink); font-weight: 700; }
+#eating-workshops .objectification-theory .theory-ref { color: #526361; font-size: 13px; line-height: 1.7; margin: 15px 0 0; }
+@media (max-width: 900px) {
+  .theory-figure svg { display: none; }
+  .theory-figure .theory-mobile { display: block; }
+  .theory-mobile .theory-caption { margin: 0 0 16px; color: var(--path-text); font-size: 16px; font-weight: 700; }
+  .theory-mobile ol { list-style: none; margin: 0; padding: 0; }
+  .theory-mobile li { position: relative; padding: 0 0 20px 21px; border-left: 2px solid #9db9b0; margin-left: 5px; }
+  .theory-mobile li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .theory-mobile li::before { content: ""; position: absolute; left: -5px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--path-ink); }
+  .theory-mobile strong { display: block; color: var(--path-ink); font-size: 15px; line-height: 1.2; }
+  .theory-mobile p { margin: 5px 0 0; color: #455a54; font-size: 14px; line-height: 1.6; }
+  .theory-mobile .theory-note { padding-left: 9px; border-left: 2px dashed var(--study-ink); color: var(--study-ink); font-size: 13px; }
+}
 
-    .hufs-bg {
-      background-color: #003366;
-    }
-
-    .nav-active {
-      border-bottom: 2px solid #003366;
-      color: #003366;
-      font-weight: bold;
-    }
-
-    .fade-in {
-      animation: fadeIn 0.4s ease-in;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    .publication-item {
-      padding-left: 2em;
-      text-indent: -2em;
-      line-height: 1.6;
-      margin-bottom: 0.8rem;
-      font-size: 0.95rem;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .news-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .news-photo { margin: 0; min-width: 0; }
-    .news-photo button { display: block; width: 100%; overflow: hidden; border-radius: 0.75rem; background: #e8edf2; cursor: zoom-in; }
-    .news-photo img { width: 100%; height: 280px; object-fit: contain; }
-    .news-photo figcaption { color: #64748b; font-size: 12px; margin-top: 0.6rem; }
-    .rotate-photo { transform: rotate(180deg); }
-    #photo-viewer { padding: 1rem; border: 0; border-radius: 1rem; background: #111827; color: white; max-width: 94vw; max-height: 94vh; }
-    #photo-viewer::backdrop { background: rgb(0 0 0 / 80%); }
-    #viewer-image { max-width: 86vw; max-height: 75vh; object-fit: contain; margin: auto; }
-    #photo-viewer button { display: block; margin-left: auto; padding: 0.4rem 0.8rem; }
-    #viewer-caption { font-size: 13px; padding-top: 0.8rem; }
-    @media (max-width: 640px) { .news-gallery { grid-template-columns: 1fr; } .news-photo img { height: auto; max-height: 420px; } }
-    .news-year-tabs { display: flex; gap: 0.4rem; overflow-x: auto; margin-bottom: 1.75rem; padding: 3px 3px 0.5rem; }
-    .news-year-tabs button { flex-shrink: 0; min-width: 54px; border: 1px solid #cbd5d9; border-radius: 3px; padding: 6px 12px; font-size: 12px; line-height: 1.5; color: #647582; background: transparent; transition: background-color 150ms, color 150ms; }
-    .news-year-tabs button[aria-selected="true"] { color: #fff; background: #36546a; border-color: #36546a; }
-    .news-year-tabs button:focus-visible { outline: 2px solid #003366; outline-offset: 3px; }
-
-    /* A quiet, text-led home page. */
-    body:has(#main.active) { background: #e8ecee !important; }
-    body:has(#main.active) > div { background: transparent; }
-    body:has(#main.active) nav { background: #f1f3f2; box-shadow: none; border-bottom: 1px solid #e5e9ee; }
-    body:has(#main.active) .rounded-xl.shadow-md { box-shadow: none; border-color: transparent; border-radius: 0; background: #f4f3ef; }
-    .home-page { max-width: 1120px; margin: 0 auto; padding: 84px 56px 72px; color: #25364a; }
-    .home-intro { background: #e3eaec; margin: -84px -56px 0; padding: 72px 56px 1px; border-top: 3px solid #6e8795; }
-    body:has(#main.active) footer { background: #e9edeb; }
-    .home-section { margin-top: 36px; }
-    @media (max-width: 640px) {
-      .home-intro { margin: -48px -22px 0; padding: 44px 22px 1px; }
-    }
-    .home-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; color: #65758a; margin-bottom: 28px; }
-    .home-intro h1 { font-family: 'Nanum Gothic', sans-serif; font-size: clamp(34px, 4.8vw, 60px); font-weight: 400; line-height: 1.16; letter-spacing: -0.035em; color: #173653; }
-    .home-title-dot { color: #94a6b8; }
-    .home-korean { font-size: 14px; color: #6a7887; margin-top: 20px; }
-    .home-lead { max-width: 640px; font-size: 18px; line-height: 1.85; margin-top: 34px; color: #435267; }
-    .home-affiliation { font-size: 11px; line-height: 1.8; color: #7c8794; margin: 22px 0 66px; }
-    .home-section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; padding-top: 36px; border-top: 1px solid #dce2e8; }
-    .home-section-label h2 { font-size: 14px; font-weight: 600; color: #173653; }
-    .home-section-label > p { font-size: 11px; color: #84909d; margin-top: 8px; }
-    .home-research-row { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; padding: 0 0 25px; margin-bottom: 25px; border-bottom: 1px solid #edf0f3; }
-    .home-index { font-size: 10px; color: #8b99a8; padding-top: 5px; }
-    .home-research-row h3 { font-size: 16px; font-weight: 500; margin-bottom: 10px; color: #253c55; }
-    .home-research-row p, .home-contact p { font-size: 13px; line-height: 1.9; color: #627082; }
-    .home-text-link { color: #173653; font-size: 12px; padding: 2px 0 7px; border-bottom: 1px solid #aab8c7; }
-    .home-text-link span { margin-left: 16px; }
-    .home-text-link:focus-visible, .home-email:focus-visible { outline: 2px solid #003366; outline-offset: 5px; }
-    .home-contact { margin-top: 54px; }
-    .home-email { display: inline-block; font-size: 19px; color: #173653; margin-bottom: 14px; }
-    .home-email:hover { text-decoration: underline; }
-    .home-contact .home-admissions { margin-top: 18px; font-size: 12px; color: #7c8794; }
-    @media (max-width: 640px) {
-      .home-page { padding: 48px 22px; }
-      .home-eyebrow { font-size: 9px; letter-spacing: 0.12em; }
-      .home-lead { font-size: 16px; margin-top: 28px; }
-      .home-affiliation { margin-bottom: 44px; }
-      .home-section { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
-      .home-research-row h3 { font-size: 15px; }
-      .home-contact { margin-top: 40px; }
-    }
-
-    /* Shared academic palette and restrained page layout. */
-    body { background: #e8ecee !important; }
-    body > div { background: transparent !important; }
-    nav { background: #f1f3f2 !important; box-shadow: none !important; border-bottom: 1px solid #dce2e8; }
-    .rounded-xl.shadow-md { box-shadow: none !important; border-color: transparent !important; border-radius: 0 !important; background: #f4f3ef !important; }
-    footer { background: #e9edeb !important; }
-    .home-intro { position: relative; }
-    .home-line-art { position: absolute; right: 34px; bottom: 60px; width: 220px; height: auto; opacity: 0.7; pointer-events: none; }
-    .home-intro .home-lead, .home-intro .home-affiliation { max-width: calc(100% - 235px); }
-    #profile > main, #research > main, #news > main { max-width: 1120px; padding: 64px 56px 72px; color: #435267; }
-    #profile h2, #research h2, #news h2 { font-family: 'Nanum Gothic', sans-serif; font-weight: 400; font-size: 40px; color: #173653; letter-spacing: -0.025em; margin-bottom: 30px; padding-bottom: 26px; border-bottom: 1px solid #cfd9df; }
-    #profile h3, #research h3, #news h3 { color: #173653; font-weight: 500; }
-    #profile h3 > span, #research h3 > span { display: none; }
-    #profile h4 { font-weight: 500; color: #36546a; }
-    #profile .publication-item, #research .publication-item { font-size: 14px; line-height: 1.9; margin-bottom: 20px; color: #435267; }
-    #research li { font-weight: 400; line-height: 1.9; padding-bottom: 12px; }
-    #funded-research-projects > div { border-radius: 2px; border-color: #d3dde0; background: #e7edef; padding: 28px; }
-    #news article { padding-bottom: 36px; }
-    #news article > p { line-height: 1.9; }
-    #news .news-photo button { border-radius: 3px; background: #e1e7e7; }
-    .people-tabs { display: flex; gap: 28px; margin: 0 0 40px; border-bottom: 1px solid #dce2e8; }
-    .people-tabs button { padding: 0 0 12px; font-size: 13px; color: #7c8794; border-bottom: 2px solid transparent; }
-    .people-tabs button[aria-selected="true"] { color: #173653; border-bottom-color: #6e8795; }
-    .people-tabs button:focus-visible { outline: 2px solid #6e8795; outline-offset: 4px; }
-    #people-alumni > section { margin-top: 0; border-top: 0; padding-top: 0; }
-    #people-current > section:first-of-type { margin-bottom: 40px; }
-    #people-current section.mb-20 { margin-bottom: 36px; }
-    #people-current > section.mt-20 { margin-top: 40px; }
-    [hidden] { display: none !important; }
-    @media (max-width: 900px) {
-      .home-line-art { width: 150px; right: 28px; bottom: 70px; }
-      .home-intro .home-lead, .home-intro .home-affiliation { max-width: calc(100% - 150px); }
-    }
-    @media (max-width: 640px) {
-      .home-line-art { position: static; float: right; width: 90px; margin: -10px -8px 4px 12px; }
-      .home-intro h1 { clear: both; }
-      .home-intro .home-lead, .home-intro .home-affiliation { max-width: 100%; }
-      #profile > main, #research > main, #news > main { padding: 40px 22px 48px; }
-      #profile h2, #research h2, #news h2 { font-size: 32px; }
-      #funded-research-projects > div { padding: 20px; }
-    }
-
-    /* Compact member directory and expandable academic history. */
-    .academic-profile { margin-top: 22px; border-top: 1px solid #dce2e8; }
-    .academic-profile summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; padding: 14px 0; font-size: 12px; color: #36546a; }
-    .academic-profile summary::-webkit-details-marker { display: none; }
-    .academic-profile summary:focus-visible { outline: 2px solid #6e8795; outline-offset: 4px; }
-    .academic-profile .profile-open { display: none; }
-    .academic-profile[open] .profile-open { display: inline; }
-    .academic-profile[open] .profile-closed { display: none; }
-    .profile-toggle { font-size: 19px; font-weight: 300; transition: transform 150ms; }
-    .academic-profile[open] .profile-toggle { transform: rotate(45deg); }
-    .academic-profile > div { padding: 12px 0 24px; margin-top: 0; }
-    #people-current .academic-profile h4 { font-size: 12px; margin-bottom: 12px; }
-    #people-current .academic-profile section { margin-bottom: 26px; }
-    #people-current .academic-profile section:last-child { margin-bottom: 0; }
-    #people-current > section:first-child > div > p:first-child { font-family: 'Nanum Gothic', sans-serif; font-size: 23px; font-weight: 400; margin-bottom: 12px; }
-    #people-current > section:first-child > div > p:nth-child(2) { font-size: 12px; line-height: 1.85; font-style: normal; color: #75818c; }
-    #people-current > section > h3, #people-alumni h3 { font-size: 14px; margin-bottom: 24px; }
-    #people-current > section:nth-of-type(2) h4 { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: #7c8794; margin-bottom: 12px; }
-    #people-current .student-row { display: grid; grid-template-columns: minmax(165px, 0.85fr) minmax(0, 1.65fr); gap: 24px; padding: 17px 0; margin: 0; border-bottom: 1px solid #e0e5e7; align-items: baseline; }
-    #people-current .student-row > p:first-child { font-size: 13px; font-weight: 500; margin: 0; color: #36546a; line-height: 1.7; }
-    #people-current .student-row > p:nth-child(2) { font-size: 11px; font-style: normal; line-height: 1.8; color: #7a8591; margin: 0; }
-    #people-alumni section > div { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid #e0e5e7; }
-    #people-alumni section > div > p:first-child { font-size: 13px; font-weight: 500; color: #36546a; }
-    #people-alumni section > div > p:nth-child(2) { font-size: 11px; font-style: normal; color: #7a8591; }
-    #people-alumni section > div > p:nth-child(3) { font-size: 12px; line-height: 1.85; color: #627082; }
-    @media (max-width: 640px) {
-      #people-current .student-row { grid-template-columns: 1fr; gap: 5px; padding: 15px 0; }
-    }
-
-    #people-current .student-directory { margin-top: 38px; border-top: 1px solid #dce2e8; padding-top: 30px; }
-    #people-current .student-directory > h3 { margin-bottom: 30px; }
-    #people-current .student-school { margin-bottom: 36px; }
-    #people-current .student-school h4 { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #36546a; margin-bottom: 18px; }
-    .degree-group { margin: 18px 0 24px; }
-    .degree-group h5 { font-size: 11px; font-weight: 400; color: #84909b; margin-bottom: 8px; }
-    .member-name-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
-    .member-name-grid li { padding: 13px 0; border-bottom: 1px solid #e0e5e7; font-size: 13px; font-weight: 400; line-height: 1.7; color: #435a6e; overflow-wrap: anywhere; }
-    @media (max-width: 850px) { .member-name-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } }
-    @media (max-width: 420px) { .member-name-grid { grid-template-columns: 1fr; } }
-
-    #people-current .student-school { margin-bottom: 40px; }
-    #people-current .student-school h4 { font-family: 'Nanum Gothic', sans-serif; font-size: 19px; font-weight: 400; margin-bottom: 18px; color: #36546a; }
-    .member-name-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-    .member-name-grid li { padding: 16px 0; border-bottom-color: #e0e5e5; font-size: 13px; }
-    .graduate-roster li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-    .degree-label { flex-shrink: 0; font-size: 10px; letter-spacing: 0.025em; color: #83919b; }
-    @media (max-width: 640px) { .member-name-grid { grid-template-columns: 1fr; } }
-
-    .graduate-roster { grid-template-columns: 1fr; }
-    .graduate-roster li { justify-content: flex-start; gap: 22px; }
-    .graduate-roster .degree-label { width: 110px; font-size: 11px; }
-    @media (max-width: 420px) { .graduate-roster li { gap: 12px; } .graduate-roster .degree-label { width: 100px; } }
-
-    #people-current .member-name-grid { grid-template-columns: 1fr; }
-    #people-current .member-name-grid > li { display: block; padding: 0; }
-    .student-listing, .student-profile summary { display: flex; align-items: baseline; gap: 18px; padding: 17px 0; cursor: pointer; list-style: none; }
-    .student-listing { cursor: default; }
-    .student-profile summary::-webkit-details-marker { display: none; }
-    .student-name { font-size: 13px; color: #435a6e; }
-    .student-degree { font-size: 11px; color: #83919b; }
-    .student-expand { margin-left: auto; flex-shrink: 0; color: #7c919e; font-size: 18px; line-height: 1; transition: transform 150ms; }
-    .student-profile[open] .student-expand { transform: rotate(45deg); }
-    .student-profile summary:focus-visible { outline: 2px solid #6e8795; outline-offset: 3px; }
-    .student-profile summary:hover .student-name { color: #173653; }
-    .student-bio { padding: 0 24px 20px 0; max-width: 680px; }
-    .student-bio p { font-size: 12px; line-height: 1.85; color: #7a8591; }
-    @media (max-width: 640px) {
-      .student-listing, .student-profile summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; }
-      .student-degree { grid-column: 1; grid-row: 2; }
-      .student-expand { grid-column: 2; grid-row: 1; }
-    }
-    .school-specialization { display: block; margin-top: 7px; font-family: 'Nanum Gothic', sans-serif; font-size: 11px; font-weight: 400; line-height: 1.8; color: #7a8591; }
-
-    .notices-page { max-width: 1120px; margin: auto; padding: 64px 56px 72px; color: #435267; }
-    .notices-page h2 { font-family: 'Nanum Gothic', sans-serif; font-size: 40px; color: #173653; letter-spacing: -0.025em; padding-bottom: 26px; border-bottom: 1px solid #cfd9df; margin-bottom: 22px; }
-    .notices-intro { font-size: 13px; color: #7a8591; margin-bottom: 32px; }
-    .notice-entry { border-top: 1px solid #dce2e8; border-bottom: 1px solid #dce2e8; }
-    .notice-entry summary { display: flex; align-items: baseline; gap: 24px; padding: 20px 0; cursor: pointer; list-style: none; color: #36546a; font-size: 14px; }
-    .notice-entry summary::-webkit-details-marker { display: none; }
-    .notice-entry time { font-size: 11px; color: #83919b; }
-    .notice-toggle { margin-left: auto; font-size: 19px; }
-    .notice-entry[open] .notice-toggle { transform: rotate(45deg); }
-    .notice-entry summary:focus-visible { outline: 2px solid #6e8795; outline-offset: 3px; }
-    .notice-body { max-width: 750px; padding: 4px 0 28px; font-size: 13px; line-height: 1.9; }
-    .notice-body dl { margin: 24px 0; padding: 20px; background: #e7edef; }
-    .notice-body dl > div { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 18px; margin: 10px 0; }
-    .notice-body dt { color: #36546a; font-weight: 500; }
-    .notice-body a { text-decoration: underline; }
-    @media (max-width: 640px) {
-      .notices-page { padding: 40px 22px 48px; }
-      .notices-page h2 { font-size: 32px; }
-      .notice-entry summary { flex-wrap: wrap; gap: 8px 16px; }
-      .notice-entry time { width: 100%; }
-      .notice-body dl > div { grid-template-columns: 1fr; gap: 2px; }
-      nav > div { flex-wrap: wrap; row-gap: 12px; }
-      nav > div > div:last-child { max-width: 100%; overflow-x: auto; padding-bottom: 4px; }
-    }
-
-    /* Large, quiet background illustration behind the home introduction. */
-    .home-intro { position: relative; overflow: hidden; isolation: isolate; }
-    .home-intro > :not(.home-line-art) { position: relative; z-index: 1; }
-    .home-intro .home-line-art { position: absolute; float: none; z-index: 0; width: 780px; max-width: none; height: auto; right: -190px; top: -25px; bottom: auto; margin: 0; opacity: 0.32; pointer-events: none; mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.2) 24%, #000 62%); -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.2) 24%, #000 62%); }
-    .home-intro .home-lead { max-width: 640px; }
-    .home-intro .home-affiliation { max-width: 680px; }
-    @media (max-width: 640px) {
-      .home-intro .home-line-art { width: 570px; right: -270px; top: 10px; opacity: 0.24; }
-      .home-intro .home-lead, .home-intro .home-affiliation { max-width: 100%; }
-    }
-
-    .thesis-guidance-steps { list-style: decimal; padding-left: 22px; margin: 28px 0; }
-    .thesis-guidance-steps li { padding-left: 6px; margin-bottom: 24px; }
-    .thesis-guidance-steps li::marker { color: #83919b; font-size: 12px; }
-    .thesis-guidance-steps h3, .thesis-contact-note h3 { font-size: 13px; font-weight: 500; color: #36546a; margin-bottom: 7px; }
-    .thesis-contact-note { padding: 20px; background: #e7edef; }
-    .thesis-contact-note p + p { margin-top: 12px; }
-    .notice-entry + .notice-entry { border-top: 0; }
-
-    .project-update { font-size: 12px; line-height: 1.8; color: #7a8591; margin-bottom: 26px; }
-    .project-record { padding: 26px 0; border-top: 1px solid #dce2e8; }
-    .project-record header { display: flex; align-items: baseline; gap: 16px; justify-content: space-between; }
-    .project-record h3 { font-size: 15px; font-weight: 500; color: #36546a; }
-    .project-record header > span { font-size: 11px; color: #7a8591; flex-shrink: 0; }
-    .project-full-title { font-size: 12px; color: #7a8591; line-height: 1.8; margin: 10px 0 18px; }
-    .project-record dl > div { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 16px; font-size: 12px; line-height: 1.9; margin: 7px 0; }
-    .project-record dt { color: #83919b; }
-    @media (max-width: 640px) { .project-record dl > div { grid-template-columns: 1fr; gap: 0; } }
-
-    .project-disclosure { padding: 0; }
-    .project-disclosure summary { display: flex; align-items: baseline; gap: 22px; padding: 20px 0; cursor: pointer; list-style: none; font-size: 13px; line-height: 1.9; color: #36546a; }
-    .project-disclosure summary::-webkit-details-marker { display: none; }
-    .project-expand { margin-left: auto; flex-shrink: 0; font-size: 18px; color: #83919b; transition: transform 150ms; }
-    .project-disclosure[open] .project-expand { transform: rotate(45deg); }
-    .project-disclosure summary:focus-visible { outline: 2px solid #6e8795; outline-offset: 3px; }
-    .project-detail { padding: 0 24px 24px 0; }
-    .project-status { font-size: 11px; color: #83919b; margin-bottom: 16px; }
-
-    #notice-projects { max-width: 900px; }
-    #notice-projects .project-update { margin-bottom: 20px; font-size: 11px; color: #8a969e; }
-    #notice-projects .project-record { border: 1px solid #dce3e4; border-radius: 5px; margin-bottom: 12px; background: rgba(255,255,255,.28); overflow: hidden; transition: background-color 160ms, border-color 160ms; }
-    #notice-projects .project-record:hover { background: rgba(255,255,255,.52); border-color: #bdccd2; }
-    #notice-projects .project-record[open] { background: #edf1f0; border-color: #bdccd2; }
-    #notice-projects .project-disclosure summary { padding: 21px 24px; align-items: center; gap: 22px; }
-    .project-number { font-family: 'Nanum Gothic', sans-serif; font-size: 21px; color: #a2b1b7; font-weight: 400; min-width: 24px; }
-    .project-heading { display: flex; flex-direction: column; gap: 3px; }
-    .project-kind { font-size: 10px; color: #84939c; letter-spacing: .035em; }
-    .project-short-title { font-size: 14px; font-weight: 500; color: #36546a; }
-    #notice-projects .project-expand { font-size: 19px; font-weight: 300; }
-    #notice-projects .project-detail { padding: 0 24px 24px 70px; }
-    .project-official-title { font-size: 12px; line-height: 1.9; color: #647784; margin: 0 0 14px; padding-top: 17px; border-top: 1px solid #d6dfe1; }
-    #notice-projects .project-status { display: inline-block; padding: 2px 8px; background: #dfe8e5; color: #648077; border-radius: 3px; font-size: 10px; margin-bottom: 12px; }
-    #notice-projects .project-record dl > div { grid-template-columns: 110px minmax(0,1fr); margin: 9px 0; }
-    @media (max-width: 640px) {
-      #notice-projects .project-disclosure summary { padding: 18px 16px; gap: 14px; }
-      .project-short-title { font-size: 13px; }
-      #notice-projects .project-detail { padding: 0 16px 20px; }
-      #notice-projects .project-record dl > div { grid-template-columns: 1fr; gap: 1px; }
-    }
-
-    /* One fluid layout width for navigation, hero, and every page. */
-    :root { --site-width: 1440px; --site-gutter: clamp(16px, 3vw, 48px); --page-padding: clamp(22px, 4vw, 72px); --page-space: clamp(40px, 5vw, 80px); }
-    *, *::before, *::after { box-sizing: border-box; }
-    .site-shell { width: min(var(--site-width), calc(100% - var(--site-gutter) * 2)); margin: 0 auto; padding: 16px 0 48px; }
-    nav > div { width: min(var(--site-width), calc(100% - var(--site-gutter) * 2)) !important; margin: 0 auto; gap: 20px; }
-    nav > div > div:last-child { min-width: 0; }
-    .home-page { width: 100%; max-width: none; padding: 0 var(--page-padding) var(--page-space); }
-    .home-intro { margin: 0 calc(-1 * var(--page-padding)); padding: var(--page-space) var(--page-padding) 1px; }
-    .home-intro h1 { font-size: clamp(32px, 4.2vw, 66px); line-height: 1.15; overflow-wrap: break-word; }
-    .home-intro .home-lead { max-width: 39em; font-size: clamp(15px, 1.35vw, 20px); margin-top: clamp(24px, 2.5vw, 38px); }
-    .home-intro .home-affiliation { max-width: 62em; margin-bottom: clamp(36px, 4vw, 64px); }
-    .home-intro .home-line-art { width: clamp(430px, 64vw, 1000px); right: -16%; top: 50%; transform: translateY(-50%); bottom: auto; }
-    .home-section { grid-template-columns: minmax(150px, 22%) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: clamp(32px, 3vw, 48px); }
-    #profile > main, #research > main, #news > main, .notices-page { width: 100%; max-width: none; margin: 0; padding: var(--page-space) var(--page-padding); }
-    #notice-projects { max-width: none; }
-    #profile h2, #research h2, #news h2, .notices-page h2 { font-size: clamp(30px, 3vw, 44px); }
-    .news-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .news-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
-    .site-shell footer { padding-left: var(--page-padding); padding-right: var(--page-padding); }
-    @media (max-width: 900px) {
-      .home-section { grid-template-columns: 160px minmax(0,1fr); }
-      .home-intro .home-line-art { right: -28%; opacity: .25; }
-    }
-    @media (max-width: 640px) {
-      .site-shell { padding-top: 10px; }
-      nav > div { flex-wrap: wrap; row-gap: 10px; }
-      nav > div > div:last-child { width: 100%; justify-content: space-between; gap: 12px; overflow-x: auto; }
-      .home-section { grid-template-columns: 1fr; gap: 22px; }
-      .home-intro .home-line-art { width: 520px; right: -300px; top: 50%; opacity: .2; }
-      .home-intro .home-lead, .home-intro .home-affiliation { max-width: 100%; }
-      .home-eyebrow { line-height: 1.8; }
-      .news-gallery { grid-template-columns: 1fr; }
-      .news-photo img { max-height: none; }
-      .publication-item { overflow-wrap: anywhere; }
-    }
-
-    body, button, input, textarea, select { font-family: 'Nanum Gothic', sans-serif; }
-    .home-intro h1 { font-family: 'Nanum Gothic', sans-serif; font-weight: 700; letter-spacing: -0.045em; font-size: clamp(30px, 3.8vw, 58px); line-height: 1.3; }
-    #profile h2, #research h2, #news h2, .notices-page h2 { font-family: 'Nanum Gothic', sans-serif; font-weight: 700; }
-    #people-current .student-school h4 { font-family: 'Nanum Gothic', sans-serif; font-size: 16px; font-weight: 700; }
-    #people-current > section:first-child > div > p:first-child { font-family: 'Nanum Gothic', sans-serif; font-weight: 700; }
-    .home-research-row h3 { font-weight: 800; }
-    .student-name { font-weight: 700; }
-    #people-alumni section > div > p:first-child { font-weight: 700; }
-    #people-current .student-school h4, #people-alumni section > h4 { font-weight: 800; }
-    .school-specialization { font-weight: 400; }
-    .site-nav {background:#fcfcfa;position:sticky;top:0;z-index:50;border-bottom:1px solid #cbd9d9;color:#293f46;}
-    .site-nav .nav-primary,.site-nav .nav-secondary {width:min(var(--site-width), calc(100% - var(--site-gutter)*2))!important;margin:auto;padding-left:var(--page-padding);padding-right:var(--page-padding)}
-    .nav-primary {min-height:72px;display:flex;align-items:center;justify-content:space-between}
-    .lab-brand {font-size:24px;font-weight:800;letter-spacing:-1px;color:#173e52;white-space:nowrap;text-decoration:none;}
-    .lab-brand span {font-weight:400;}
-    .site-nav .nav-groups,.site-nav .nav-subgroup {display:flex;align-items:center;gap:clamp(16px,3vw,48px);}
-    .site-nav .nav-groups a {padding:24px 0 20px;border-bottom:3px solid transparent;font-size:15px;font-weight:700;color:#536368;text-decoration:none;}
-    .site-nav .nav-groups a[aria-current] {color:#1d5753;border-color:#28716a;}
-    .site-nav .nav-secondary {border-top:1px solid #e3e9e6;}
-    .site-nav .nav-subgroup {min-height:43px;gap:25px;justify-content:flex-end;}
-    .site-nav .nav-subgroup a {display:inline-flex;align-items:center;min-height:43px;text-decoration:none;color:#475f68;font-size:13px;}
-    .site-nav .nav-subgroup a[aria-current] {color:#164f4c;font-weight:800;text-decoration:underline;text-underline-offset:5px;}
-    .site-nav a:focus-visible,.program-page a:focus-visible {outline:2px solid #227d76;outline-offset:3px;}
-    .program-page {padding:var(--page-space) var(--page-padding);color:#30454b;word-break:keep-all;overflow-wrap:anywhere;}
-    .program-page h1 {font-weight:800;letter-spacing:-.055em;color:#123e46;font-size:clamp(27px,3.2vw,46px);line-height:1.3;margin:0 0 17px;}
-    .program-intro {max-width:740px;color:#52686c;font-size:clamp(15px,1.2vw,18px);line-height:1.85;margin:0;}
-    .program-page section {margin-top:40px;max-width:1060px;}
-    .program-page h2 {color:#224b50;font-size:clamp(19px,2vw,24px);line-height:1.5;letter-spacing:-.035em;font-weight:700;margin:0 0 14px;}
-    .program-page section > p {font-size:15px;line-height:1.85;}
-    .program-page .notice-entry summary {align-items:center;gap:18px;font-size:16px;font-weight:700;padding:18px 6px;}
-    .program-page .notice-entry time {color:#48676b;font-size:13px;min-width:132px;font-weight:400;}
-    .program-page .notice-body {font-size:15px;}
-    #eating-workshops .program-page > section:first-child, #neuro-workshops .program-page > section:first-child {margin-top:0;}
-    #eating-board-heading, #neuro-board-heading, .program-page .map-heading {
-      color:#254b4d; font-size:18px; font-weight:700; letter-spacing:-.025em;
-      line-height:1.5; margin:0 0 12px;
-    }
-    #neuro-workshops .program-page, #eating-workshops .program-page {max-width:1080px;margin:0 auto;}
-    #eating-workshops section > p {font-size:14px;}
-    .research-map {
-      --paper:#f8faf7; --wire:#9aafa7; --arm:46px; --lead:24px; --hub:132px;
-      display:grid; grid-template-columns:var(--hub) minmax(0,340px); align-items:center; justify-content:center;
-      max-width:800px; padding:24px clamp(18px,5vw,72px); margin:0;
-      background:linear-gradient(120deg,#edf4ef 0%,var(--paper) 55%,#faf9f4 100%);
-      border:1px solid #d7e2da; border-radius:16px;
-    }
-    .research-map figcaption {
-      position:relative; z-index:1; display:grid; place-items:center; text-align:center;
-      width:var(--hub); height:var(--hub); border-radius:50%; background:#234d49; color:white;
-      box-shadow:0 0 0 5px #eff4ed,0 0 0 6px #b8cbc0;
-      font-size:15px; font-weight:700; line-height:1.55; letter-spacing:-.025em;
-    }
-    .research-map figcaption span span {display:block;}
-    .research-map ul {
-      display:grid; grid-auto-rows:1fr; list-style:none; margin:0;
-      padding:0 0 0 calc(var(--arm) + var(--lead));
-    }
-    .research-map li {
-      --ink:#34715e; position:relative; display:flex; flex-direction:column;
-      justify-content:center; padding:10px 0 10px 20px; min-height:64px;
-    }
-    .research-map li:nth-child(2) {--ink:#586f8e;}
-    .research-map li:nth-child(3) {--ink:#986a48;}
-    .research-map li::before {
-      content:""; position:absolute; z-index:1; left:-4px; top:calc(50% - 4px);
-      width:8px; height:8px; border-radius:50%; background:var(--ink);
-      box-shadow:0 0 0 3px var(--paper),0 0 0 4px color-mix(in srgb,var(--ink) 45%,var(--paper));
-    }
-    .research-map li::after {content:"";position:absolute;right:100%;width:var(--arm);pointer-events:none;}
-    .research-map li:first-child::after {
-      top:50%; height:100%; border-top:1px solid var(--wire); border-left:1px solid var(--wire); border-top-left-radius:18px;
-    }
-    .research-map li:nth-child(2)::after {top:50%;width:calc(var(--arm) + var(--lead));border-top:1px solid var(--wire);}
-    .research-map li:last-child::after {
-      bottom:50%; height:100%; border-bottom:1px solid var(--wire); border-left:1px solid var(--wire); border-bottom-left-radius:18px;
-    }
-    .research-map h3 {font-size:15px;line-height:1.45;letter-spacing:-.02em;font-weight:700;color:#233f43;margin:0 0 3px;}
-    .research-map p {font-size:13px;line-height:1.65;color:#4b605f;margin:0;}
-    .contact-line a,.counsel-details a {text-decoration:underline;text-underline-offset:3px;}
-    .program-link {display:inline-flex;color:#fff;background:#205e58;border-radius:5px;padding:11px 20px;margin-top:15px;font-size:15px;font-weight:700;text-decoration:none;}
-    .program-link:hover {background:#134d48;}
-    .counsel-details {max-width:840px;padding:24px 28px;margin:28px 0 8px;background:#ebf2ef;border-left:3px solid #668e83;border-radius:3px;}
-    .counsel-details > div {display:grid;grid-template-columns:120px 1fr;gap:18px;padding:7px 0;font-size:15px;line-height:1.75;}
-    .counsel-details dt{font-weight:700;color:#335e5a;}
-    .contact-line {font-size:14px;line-height:1.85;color:#46615d;margin-top:20px;}
-    .site-nav [hidden],.tab-content[hidden] {display:none!important;}
-    @media(max-width:760px){
-      .site-nav .nav-primary {display:flex;min-height:52px;flex-wrap:nowrap;gap:14px;}
-      .site-nav .nav-primary,.site-nav .nav-secondary {box-sizing:border-box;width:100%!important;padding-left:16px;padding-right:16px;}
-      .lab-brand {font-size:18px;}
-      .site-nav .nav-groups {width:auto;justify-content:flex-end;gap:clamp(12px,3.5vw,22px);padding:0;}
-      .site-nav .nav-groups a {display:inline-flex;align-items:center;min-height:48px;padding:2px 0 0;font-size:13px;white-space:nowrap;}
-      .site-nav .nav-subgroup {justify-content:flex-end;width:100%;gap:22px;padding:0;min-height:44px;}
-      .site-nav .nav-subgroup a {min-height:44px;}
-      .program-page section {margin-top:28px;}
-      .program-page .notice-entry summary {display:grid;grid-template-columns:1fr auto;gap:4px 12px;}
-      .program-page .notice-entry time{grid-column:1/-1;}
-      .counsel-details > div {grid-template-columns:1fr;gap:4px;}
-      .counsel-details {padding:14px 19px;}
-    }
-    @media (max-width:580px) {
-      #neuro-workshops .program-page, #eating-workshops .program-page {padding-left:16px;padding-right:16px;}
-      .research-map {display:block;padding:18px 18px 16px;}
-      .research-map figcaption {
-        width:max-content;max-width:100%;height:auto;display:inline-block;padding:6px 14px;
-        border-radius:24px;font-size:13px;box-shadow:0 0 0 2px var(--paper),0 0 0 3px #b8cbc0;
-      }
-      .research-map figcaption span span {display:inline;}
-      .research-map ul {margin-left:13px;padding:5px 0 0 18px;}
-      .research-map li {min-height:55px;padding:9px 0 9px 15px;}
-      .research-map li::after {right:100%!important;left:auto;width:18px!important;}
-      .research-map li:first-child::after,.research-map li:nth-child(2)::after,.research-map li:last-child::after {
-        top:auto;bottom:50%;height:100%;border:0;border-bottom:1px solid var(--wire);
-        border-left:1px solid var(--wire);border-radius:0 0 0 7px;
-      }
-      .research-map li:first-child::after {height:calc(50% + 5px);}
-      .research-map h3 {font-size:14px;}
-    }
-
-    .counsel-audiences { margin: 0; padding-left: 1.25em; list-style: disc; }
-    .counsel-audiences li + li { margin-top: .3em; }
-    .counsel-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 0; margin: 0; list-style: none; }
-    .counsel-flow li { position: relative; padding: 17px 18px; border: 1px solid #c6d9d4; border-radius: 6px; background: #f8faf9; }
-    .counsel-flow li:last-child { background: #eaf2ee; }
-    .counsel-flow li + li::before, .counsel-flow li + li::after { content: ""; position: absolute; color: #5d827b; }
-    .counsel-flow li + li::before { top: 50%; left: -26px; width: 18px; border-top: 1.5px solid; }
-    .counsel-flow li + li::after { top: calc(50% - 3px); left: -15px; width: 7px; height: 7px; border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg); }
-    .counsel-flow h3 { margin: 0 0 6px; color: #224b50; font-weight: 700; font-size: 16px; }
-    .counsel-flow p { margin: 0; font-size: 14px; line-height: 1.75; }
-    .counsel-forms { max-width: 840px; margin-top: 16px; border-top: 1px solid #bed2cd; }
-    .counsel-form { border-bottom: 1px solid #bed2cd; }
-    .counsel-form summary { display: list-item; padding: 15px 3px; color: #24574f; font-weight: 700; cursor: pointer; }
-    .counsel-form summary:focus-visible { outline: 2px solid #227d76; outline-offset: 2px; }
-    .counsel-form p { margin: 0 0 15px; font-size: 14px; }
-    .counsel-form a { color: #205e58; text-decoration: underline; text-underline-offset: 3px; }
-    .counsel-form iframe { display: block; width: 100%; height: min(820px, 75vh); min-height: 340px; margin: 0 0 15px; border: 1px solid #d8e4de; }
-    @media (max-width: 720px) {
-      .counsel-flow { grid-template-columns: 1fr; gap: 24px; }
-      .counsel-flow li + li::before { left: 26px; top: -21px; width: 0; height: 15px; border-top: 0; border-left: 1.5px solid; }
-      .counsel-flow li + li::after { left: 23.5px; top: -14px; transform: rotate(135deg); }
-    }
-
-    .workshop-announcement {
-      max-width: 800px;
-      color: #33474b;
-      scroll-margin-top: 9rem;
-    }
-    .workshop-poster-frame {
-      display: grid;
-      justify-items: center;
-      padding: clamp(8px, 1.7vw, 20px);
-      background: #f1f4ef;
-      border: 1px solid #dae3dc;
-      border-radius: 14px;
-    }
-    .workshop-poster {
-      display: block;
-      width: 100%;
-      max-width: 26rem;
-      height: auto;
-      border: 1px solid #d4dfdb;
-      background-color: white;
-      box-shadow: 0 3px 12px #203c3621;
-    }
-    .workshop-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem 1.1rem;
-      margin: 0.8rem 0 1.6rem;
-    }
-    .workshop-announcement a {
-      color: #205e58;
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-    }
-    .workshop-actions a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      font-size: 0.91rem;
-    }
-    .workshop-actions .workshop-register {
-      padding: 0.6rem 1rem;
-      border-radius: 5px;
-      background: #205e58;
-      color: #fff;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .workshop-actions .workshop-register:hover { background: #164944; }
-    .program-page .workshop-announcement h2 { margin: 0; font-size: 18px; }
-    .workshop-announcement p { margin: 0.8rem 0; line-height: 1.75; font-size: 14px; }
-    .workshop-announcement .workshop-subtitle { margin: 0.2rem 0 0.8rem; color: #4a6265; }
-    .workshop-facts { margin: 1.2rem 0 0; }
-    .workshop-facts > div {
-      display: grid;
-      grid-template-columns: 10rem minmax(0, 1fr);
-      gap: 1rem;
-      padding: 0.65rem 0;
-      border-top: 1px solid #d7e2de;
-      font-size: 14px;
-      line-height: 1.55;
-    }
-    .workshop-facts dt { color: #385b59; font-weight: 700; }
-    .workshop-facts dd { margin: 0; }
-    @media (max-width: 560px) {
-      .workshop-facts > div { grid-template-columns: 1fr; gap: 0.15rem; }
-    }
-
-    .landing-page {
+.landing-page {
       --landing-navy: #173f4d;
       --landing-teal: #245e58;
       --landing-ink: #203a42;
@@ -860,27 +493,323 @@ nav.site-nav {
   .site-nav .nav-groups { gap: 9px; }
 }
 
+.lab-interior {
+  --lab-teal: #174b4b;
+  --lab-strong: #164b45;
+  --lab-link: #195c53;
+  --lab-accent: #876632;
+  --lab-ink: #192f31;
+  --lab-copy: #364d4c;
+  --lab-muted: #536967;
+  --lab-rule: #d7e2de;
+  --lab-soft: #f2f6f3;
+  --lab-radius: 10px;
+  color: var(--lab-copy);
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.lab-interior .wrap { width: var(--chrome-width, min(1180px, calc(100% - 40px))); margin-inline: auto; }
+.lab-interior :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; }
+.lab-interior ul, .lab-interior ol { padding: 0; list-style: none; }
+.lab-interior button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.lab-interior :focus-visible { outline: 2px solid var(--lab-link); outline-offset: 3px; }
+.lab-interior .tabs, .lab-interior .year-tabs { padding: 4px; margin-inline: -4px; }
+.lab-interior .project-link { margin-top: 18px; }
+.lab-interior #notice-20261028 { scroll-margin-top: 140px; }
+
+.lab-interior .more-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--lab-link); text-decoration: none; }
+.lab-interior .more-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lab-interior .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #e6f0ea; color: var(--lab-strong); font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.lab-interior .card { background: #fff; border: 1px solid var(--lab-rule); border-radius: var(--lab-radius); padding: clamp(22px, 2.4vw, 32px); }
+
+/* 하위 페이지 머리 */
+.lab-interior .page-head { background: var(--lab-teal); color: #fff; }
+.lab-interior .page-head .wrap { padding: clamp(24px, 3vw, 37px) 0; }
+.lab-interior .crumb { font-size: 13px; font-weight: 500; color: #cbe0d9; }
+.lab-interior .page-head h1 { margin-top: 8px; font-size: clamp(34px, 3.8vw, 46px); font-weight: 800; line-height: 1.25; letter-spacing: -.035em; }
+.lab-interior .page-head p.lead { max-width: 46em; margin-top: 14px; font-size: clamp(15px, 1.25vw, 17px); color: #e5f2ed; }
+.lab-interior .page-body { padding: clamp(40px, 5vw, 72px) 0 clamp(64px, 7vw, 104px); }
+.lab-interior .block + .block { margin-top: clamp(48px, 5vw, 72px); }
+.lab-interior .block-title { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--lab-ink); font-size: 22px; font-weight: 700; letter-spacing: -.025em; color: var(--lab-ink); }
+.lab-interior .sub-title { margin: 32px 0 14px; font-size: 16px; font-weight: 700; color: var(--lab-strong); }
+.lab-interior .sub-title small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--lab-muted); }
+
+/* 탭 */
+.lab-interior .tabs { display: flex; gap: 8px; margin-bottom: clamp(28px, 3vw, 44px); overflow-x: auto; }
+.lab-interior .tabs button { flex: none; min-height: 42px; padding: 0 20px; border: 1px solid var(--lab-rule); border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--lab-muted); transition: background .15s, color .15s, border-color .15s; }
+.lab-interior .tabs button:hover { color: var(--lab-teal); border-color: #abc7bc; }
+.lab-interior .tabs button[aria-selected="true"] { background: var(--lab-teal); border-color: var(--lab-teal); color: #fff; }
+
+/* 접히는 항목 */
+.lab-interior .acc-list { border-top: 1px solid var(--lab-rule); }
+.lab-interior .acc { border-bottom: 1px solid var(--lab-rule); }
+.lab-interior .acc summary { display: flex; align-items: center; gap: 20px; padding: 20px 4px; cursor: pointer; list-style: none; font-size: 17px; font-weight: 600; color: var(--lab-ink); }
+.lab-interior .acc summary::-webkit-details-marker { display: none; }
+.lab-interior .acc summary:hover { color: var(--lab-link); }
+.lab-interior .acc summary time { flex: none; width: 124px; font-size: 14px; font-weight: 400; color: var(--lab-muted); }
+.lab-interior .acc .plus { margin-left: auto; flex: none; font-size: 22px; font-weight: 300; line-height: 1; color: var(--lab-muted); transition: transform .15s; }
+.lab-interior .acc[open] .plus { transform: rotate(45deg); }
+.lab-interior .acc-body { max-width: 820px; padding: 4px 4px 30px; font-size: 15px; line-height: 1.85; }
+.lab-interior .acc-body a, .lab-interior .facts a { color: var(--lab-link); text-decoration: underline; text-underline-offset: 3px; }
+.lab-interior .acc-body > p + p { margin-top: 14px; }
+.lab-interior .facts { margin: 22px 0; padding: 8px 24px; border-radius: var(--lab-radius); background: var(--lab-soft); }
+.lab-interior .facts > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; padding: 13px 0; border-top: 1px solid var(--lab-rule); font-size: 15px; }
+.lab-interior .facts > div:first-child { border-top: 0; }
+.lab-interior .facts dt { font-weight: 700; color: var(--lab-strong); }
+.lab-interior .facts ul { padding-left: 1.2em; list-style: disc; }
+.lab-interior .steps { margin: 26px 0; counter-reset: step; }
+.lab-interior .steps li { position: relative; padding: 0 0 26px 46px; counter-increment: step; }
+.lab-interior .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--lab-teal); color: #fff; font-size: 13px; font-weight: 700; line-height: 28px; text-align: center; }
+.lab-interior .steps li::after { content: ""; position: absolute; left: 13.5px; top: 34px; bottom: 6px; border-left: 1px solid var(--lab-rule); }
+.lab-interior .steps li:last-child::after { display: none; }
+.lab-interior .steps h3 { font-size: 16px; font-weight: 700; color: var(--lab-ink); }
+.lab-interior .steps p { margin-top: 6px; }
+.lab-interior .note-box { padding: 22px 24px; border-left: 3px solid var(--lab-teal); border-radius: 0 var(--lab-radius) var(--lab-radius) 0; background: var(--lab-soft); }
+.lab-interior .note-box h3 { font-size: 16px; font-weight: 700; color: var(--lab-ink); }
+.lab-interior .note-box p { margin-top: 8px; }
+
+/* 구성원 */
+.lab-interior .prof-card { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; overflow: hidden; }
+.lab-interior .prof-top { padding: clamp(24px, 3vw, 38px); }
+.lab-interior .prof-top .role { font-size: 13px; font-weight: 700; color: var(--lab-accent); letter-spacing: .04em; }
+.lab-interior .prof-top h3 { margin-top: 6px; font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: var(--lab-ink); }
+.lab-interior .prof-top h3 small { margin-left: 10px; font-size: 15px; font-weight: 400; color: var(--lab-muted); letter-spacing: 0; }
+.lab-interior .prof-top p { margin-top: 10px; font-size: 15px; }
+.lab-interior .prof-top a { color: var(--lab-link); }
+.lab-interior .prof-more { border-top: 1px solid var(--lab-rule); background: var(--lab-soft); }
+.lab-interior .prof-more summary { display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(24px, 3vw, 38px); cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--lab-strong); }
+.lab-interior .prof-more summary::-webkit-details-marker { display: none; }
+.lab-interior .prof-more .when-open { display: none; }
+.lab-interior .prof-more[open] .when-open { display: inline; }
+.lab-interior .prof-more[open] .when-closed { display: none; }
+.lab-interior .prof-more .plus { font-size: 20px; font-weight: 300; transition: transform .15s; }
+.lab-interior .prof-more[open] .plus { transform: rotate(45deg); }
+.lab-interior .prof-detail { padding: 4px clamp(24px, 3vw, 38px) 30px; }
+.lab-interior .prof-detail section { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 20px 0; border-top: 1px solid var(--lab-rule); }
+.lab-interior .prof-detail section:first-child { border-top: 0; }
+.lab-interior .prof-detail h4 { padding-top: 5px; font-size: 15px; font-weight: 700; color: var(--lab-ink); }
+.lab-interior .prof-detail li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 5px 0; font-size: 15px; line-height: 1.7; }
+.lab-interior .prof-detail li.plain { display: block; }
+.lab-interior .prof-detail li span:first-child { color: var(--lab-muted); font-variant-numeric: tabular-nums; }
+.lab-interior .member-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lab-interior .member { padding: 20px 22px; border: 1px solid var(--lab-rule); border-radius: var(--lab-radius); background: #fff; }
+.lab-interior .member-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lab-interior .member h4 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: var(--lab-ink); }
+.lab-interior .member .en { display: block; margin-top: 2px; font-size: 13px; color: var(--lab-muted); }
+.lab-interior .member .bio { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--lab-rule); font-size: 14px; line-height: 1.75; }
+.lab-interior .alumni-list { border-top: 1px solid var(--lab-rule); }
+.lab-interior .alumni-list li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 28px; padding: 22px 4px; border-bottom: 1px solid var(--lab-rule); }
+.lab-interior .alumni-list h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--lab-ink); }
+.lab-interior .alumni-list .en { display: block; font-size: 13px; font-weight: 400; color: var(--lab-muted); }
+.lab-interior .alumni-list .degree { font-size: 13px; color: var(--lab-muted); }
+.lab-interior .alumni-list .thesis { margin-top: 4px; font-size: 15px; }
+
+/* 실적물 */
+.lab-interior .dot-list li { position: relative; padding: 13px 4px 13px 22px; border-bottom: 1px solid var(--lab-rule); font-size: 15px; }
+.lab-interior .dot-list li::before { content: ""; position: absolute; left: 4px; top: 25px; width: 6px; height: 6px; border-radius: 50%; background: var(--lab-accent); }
+.lab-interior .grant h3 { font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--lab-ink); }
+.lab-interior .grant .facts { margin: 18px 0 0; padding: 0; background: none; }
+.lab-interior .pub-list { border-top: 1px solid var(--lab-rule); }
+.lab-interior .pub-list li { padding: 16px 4px; border-bottom: 1px solid var(--lab-rule); font-size: 15px; line-height: 1.75; }
+.lab-interior .pub-list strong { font-weight: 700; color: var(--lab-ink); }
+.lab-interior .pub-list a { color: var(--lab-link); text-decoration: underline; text-underline-offset: 3px; }
+.lab-interior .pub-period { margin-bottom: 12px; font-size: 13px; color: var(--lab-muted); }
+
+/* 연구 진행 현황 */
+.lab-interior .project-update { margin-bottom: 16px; font-size: 13px; color: var(--lab-muted); }
+.lab-interior .project-record { margin-bottom: 12px; border: 1px solid var(--lab-rule); border-radius: var(--lab-radius); background: #fff; transition: border-color .15s; }
+.lab-interior .project-record:hover, .lab-interior .project-record[open] { border-color: #abc7bc; }
+.lab-interior .project-record summary { display: flex; align-items: center; gap: 20px; padding: 20px 24px; cursor: pointer; list-style: none; }
+.lab-interior .project-record summary::-webkit-details-marker { display: none; }
+.lab-interior .project-number { min-width: 28px; font-size: 20px; font-weight: 800; color: #647d73; font-variant-numeric: tabular-nums; }
+.lab-interior .project-heading { display: flex; flex-direction: column; gap: 2px; }
+.lab-interior .project-kind { font-size: 12px; font-weight: 600; color: var(--lab-accent); }
+.lab-interior .project-short-title { font-size: 17px; font-weight: 700; color: var(--lab-ink); }
+.lab-interior .project-record .plus { margin-left: auto; font-size: 22px; font-weight: 300; color: var(--lab-muted); transition: transform .15s; }
+.lab-interior .project-record[open] .plus { transform: rotate(45deg); }
+.lab-interior .project-detail { padding: 0 24px 24px 72px; }
+.lab-interior .project-official-title { padding-top: 16px; border-top: 1px solid var(--lab-rule); font-size: 15px; }
+.lab-interior .project-detail .badge { margin: 12px 0 4px; }
+.lab-interior .project-detail dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 4px 0; font-size: 14px; }
+.lab-interior .project-detail dt { color: var(--lab-muted); }
+
+/* 연구실 소식 */
+.lab-interior .year-tabs { display: flex; gap: 6px; margin-bottom: 28px; overflow-x: auto; }
+.lab-interior .year-tabs button { flex: none; min-width: 60px; min-height: 34px; padding: 0 14px; border: 1px solid var(--lab-rule); border-radius: 6px; font-size: 14px; color: var(--lab-muted); }
+.lab-interior .year-tabs button[aria-selected="true"] { background: var(--lab-teal); border-color: var(--lab-teal); color: #fff; }
+.lab-interior .news-post { padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--lab-rule); }
+.lab-interior .news-post:last-of-type { border-bottom: 0; margin-bottom: 0; }
+.lab-interior .news-post .meta { font-size: 13px; font-weight: 600; color: var(--lab-link); }
+.lab-interior .news-post h3 { margin: 6px 0 14px; font-size: 22px; font-weight: 700; line-height: 1.45; letter-spacing: -.025em; color: var(--lab-ink); }
+.lab-interior .news-post > p { max-width: 820px; font-size: 15px; line-height: 1.85; }
+.lab-interior .news-post > p + p { margin-top: 14px; }
+.lab-interior .news-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.lab-interior .news-photo button { display: block; width: 100%; overflow: hidden; border-radius: 8px; background: var(--lab-soft); cursor: zoom-in; }
+.lab-interior .news-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.lab-interior .rotate-photo, #viewer-image.rotate-photo { transform: rotate(180deg); }
+.lab-interior .empty { padding: 40px 0; font-size: 15px; color: var(--lab-muted); }
+#photo-viewer { margin: auto; padding: 16px; border: 0; border-radius: 12px; background: #0e1622; color: #fff; max-width: 94vw; max-height: 94vh; }
+#photo-viewer::backdrop { background: rgba(0,0,0,.8); }
+#photo-viewer button { background: transparent; border: 0; cursor: pointer; display: block; margin: 0 0 10px auto; padding: 6px 12px; font-size: 14px; color: #fff; }
+#viewer-image { display: block; max-width: 86vw; max-height: 78vh; margin: auto; object-fit: contain; }
+
+@media (max-width: 900px) {
+  .lab-interior .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .lab-interior .member-grid, .lab-interior .news-gallery { grid-template-columns: minmax(0, 1fr); }
+  .lab-interior .prof-detail section, .lab-interior .alumni-list li { grid-template-columns: 1fr; gap: 8px; }
+  .lab-interior .prof-detail h4 { padding-top: 0; }
+  .lab-interior .acc summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; font-size: 16px; }
+  .lab-interior .acc summary time { grid-column: 1 / -1; width: auto; }
+  .lab-interior .facts { padding: 6px 18px; }
+  .lab-interior .facts > div, .lab-interior .project-detail dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .lab-interior .project-record summary { padding: 16px 18px; gap: 14px; }
+  .lab-interior .project-detail { padding: 0 18px 20px; }
+  .lab-interior .tabs { flex-wrap: wrap; gap: 6px; }
+  .lab-interior .tabs button { padding-inline: 13px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-interior *, .lab-interior *::before { transition: none; }
+}
+
+#counseling { scroll-margin-top: 80px; }
+
+.counsel-page {
+  --counsel-navy: #173f4d;
+  --counsel-teal: #215d54;
+  --counsel-copy: #455a5b;
+  --counsel-rule: #cddbd5;
+  padding-block: clamp(12px, 1.5vw, 24px) clamp(44px, 5vw, 74px);
+  color: var(--counsel-copy);
+  font-family: 'Nanum Gothic', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.counsel-page p, .counsel-page h1, .counsel-page h2, .counsel-page h3,
+.counsel-page ol, .counsel-page ul, .counsel-page dl, .counsel-page dd { margin: 0; }
+.counsel-page h1, .counsel-page h2, .counsel-page h3 { color: var(--counsel-navy); }
+.counsel-page :is(a, summary, iframe):focus-visible { outline: 3px solid var(--counsel-teal); outline-offset: 3px; }
+.counsel-page a { color: var(--counsel-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.counsel-page a:hover { color: #153d48; }
+
+#counseling > .counsel-head {
+  color: white;
+  background: #174b4b;
+  font-family: 'Nanum Gothic', sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.counsel-intro {
+  width: var(--chrome-width);
+  margin-inline: auto;
+  padding-block: clamp(24px, 3vw, 37px);
+}
+.counsel-intro .counsel-crumb { margin: 0 0 7px; color: #d4e6e1; font-size: 13px; font-weight: 700; }
+.counsel-intro h1 { margin: 0; color: white; font-size: clamp(34px, 3.8vw, 46px); line-height: 1.2; letter-spacing: -.055em; font-weight: 800; }
+.counsel-intro .counsel-lead { max-width: 46em; margin: 12px 0 0; color: #e4efeb; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.75; }
+.counsel-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 8px 15px;
+  border: 1px solid #bad2ca;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.counsel-jump:hover { color: #174b4b; background: #fff; }
+.counsel-jump:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+#counsel-inquiry-title { scroll-margin-top: 90px; }
+.counsel-block {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 2fr);
+  gap: clamp(20px, 3vw, 42px);
+  align-items: start;
+  border-top: 1px solid var(--counsel-rule);
+  padding-block: clamp(25px, 3.3vw, 44px);
+}
+.counsel-block:first-of-type { border-top: 0; }
+.counsel-block:last-child { padding-bottom: 0; }
+.counsel-block h2 { font-size: clamp(20px, 2vw, 28px); font-weight: 800; letter-spacing: -.055em; line-height: 1.42; }
+
+.counsel-facts { background: #f1f5f3; padding: 4px clamp(15px, 2vw, 28px); }
+.counsel-facts > div { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 15px 0; }
+.counsel-facts > div + div { border-top: 1px solid var(--counsel-rule); }
+.counsel-facts dt { color: var(--counsel-teal); font-weight: 700; }
+.counsel-facts ul { padding-inline-start: 1.05em; list-style: disc; }
+.counsel-facts li::marker { color: var(--counsel-teal); }
+
+.counsel-process { counter-reset: counsel-step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); padding: 0; list-style: none; }
+.counsel-process li { counter-increment: counsel-step; }
+.counsel-process li::before {
+  content: counter(counsel-step);
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: #e5eeea;
+  color: var(--counsel-teal);
+  font-weight: 700;
+  font-size: 13px;
+}
+.counsel-process h3 { font-size: 17px; line-height: 1.45; letter-spacing: -.035em; font-weight: 700; }
+.counsel-process p { margin-top: 6px; line-height: 1.75; }
+
+.counsel-inquiries > p:first-child { margin-bottom: 17px; }
+.counsel-option { border-bottom: 1px solid var(--counsel-rule); }
+.counsel-option:first-of-type { border-top: 1px solid var(--counsel-teal); }
+.counsel-option summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 12px 4px;
+  color: var(--counsel-navy);
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+.counsel-option summary::-webkit-details-marker { display: none; }
+.counsel-option summary:hover { color: var(--counsel-teal); background: #f4f8f6; }
+.counsel-toggle { position: relative; display: block; width: 14px; height: 14px; flex: none; color: var(--counsel-teal); }
+.counsel-toggle::before, .counsel-toggle::after { content: ''; position: absolute; inset: 6px 0; height: 2px; background: currentColor; }
+.counsel-toggle::after { transform: rotate(90deg); }
+.counsel-option[open] .counsel-toggle::after { display: none; }
+.counsel-option a { display: inline-block; margin: 2px 0 12px; font-size: 14px; }
+.counsel-option iframe { display: block; box-sizing: border-box; width: 100%; height: clamp(450px, 75vh, 850px); margin-bottom: 18px; border: 1px solid var(--counsel-rule); background: white; }
+.counsel-inquiries .counsel-mail { margin-top: 18px; font-size: 14px; }
+.counsel-mail a { margin-left: 6px; }
+
+@media (max-width: 850px) {
+  .counsel-block { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 600px) {
+  .counsel-page { font-size: 14px; }
+  .counsel-facts > div { grid-template-columns: minmax(0, 1fr); gap: 3px; padding-block: 12px; }
+  .counsel-process { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .counsel-process li { position: relative; padding-left: 38px; }
+  .counsel-process li::before { position: absolute; left: 0; top: 0; }
+  .counsel-process p { margin-top: 3px; }
+}
   </style>
 </head>
-
-
-<body
-  class="min-h-screen text-gray-900"
-  style="
-    background-image: url('pexels-isnania-isnania-2154264473-35645082.jpg');
-    background-size: cover;
-    background-position: center;
-  "
->
-
-<div class="min-h-screen bg-black/25">
-
-
-  <!-- =========================================================
-       Navigation
-       ========================================================= -->
-
-  <nav class="site-nav" aria-label="주 메뉴">
+<body>
+<nav class="site-nav" aria-label="주 메뉴">
   <div class="nav-primary">
     <a class="lab-brand" href="#home" aria-label="PSVP Lab 홈">
       <span class="brand-wordmark" lang="en">PSVP <i>Lab</i></span>
@@ -901,33 +830,12 @@ nav.site-nav {
     </div>
     <div class="nav-subgroup" data-section="workshops" role="group" aria-label="워크샵 하위 메뉴" hidden>
       <a href="#neuro-workshops">신경발달장애</a>
-      <a href="#eating-workshops">여성</a>
+      <a href="#eating-workshops">여성심리</a>
     </div>
   </div>
 </nav>
-
-
-
-  <!-- =========================================================
-       Main Page Card
-       ========================================================= -->
-
-  <div
-    class="site-shell"
-  >
-
-    <div
-      class="bg-white/65 backdrop-blur-lg rounded-xl shadow-md
-             overflow-hidden border border-white/20"
-    >
-
-
-
-      <!-- =====================================================
-           PAGE 1 : HOME
-           ===================================================== -->
-
-      <div id="main" class="tab-content active fade-in" lang="ko">
+<div class="site-shell">
+<div id="main" class="tab-content active fade-in" lang="ko">
         <main class="landing-page">
           <header class="landing-hero">
             <div class="landing-hero-content">
@@ -966,6 +874,7 @@ nav.site-nav {
           <section class="landing-section landing-activity" aria-labelledby="landing-activity-heading">
             <div class="landing-heading">
               <h2 id="landing-activity-heading">연구실 소식</h2>
+              <a class="landing-link" href="#lab-notices">공지사항 전체 보기 <span aria-hidden="true">→</span></a>
             </div>
             <div class="landing-updates">
               <article class="landing-feature">
@@ -990,1024 +899,603 @@ nav.site-nav {
         </main>
       </div>
 
-      <!-- PEOPLE -->
-      <div id="profile" class="tab-content fade-in">
+<div id="profile" class="tab-content fade-in lab-interior" lang="ko" hidden>
+    <header class="page-head"><div class="wrap">
+      <p class="crumb">연구실</p>
+      <h1 id="profile-title">구성원</h1>
+    </div></header>
+    <main class="page-body wrap" aria-labelledby="profile-title">
+      <div class="tabs" role="tablist" aria-label="구성원 구분">
+        <button type="button" id="people-current-tab" role="tab" aria-selected="true" aria-controls="people-current" onclick="showPeople('current')">현재 구성원</button>
+        <button type="button" id="people-alumni-tab" role="tab" aria-selected="false" aria-controls="people-alumni" tabindex="-1" onclick="showPeople('alumni')">졸업생</button>
+      </div>
 
-        <main
-          class="mx-auto w-full py-12 md:py-16
-                 px-4 sm:px-6 lg:px-10"
-        >
-
-
-          <h2
-            class="text-xl font-bold mb-10 text-left
-                   hufs-blue tracking-tight"
-          >
-            연구실 구성원
-          </h2>
-          <div class="people-tabs" role="tablist" aria-label="People">
-            <button type="button" id="people-current-tab" role="tab" aria-selected="true" aria-controls="people-current" onclick="showPeople('current')">Current Members</button>
-            <button type="button" id="people-alumni-tab" role="tab" aria-selected="false" aria-controls="people-alumni" tabindex="-1" onclick="showPeople('alumni')">Alumni</button>
-          </div>
-          <div id="people-current" role="tabpanel" aria-labelledby="people-current-tab">
-
-
-
-
-          <!-- =================================================
-               PROFESSOR
-               ================================================= -->
-
-          <section class="mb-14">
-
-            <h3
-              class="text-base font-bold mb-6
-                     flex items-center hufs-blue"
-            >
-              <span class="w-1 h-4 hufs-bg mr-2.5"></span>
-              Professor
-            </h3>
-
-
-            <div class="mb-6">
-
-              <p class="text-base text-gray-800 font-medium mb-1">
-                Keun Young Baek
-              </p>
-
-              <p class="text-sm text-gray-600 italic">
-                Associate Professor, Counseling Psychology,<br>
-                Graduate School of Education / Graduate School,<br>
-                Hankuk University of Foreign Studies
-              </p>
-
+      <div id="people-current" role="tabpanel" aria-labelledby="people-current-tab">
+        <section class="block">
+          <h2 class="block-title">지도교수</h2>
+          <div class="card prof-card">
+            <div class="prof-top">
+              <p class="role">부교수</p>
+              <h3>백근영 <small lang="en">Keun Young Baek</small></h3>
+              <p>한국외국어대학교 교육대학원 · 일반대학원 상담심리전공</p>
+              <p><a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a></p>
             </div>
-
-
-
-            <details class="academic-profile">
-              <summary><span class="profile-closed">View academic profile</span><span class="profile-open">Hide academic profile</span><span class="profile-toggle" aria-hidden="true">+</span></summary>
-            <!-- Academic Background -->
-
-            <div class="space-y-6 mt-6">
-
-              <section>
-
-                <h4 class="text-[15px] font-bold mb-1.5 hufs-blue">
-                  Academic Background
-                </h4>
-
-                <div
-                  class="space-y-1.5 text-[13px] sm:text-[14px]
-                         text-gray-800 leading-snug sm:leading-relaxed"
-                >
-
-                  <p>
-                    Yonsei University, Ph.D. in Education
-                    <span
-                      class="block text-[12px] text-gray-600
-                             sm:inline sm:text-[14px] sm:text-gray-800"
-                    >
-                      (Counseling Education)
-                    </span>
-                  </p>
-
-                  <p>
-                    Yonsei University, M.A. in Education
-                    <span
-                      class="block text-[12px] text-gray-600
-                             sm:inline sm:text-[14px] sm:text-gray-800"
-                    >
-                      (Counseling Education)
-                    </span>
-                  </p>
-
-                  <p>
-                    Yonsei University, B.A. in Education
-                  </p>
-
-                </div>
-
-              </section>
-
-
-
-              <!-- Professional Experience -->
-
-              <section>
-
-                <h4 class="text-[15px] font-bold mb-1.5 hufs-blue">
-                  Professional Experience
-                </h4>
-
-                <div
-                  class="space-y-1.5 text-[13px] sm:text-[14px]
-                         text-gray-700 leading-snug sm:leading-relaxed"
-                >
-
-                  <div class="flex">
-
-                    <span
-                      class="w-28 flex-shrink-0
-                             font-medium text-gray-600"
-                    >
-                      2023 – Present
-                    </span>
-
-                    <span>
-                      Associate Professor,
-                      Hankuk University of Foreign Studies
-                    </span>
-
-                  </div>
-
-
-                  <div class="flex">
-
-                    <span
-                      class="w-28 flex-shrink-0
-                             font-medium text-gray-600"
-                    >
-                      2019 – 2023
-                    </span>
-
-                    <span>
-                      Professor, Department of Psychotherapy,
-                      Myongji University
-                    </span>
-
-                  </div>
-
-                </div>
-
-              </section>
-
-
-
-              <!-- Academic Services -->
-
-              <section class="mb-20 md:mb-28">
-
-                <h4 class="text-[15px] font-bold mb-1.5 hufs-blue">
-                  Academic Services
-                </h4>
-
-                <div
-                  class="space-y-1.5 text-[13px] sm:text-[14px]
-                         text-gray-700 leading-tight sm:leading-relaxed"
-                >
-
-
-                  <div class="flex">
-
-                    <span
-                      class="w-20 sm:w-28 flex-shrink-0
-                             font-medium text-gray-500"
-                    >
-                      2025 – 2026
-                    </span>
-
-                    <span>
-                      한국외국어대학교 교육대학원 부원장
-                    </span>
-
-                  </div>
-
-
-                  <div class="flex">
-
-                    <span
-                      class="w-20 sm:w-28 flex-shrink-0
-                             font-medium text-gray-500"
-                    >
-                      2024 – 2026
-                    </span>
-
-                    <span>
-                      한국외국어대학교 학생상담센터(서울) 센터장
-                    </span>
-
-                  </div>
-
-
-                  <div class="flex">
-
-                    <span
-                      class="w-20 sm:w-28 flex-shrink-0
-                             font-medium text-gray-500"
-                    >
-                      2026 – 2027
-                    </span>
-
-                    <span>
-                      한국상담학회 생애개발상담학회 학술부위원장
-                    </span>
-
-                  </div>
-
-
-                  <div class="flex">
-
-                    <span
-                      class="w-20 sm:w-28 flex-shrink-0
-                             font-medium text-gray-500"
-                    >
-                      2025 – 2026
-                    </span>
-
-                    <span>
-                      한국상담학회 심리치료상담학회 학술부위원장
-                    </span>
-
-                  </div>
-
-
-                  <div class="flex">
-
-                    <span
-                      class="w-20 sm:w-28 flex-shrink-0
-                             font-medium text-gray-500"
-                    >
-                      2026
-                    </span>
-
-                    <span>
-                      한국상담심리학회 홍보위원회 부위원장
-                    </span>
-
-                  </div>
-
-                </div>
-
-              </section>
-
-            </div>
-
+            <details class="prof-more">
+              <summary><span class="when-closed">학력 · 경력 보기</span><span class="when-open">학력 · 경력 접기</span><span class="plus" aria-hidden="true">+</span></summary>
+              <div class="prof-detail">
+                <section>
+                  <h4>학력</h4>
+                  <ul>
+                    <li class="plain">연세대학교 교육학 박사 (상담교육)</li>
+                    <li class="plain">연세대학교 교육학 석사 (상담교육)</li>
+                    <li class="plain">연세대학교 교육학 학사</li>
+                  </ul>
+                </section>
+                <section>
+                  <h4>경력</h4>
+                  <ul>
+                    <li><span>2023 – 현재</span><span>한국외국어대학교 부교수</span></li>
+                    <li><span>2019 – 2023</span><span>명지대학교 심리치료학과 교수</span></li>
+                  </ul>
+                </section>
+                <section>
+                  <h4>학내 · 학회 활동</h4>
+                  <ul>
+                    <li><span>2025 – 2026</span><span>한국외국어대학교 교육대학원 부원장</span></li>
+                    <li><span>2024 – 2026</span><span>한국외국어대학교 학생상담센터(서울) 센터장</span></li>
+                    <li><span>2026 – 2027</span><span>한국상담학회 생애개발상담학회 학술부위원장</span></li>
+                    <li><span>2025 – 2026</span><span>한국상담학회 심리치료상담학회 학술부위원장</span></li>
+                    <li><span>2026</span><span>한국상담심리학회 홍보위원회 부위원장</span></li>
+                  </ul>
+                </section>
+              </div>
             </details>
-
-          </section>
-
-
-
-          <!-- =================================================
-               GRADUATE STUDENTS
-               ================================================= -->
-
-          <section class="student-directory">
-            <h3>Graduate Students</h3>
-            <section class="student-school" aria-labelledby="general-school-heading">
-              <h4 id="general-school-heading">Graduate School<span class="school-specialization">Department of Psychology · Counseling Psychology</span></h4>
-              <ul class="member-name-grid graduate-roster">
-                <li><details class="student-profile"><summary><span class="student-name">Kyungha Lee (이 경 하)</span><span class="student-degree">Doctoral Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Eunjeong Park (박 은 정)</span><span class="student-degree">Doctoral Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Her research interests lie in AI, learning, and emotion.<br>She has studied AI-based learning programs and their effects on learners' engagement, persistence, and motivation.<br>Moving forward, she plans to examine how such learning experiences can support emotional adaptation and resilience among socially vulnerable populations.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Hyejin Jung (정 혜 진)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>장애와 경계선 지능을 가진 사람들의 마음을 이해하는 연구에 관심이 있습니다. 이들이 자신답게 살아갈 수 있도록 돕는 심리학적 지원 방안을 탐구하고 싶습니다.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Yoonjee Kang (강 윤 지)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-              </ul>
-            </section>
-            <section class="student-school" aria-labelledby="education-school-heading">
-              <h4 id="education-school-heading">Graduate School of Education<span class="school-specialization">Counseling Psychology</span></h4>
-<ul class="member-name-grid">
-                <li><details class="student-profile"><summary><span class="student-name">Yunseul Song (송 윤 슬)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Seoyun Kim (김 서 윤)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Taeha Hwang (황 태 하)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Sunwoo Lee (이 선 우)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Minyoung Bae (배 민 영)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-                <li><div class="student-listing"><span class="student-name">Hyorin Na (나 효 린)</span><span class="student-degree">Master’s Student</span></div></li>
-                <li><details class="student-profile"><summary><span class="student-name">Haeun Lee (이 하 은)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>우울과 불안, 트라우마, 비자살적 자해 등 개인의 심리적 어려움과, 자신의 경험을 수용하며 가치 있는 삶을 살아가는 과정에 관심이 있습니다.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Hwajin Cho (조 화 진)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-                <li><details class="student-profile"><summary><span class="student-name">Junghoon Kim (김 정 훈)</span><span class="student-degree">Master’s Student</span><span class="student-expand" aria-hidden="true">+</span></summary><div class="student-bio"><p>Research interests and a brief introduction will be added soon.</p></div></details></li>
-              </ul>
-            </section>
-          </section>
-
-
-
-          <!-- =================================================
-               GRADUATED STUDENTS
-               ================================================= -->
-
           </div>
-          <div id="people-alumni" role="tabpanel" aria-labelledby="people-alumni-tab" hidden>
-          <section
-            class="mt-16 pt-8 border-t border-gray-300/60"
-          >
+        </section>
+        <section class="block" id="students">
+          <h2 class="block-title">대학원생</h2>
 
-            <h3
-              class="text-lg font-bold mb-8
-                     flex items-center hufs-blue"
-            >
-              <span class="w-1 h-4 hufs-bg mr-2.5"></span>
-              Alumni
-            </h3>
+          <h3 class="sub-title">일반대학원 <small>심리학과 상담심리전공</small></h3>
+          <ul class="member-grid">
+            <li class="member">
+              <div class="member-top"><h4>이경하</h4><span class="badge">박사과정</span></div>
+              <span class="en" lang="en">Kyungha Lee</span>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>박은정</h4><span class="badge">박사과정</span></div>
+              <span class="en" lang="en">Eunjeong Park</span>
+              <p class="bio">AI와 학습, 정서에 관심이 있습니다. AI 기반 학습 프로그램이 학습자의 참여와 지속, 동기에 미치는 영향을 연구해 왔으며, 앞으로는 이러한 학습 경험이 사회적 취약 계층의 정서적 적응과 회복을 어떻게 도울 수 있는지 살펴보고자 합니다.</p>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>정혜진</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Hyejin Jung</span>
+              <p class="bio">장애와 경계선 지능을 가진 사람들의 마음을 이해하는 연구에 관심이 있습니다. 이들이 자신답게 살아갈 수 있도록 돕는 심리학적 지원 방안을 탐구하고 싶습니다.</p>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>강윤지</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Yoonjee Kang</span>
+            </li>
+          </ul>
 
-
-            <h4
-              class="text-[15px] font-bold mb-6 hufs-blue"
-            >
-              Graduate School of Education
-            </h4>
-
-
-
-            <!-- Iyeon Jo -->
-
-            <div class="mb-8">
-
-              <p
-                class="text-sm sm:text-base text-gray-800
-                       font-medium mb-1"
-              >
-                Iyeon Jo (조 이 연)
-              </p>
-
-              <p
-                class="text-sm text-gray-600 italic
-                       leading-relaxed"
-              >
-                M.A., Counseling Psychology,
-                Graduate School of Education, HUFS
-              </p>
-
-              <p
-                class="text-sm text-gray-700 mt-2
-                       leading-relaxed"
-              >
-                Thesis: "사회초년생의 기본심리욕구 좌절이 업무맥락성과에 미치는 영향 :
-                사회적 문제해결능력의 매개와 사회적지지의 조절된 매개효과"
-              </p>
-
-            </div>
-
-
-
-            <!-- Suhyun Park -->
-
-            <div class="mb-8">
-
-              <p
-                class="text-sm sm:text-base text-gray-800
-                       font-medium mb-1"
-              >
-                Suhyun Park (박 수 현)
-              </p>
-
-              <p
-                class="text-sm text-gray-600 italic
-                       leading-relaxed"
-              >
-                M.A., Counseling Psychology,
-                Graduate School of Education, HUFS
-              </p>
-
-              <p
-                class="text-sm text-gray-700 mt-2
-                       leading-relaxed"
-              >
-                Thesis: "고교학점제 심리학 교과 선택 학생들의 선택 동기와 학습 경험 :
-                반복적비교분석법을 바탕으로"
-              </p>
-
-            </div>
-
-
-
-            <!-- Chanyang Lee -->
-
-            <div class="mb-8">
-
-              <p
-                class="text-sm sm:text-base text-gray-800
-                       font-medium mb-1"
-              >
-                Chanyang Lee (이 찬 양)
-              </p>
-
-              <p
-                class="text-sm text-gray-600 italic
-                       leading-relaxed"
-              >
-                M.A., Counseling Psychology,
-                Graduate School of Education, HUFS
-              </p>
-
-              <p
-                class="text-sm text-gray-700 mt-2
-                       leading-relaxed"
-              >
-                Thesis: "ADHD 성향 아동 부모의 불안이 아동의 사회적 기술에 미치는 영향 :
-                부모의 통제적 양육 태도와 아동의 정서 조절 곤란의 이중 매개효과"
-              </p>
-
-            </div>
-
-
-
-            <!-- Yelam Jang -->
-
-            <div class="mb-8">
-
-              <p
-                class="text-sm sm:text-base text-gray-800
-                       font-medium mb-1"
-              >
-                Yelam Jang (장 예 람)
-              </p>
-
-              <p
-                class="text-sm text-gray-600 italic
-                       leading-relaxed"
-              >
-                M.A., Counseling Psychology,
-                Graduate School of Education, HUFS
-              </p>
-
-              <p
-                class="text-sm text-gray-700 mt-2
-                       leading-relaxed"
-              >
-                Thesis: "성인초기 여성의 불확실성에 대한 인내력 부족이 이상섭식행동에 미치는 영향:
-                경험회피와 정서조절곤란의 순차 매개효과"
-              </p>
-
-            </div>
-
-
-
-            <!-- Hyojoung Kim -->
-
-            <div class="mb-8">
-
-              <p
-                class="text-sm sm:text-base text-gray-800
-                       font-medium mb-1"
-              >
-                Hyojoung Kim (김 효 정)
-              </p>
-
-              <p
-                class="text-sm text-gray-600 italic
-                       leading-relaxed"
-              >
-                M.A., Counseling Psychology,
-                Graduate School of Education, HUFS
-              </p>
-
-              <p
-                class="text-sm text-gray-700 mt-2
-                       leading-relaxed"
-              >
-                Thesis: "대학생 성인 기질에 따른 군집유형의 심리적 특성 차이:
-                불안, 우울, 대인관계 문제, 삶의 만족, 대학생활 적응을 중심으로"
-              </p>
-
-            </div>
-
-
-
-            <!-- Jian Lee -->
-
-            <div>
-
-              <p
-                class="text-sm sm:text-base text-gray-800
-                       font-medium mb-1"
-              >
-                Jian Lee (이 지 안)
-              </p>
-
-              <p
-                class="text-sm text-gray-600 italic
-                       leading-relaxed"
-              >
-                M.A., Counseling Psychology,
-                Graduate School of Education, HUFS
-              </p>
-
-              <p
-                class="text-sm text-gray-700 mt-2
-                       leading-relaxed"
-              >
-                Thesis: "반려견 보호자가 지각한 반려견 돌봄 부담감 :
-                개념도 방법을 중심으로"
-              </p>
-
-            </div>
-
-          </section>
-
-
-          </div>
-        </main>
-
+          <h3 class="sub-title">교육대학원 <small>상담심리전공</small></h3>
+          <ul class="member-grid">
+            <li class="member">
+              <div class="member-top"><h4>송윤슬</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Yunseul Song</span>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>김서윤</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Seoyun Kim</span>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>황태하</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Taeha Hwang</span>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>이선우</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Sunwoo Lee</span>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>배민영</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Minyoung Bae</span>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>나효린</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Hyorin Na</span>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>이하은</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Haeun Lee</span>
+              <p class="bio">우울과 불안, 트라우마, 비자살적 자해 등 개인의 심리적 어려움과, 자신의 경험을 수용하며 가치 있는 삶을 살아가는 과정에 관심이 있습니다.</p>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>조화진</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Hwajin Cho</span>
+            </li>
+            <li class="member">
+              <div class="member-top"><h4>김정훈</h4><span class="badge">석사과정</span></div>
+              <span class="en" lang="en">Junghoon Kim</span>
+            </li>
+          </ul>
+        </section>
       </div>
-
-
-
-      <!-- =====================================================
-           PAGE 3 : RESEARCH & PUBLICATIONS
-           ===================================================== -->
-
-      <div id="research" class="tab-content fade-in">
-
-        <main
-          class="mx-auto w-full py-12 md:py-16
-                 px-4 sm:px-6 lg:px-10"
-        >
-
-          <h2
-            class="text-xl font-bold mb-10 text-left
-                   hufs-blue tracking-tight"
-          >
-            연구실 실적물
-          </h2>
-
-
-
-          <!-- Research in Progress -->
-
-          <section class="mb-16">
-
-            <h3
-              class="text-base font-bold mb-6
-                     flex items-center hufs-blue"
-            >
-              <span class="w-1 h-4 hufs-bg mr-2.5"></span>
-              Research in Progress
-            </h3>
-
-
-            <ul
-              class="list-disc pl-6 space-y-3
-                     text-[13px] md:text-[14px]
-                     text-slate-900 font-medium leading-relaxed"
-            >
-
-              <li>
-                Social expectations surrounding appearance and the body and decisions to remain childfree among Korean women in their late twenties: A reflexive thematic analysis
-              </li>
-
-              <li>
-                School-life challenges and maternal coping processes among elementary school children with high-functioning autism and temperamental vulnerability to anxiety: A grounded theory study
-              </li>
-
-              <li>
-                Development of a chatbot-based app using interpretation bias modification for children with high-functioning ASD in grades 4–6: A focus on social inference learning
-              </li>
-
-              <li>
-                Adult ADHD symptoms and job-related competencies: A comparative study of Korean and Chinese employees and underlying psychological mechanisms
-              </li>
-
-              <li>
-                Gender differences in predictors of marriage and childbearing intentions among Korean young adults: The roles of family risk factors and individual psychological factors
-              </li>
-
-            </ul>
-
-          </section>
-
-
-
-          <!-- Funded Research Projects -->
-
-          <section class="mb-16" id="funded-research-projects">
-
-            <h3
-              class="text-base font-bold mb-6
-                     flex items-center hufs-blue"
-            >
-              <span class="w-1 h-4 hufs-bg mr-2.5"></span>
-              Funded Research Projects
-            </h3>
-
-            <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-5 md:p-6">
-              <h4 class="text-[13px] md:text-[14px] font-medium text-slate-900 leading-relaxed mb-4">
-                Reconfiguring loneliness in a digitally transforming society:
-                Developing a Korean model of digital loneliness generation mechanisms
-                through an integrated analysis of psychological, social-structural,
-                and digital behavioral factors
-              </h4>
-              <dl class="space-y-2 text-[13px] md:text-[14px] text-gray-700 leading-relaxed">
-                <div>
-                  <dt class="inline font-medium">Funding agency:</dt>
-                  <dd class="inline">National Research Foundation of Korea (NRF)</dd>
-                </div>
-                <div>
-                  <dt class="inline font-medium">Program:</dt>
-                  <dd class="inline">Global Humanities and Social Sciences Convergence Research Program — Research Group Track (Domestic)</dd>
-                </div>
-                <div>
-                  <dt class="inline font-medium">Role:</dt>
-                  <dd class="inline">Co-investigator</dd>
-                </div>
-              </dl>
-            </div>
-
-          </section>
-
-
-
-          <!-- Publications -->
-
-          <section>
-
-            <h3
-              class="text-base font-bold mb-4
-                     flex items-center hufs-blue"
-            >
-              <span class="w-1 h-4 hufs-bg mr-2.5"></span>
-              Publications
-            </h3>
-
-
-            <div class="space-y-5">
-
-              <h4
-                class="text-[9px] font-bold text-gray-500 mb-3
-                       uppercase tracking-widest
-                       border-b border-gray-200/70 pb-0.5"
-              >
-                Published (2019 - Present)
-              </h4>
-
-
-              <div class="publication-item">
-                김애란, <strong>백근영</strong> (2026).
-                <a
-                  href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003387608"
-                  target="_blank" rel="noopener noreferrer"
-                  class="hover:underline"
-                >국내 고기능 자폐스펙트럼장애 아동⋅청소년의 사회성 관련 연구 동향: DSM-5 진단기준 A를 중심으로 한 스코핑 리뷰.</a>
-                <em>정서·행동장애연구</em>, 42(3), 29–63.
+      <div id="people-alumni" role="tabpanel" aria-labelledby="people-alumni-tab" hidden>
+        <section class="block">
+          <h2 class="block-title">교육대학원 상담심리전공 석사</h2>
+          <ul class="alumni-list">
+            <li>
+              <h3>조이연 <span class="en" lang="en">Iyeon Jo</span></h3>
+              <div>
+                <p class="degree">학위논문</p>
+                <p class="thesis">사회초년생의 기본심리욕구 좌절이 업무맥락성과에 미치는 영향: 사회적 문제해결능력의 매개와 사회적지지의 조절된 매개효과</p>
               </div>
-
-
-              <div class="publication-item">
-                Hwang, I. C., & <strong>Baek, K. Y.</strong> (2026).
-                Facing Sexual Objectification: A Qualitative Study on South Korean
-                Adolescent Girls’ Perspectives.
-                <em>The Counseling Psychologist</em>, 54(3), 354-397.
-                (Corresponding Author).
+            </li>
+            <li>
+              <h3>박수현 <span class="en" lang="en">Suhyun Park</span></h3>
+              <div>
+                <p class="degree">학위논문</p>
+                <p class="thesis">고교학점제 심리학 교과 선택 학생들의 선택 동기와 학습 경험: 반복적비교분석법을 바탕으로</p>
               </div>
-
-
-              <div class="publication-item">
-                <strong>Baek, K. Y.</strong>, Kim, S., & Joo, H. (2025).
-                Qualitative Research on Gendered Racism Experienced by Asian Migrant
-                Women in South Korea.
-                <em>Asian Women</em>, 41(3), 1-22.
-                (First & Corresponding Author).
+            </li>
+            <li>
+              <h3>이찬양 <span class="en" lang="en">Chanyang Lee</span></h3>
+              <div>
+                <p class="degree">학위논문</p>
+                <p class="thesis">ADHD 성향 아동 부모의 불안이 아동의 사회적 기술에 미치는 영향: 부모의 통제적 양육 태도와 아동의 정서 조절 곤란의 이중 매개효과</p>
               </div>
-
-
-              <div class="publication-item">
-                박지수, 이정윤, <strong>백근영</strong> (2025).
-                디지털 시대의 육아: 육아관련 오픈채팅방에서의 MZ세대 어머니들의 경험과 의미.
-                <em>육아지원연구</em>, 20(4), 155-186.
+            </li>
+            <li>
+              <h3>장예람 <span class="en" lang="en">Yelam Jang</span></h3>
+              <div>
+                <p class="degree">학위논문</p>
+                <p class="thesis">성인초기 여성의 불확실성에 대한 인내력 부족이 이상섭식행동에 미치는 영향: 경험회피와 정서조절곤란의 순차 매개효과</p>
               </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong> (2025).
-                인터뷰 기반 텍스트 분석을 통한 아시안 이주여성의 젠더화된 인종차별 경험 탐색.
-                <em>다문화콘텐츠연구</em>, 53, 7-53.
+            </li>
+            <li>
+              <h3>김효정 <span class="en" lang="en">Hyojoung Kim</span></h3>
+              <div>
+                <p class="degree">학위논문</p>
+                <p class="thesis">대학생 성인 기질에 따른 군집유형의 심리적 특성 차이: 불안, 우울, 대인관계 문제, 삶의 만족, 대학생활 적응을 중심으로</p>
               </div>
-
-
-              <div class="publication-item">
-                안수정, 이윤영, <strong>백근영</strong> (2025).
-                평생교육 단과대학 재학생 대상 성장 마인드셋 기반 학습 프로그램의 개발 및 효과 검증.
-                <em>교육학연구</em>, 63(2), 463-505.
+            </li>
+            <li>
+              <h3>이지안 <span class="en" lang="en">Jian Lee</span></h3>
+              <div>
+                <p class="degree">학위논문</p>
+                <p class="thesis">반려견 보호자가 지각한 반려견 돌봄 부담감: 개념도 방법을 중심으로</p>
               </div>
-
-
-              <div class="publication-item">
-                최바올, <strong>백근영</strong> (2024).
-                20대 청년의 젠더갈등 인식에 대한 질적 연구.
-                <em>젠더와 문화</em>, 17(1), 7-45.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong>, 김내영, 주영선 (2024).
-                긍정심리자본은 빈곤 청년의 자립에 도움이 되는가?
-                <em>아동과 권리</em>, 28(3), 245-267.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong>, 김내영, 주영선 (2024).
-                빈곤가구에서 성장한 청년의 자립과정: 근거이론을 활용하여.
-                <em>청소년학연구</em>, 31(8), 301-331.
-              </div>
-
-
-              <div class="publication-item">
-                송지혜, <strong>백근영</strong>, 김민선 (2024).
-                비자발적 실직 청년들의 재취업 과정에 대한 연구.
-                <em>진로교육연구</em>, 37(3), 25-62.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong> (2023).
-                평생교육 단과대학 재학생들의 그릿(Grit) 군집 유형과 학업성취도의 관계.
-                <em>교육학연구</em>, 61(4), 365-396.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong>, 김지현, 김지수 (2022).
-                코로나19로 인한 사회적 거리두기 수칙 준수의 심리적 어려움 및 극복방안.
-                <em>학습자중심교과교육연구</em>, 22(1), 155-177.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>Baek, K. Y.</strong>, Seo, Y. S., et al. (2021).
-                Adapting Color Blindness to South Korean Attitudes Toward
-                Multicultural Minorities.
-                <em>The Counseling Psychologist</em>, 49(3), 353-390.
-              </div>
-
-
-              <div class="publication-item">
-                김민선, <strong>백근영</strong> (2021).
-                사회적 주변화와 경제적 어려움이 괜찮은 일자리와 직무만족에 미치는 영향.
-                <em>인간이해</em>, 42(1), 101-126.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong>, 최바올 (2021).
-                남녀대학생의 페미니즘에 대한 인식 차이.
-                <em>인간이해</em>, 42(1), 25-49.
-              </div>
-
-
-              <div class="publication-item">
-                An, H. Y., Goodyear, R. K., Seo, Y. S., Garrison, Y.,
-                <strong>Baek, K. Y.</strong>, & Cho, H. J. (2020).
-                Supervisor style as a predictor of counseling supervision relationship
-                quality and supervisee satisfaction: Perceptions of US and South Korean
-                supervisees.
-                <em>Asia Pacific Education Review</em>, 21(3), 487-504.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong> (2020).
-                영유아기 자녀를 둔 어머니의 불확실성에 대한 인내력 부족이 우울에 미치는 영향.
-                <em>상담학연구</em>, 21(6), 165-200.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong> (2020).
-                평생교육 단과대학 재학생들의 불확실성에 대한 인내력 부족과 학업지연행동 간의 관계:
-                회피/분산적 정서조절 양식의 매개효과 및 연령대에 따른 다집단 분석.
-                <em>상담학연구</em>, 21(2), 147-169.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong>, 김애란 (2020).
-                재한 중국 여자 유학생의 성적 대상화 경험이 섭식행동에 미치는 영향.
-                <em>한국심리학회지: 상담 및 심리치료</em>, 32(4), 1615-1646.
-              </div>
-
-
-              <div class="publication-item">
-                <strong>백근영</strong> (2019).
-                상담자의 정당한 세상에 대한 믿음과 소수자에 대한 태도의 관계.
-                <em>한국심리학회지: 상담 및 심리치료</em>, 31(4), 1289-1320.
-              </div>
-
-            </div>
-
-          </section>
-
-        </main>
-
+            </li>
+          </ul>
+        </section>
       </div>
+    </main>
+  </div>
+  <div id="research" class="tab-content fade-in lab-interior" lang="ko" hidden>
+    <header class="page-head"><div class="wrap">
+      <p class="crumb">연구실</p>
+      <h1 id="research-title">실적물</h1>
+    </div></header>
+    <main class="page-body wrap" aria-labelledby="research-title">
 
+      <section class="block">
+        <h2 class="block-title">진행 중인 연구</h2>
+        <ul class="dot-list">
+          <li>한국 20대 후반 여성의 외모와 몸에 관한 사회적 기대 경험과 비출산 결정에 대한 성찰적 주제분석</li>
+          <li>기질적으로 불안에 취약한 고기능 자폐 초등학생의 학교생활 어려움과 어머니의 대처 과정: 근거이론 연구</li>
+          <li>초등학교 4–6학년 고기능 ASD 아동을 위한 해석편향 수정훈련 기반 챗봇형 앱 개발: 사회적 추론 학습을 중심으로</li>
+          <li>성인 ADHD 증상과 직무 관련 역량: 한국과 중국 직장인의 비교 및 심리적 기제 탐색</li>
+          <li>한국 청년의 결혼·출산의도 예측 요인에 관한 성별 비교 연구: 가정 위험요인과 개인 심리요인을 중심으로</li>
+        </ul>
+        <p class="project-link"><a class="more-link" href="#lab-projects">연구진과 진행 현황 보기 <span aria-hidden="true">→</span></a></p>
+      </section>
 
+      <section class="block" id="funded-research-projects">
+        <h2 class="block-title">연구비 지원 과제</h2>
+        <div class="card grant">
+          <h3>디지털 전환 사회에서 외로움의 재구성: 심리-사회구조-디지털 행동 통합 분석을 통한 한국형 디지털 외로움 생성 메커니즘 모델 구축</h3>
+          <dl class="facts">
+            <div><dt>지원 기관</dt><dd>한국연구재단</dd></div>
+            <div><dt>지원 사업</dt><dd>글로벌인문사회융합연구지원사업 (연구그룹형, 국내)</dd></div>
+            <div><dt>역할</dt><dd>공동연구자</dd></div>
+          </dl>
+        </div>
+      </section>
 
-      <!-- =====================================================
-           FOOTER
-           ===================================================== -->
+      <section class="block">
+        <h2 class="block-title">논문</h2>
+        <p class="pub-period">2019년 – 현재</p>
+        <ol class="pub-list">
+          <li>김애란, <strong>백근영</strong> (2026). <a href="https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003387608" target="_blank" rel="noopener noreferrer">국내 고기능 자폐스펙트럼장애 아동⋅청소년의 사회성 관련 연구 동향: DSM-5 진단기준 A를 중심으로 한 스코핑 리뷰.</a> <em>정서·행동장애연구</em>, 42(3), 29–63.</li>
+          <li lang="en">Hwang, I. C., &amp; <strong>Baek, K. Y.</strong> (2026). Facing Sexual Objectification: A Qualitative Study on South Korean Adolescent Girls’ Perspectives. <em>The Counseling Psychologist</em>, 54(3), 354–397. <span lang="ko">(교신저자)</span></li>
+          <li lang="en"><strong>Baek, K. Y.</strong>, Kim, S., &amp; Joo, H. (2025). Qualitative Research on Gendered Racism Experienced by Asian Migrant Women in South Korea. <em>Asian Women</em>, 41(3), 1–22. <span lang="ko">(제1저자 및 교신저자)</span></li>
+          <li>박지수, 이정윤, <strong>백근영</strong> (2025). 디지털 시대의 육아: 육아관련 오픈채팅방에서의 MZ세대 어머니들의 경험과 의미. <em>육아지원연구</em>, 20(4), 155–186.</li>
+          <li><strong>백근영</strong> (2025). 인터뷰 기반 텍스트 분석을 통한 아시안 이주여성의 젠더화된 인종차별 경험 탐색. <em>다문화콘텐츠연구</em>, 53, 7–53.</li>
+          <li>안수정, 이윤영, <strong>백근영</strong> (2025). 평생교육 단과대학 재학생 대상 성장 마인드셋 기반 학습 프로그램의 개발 및 효과 검증. <em>교육학연구</em>, 63(2), 463–505.</li>
+          <li>최바올, <strong>백근영</strong> (2024). 20대 청년의 젠더갈등 인식에 대한 질적 연구. <em>젠더와 문화</em>, 17(1), 7–45.</li>
+          <li><strong>백근영</strong>, 김내영, 주영선 (2024). 긍정심리자본은 빈곤 청년의 자립에 도움이 되는가? <em>아동과 권리</em>, 28(3), 245–267.</li>
+          <li><strong>백근영</strong>, 김내영, 주영선 (2024). 빈곤가구에서 성장한 청년의 자립과정: 근거이론을 활용하여. <em>청소년학연구</em>, 31(8), 301–331.</li>
+          <li>송지혜, <strong>백근영</strong>, 김민선 (2024). 비자발적 실직 청년들의 재취업 과정에 대한 연구. <em>진로교육연구</em>, 37(3), 25–62.</li>
+          <li><strong>백근영</strong> (2023). 평생교육 단과대학 재학생들의 그릿(Grit) 군집 유형과 학업성취도의 관계. <em>교육학연구</em>, 61(4), 365–396.</li>
+          <li><strong>백근영</strong>, 김지현, 김지수 (2022). 코로나19로 인한 사회적 거리두기 수칙 준수의 심리적 어려움 및 극복방안. <em>학습자중심교과교육연구</em>, 22(1), 155–177.</li>
+          <li lang="en"><strong>Baek, K. Y.</strong>, Seo, Y. S., et al. (2021). Adapting Color Blindness to South Korean Attitudes Toward Multicultural Minorities. <em>The Counseling Psychologist</em>, 49(3), 353–390.</li>
+          <li>김민선, <strong>백근영</strong> (2021). 사회적 주변화와 경제적 어려움이 괜찮은 일자리와 직무만족에 미치는 영향. <em>인간이해</em>, 42(1), 101–126.</li>
+          <li><strong>백근영</strong>, 최바올 (2021). 남녀대학생의 페미니즘에 대한 인식 차이. <em>인간이해</em>, 42(1), 25–49.</li>
+          <li lang="en">An, H. Y., Goodyear, R. K., Seo, Y. S., Garrison, Y., <strong>Baek, K. Y.</strong>, &amp; Cho, H. J. (2020). Supervisor style as a predictor of counseling supervision relationship quality and supervisee satisfaction: Perceptions of US and South Korean supervisees. <em>Asia Pacific Education Review</em>, 21(3), 487–504.</li>
+          <li><strong>백근영</strong> (2020). 영유아기 자녀를 둔 어머니의 불확실성에 대한 인내력 부족이 우울에 미치는 영향. <em>상담학연구</em>, 21(6), 165–200.</li>
+          <li><strong>백근영</strong> (2020). 평생교육 단과대학 재학생들의 불확실성에 대한 인내력 부족과 학업지연행동 간의 관계: 회피/분산적 정서조절 양식의 매개효과 및 연령대에 따른 다집단 분석. <em>상담학연구</em>, 21(2), 147–169.</li>
+          <li><strong>백근영</strong>, 김애란 (2020). 재한 중국 여자 유학생의 성적 대상화 경험이 섭식행동에 미치는 영향. <em>한국심리학회지: 상담 및 심리치료</em>, 32(4), 1615–1646.</li>
+          <li><strong>백근영</strong> (2019). 상담자의 정당한 세상에 대한 믿음과 소수자에 대한 태도의 관계. <em>한국심리학회지: 상담 및 심리치료</em>, 31(4), 1289–1320.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <div id="notices" class="tab-content fade-in lab-interior" lang="ko" hidden>
+    <header class="page-head"><div class="wrap">
+      <p class="crumb">연구실</p>
+      <h1 id="notices-title">공지사항</h1>
+      <p class="lead">연구실 운영 공지와 연구 진행 현황, 학술 활동 소식을 전합니다.</p>
+    </div></header>
+    <main class="page-body wrap" aria-labelledby="notices-title">
+      <div class="tabs notice-tabs" role="tablist" aria-label="공지 및 연구 현황">
+        <button type="button" id="notice-announcements-tab" role="tab" aria-selected="true" aria-controls="notice-announcements" onclick="showNoticePanel('announcements')">공지사항</button>
+        <button type="button" id="notice-projects-tab" role="tab" aria-selected="false" aria-controls="notice-projects" tabindex="-1" onclick="showNoticePanel('projects')">연구 진행 현황</button>
+        <button type="button" id="notice-news-tab" role="tab" aria-selected="false" aria-controls="notice-news" tabindex="-1" onclick="showNoticePanel('news')">연구실 소식</button>
+      </div>
+      <div id="notice-announcements" class="acc-list" role="tabpanel" aria-labelledby="notice-announcements-tab">
 
-
-      <div id="notices" class="tab-content fade-in" lang="ko">
-        <main class="notices-page">
-          <h2>연구실 공지사항</h2>
-          <p class="notices-intro">연구실 운영 공지와 연구 진행 현황, 학술 활동 소식을 전합니다.</p>
-          <div class="people-tabs notice-tabs" role="tablist" aria-label="공지 및 연구 현황">
-            <button type="button" id="notice-announcements-tab" role="tab" aria-selected="true" aria-controls="notice-announcements" onclick="showNoticePanel('announcements')">공지사항</button>
-            <button type="button" id="notice-projects-tab" role="tab" aria-selected="false" aria-controls="notice-projects" tabindex="-1" onclick="showNoticePanel('projects')">연구 진행 현황</button>
-            <button type="button" id="notice-news-tab" role="tab" aria-selected="false" aria-controls="notice-news" tabindex="-1" onclick="showNoticePanel('news')">연구실 소식</button>
+        <details id="notice-20261028" class="acc">
+          <summary><time datetime="2026-10-28">2026년 10월 28일</time><span>일반대학원 개별 연구 미팅 안내</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="acc-body">
+            <p>일반대학원 상담심리전공 학생들과 순번을 정해 개별 연구 미팅을 진행하고자 합니다. 각자의 연구 진행 상황을 점검하고, 어려운 점과 앞으로의 계획을 함께 논의하는 시간입니다.</p>
+            <dl class="facts">
+              <div><dt>미팅 가능 시간</dt><dd>격주 수요일 오전 10시–오후 3시 (한국 시간)</dd></div>
+              <div><dt>순번 및 시간 조율</dt><dd>학생들끼리 미팅 순번과 위 시간대 내 개별 미팅 시간을 조율한 뒤, 정리한 일정을 공유해 주세요.</dd></div>
+              <div><dt>미팅 날짜</dt><dd>첫 미팅 날짜와 이후 일정은 조율 후 확정합니다.</dd></div>
+              <div><dt>준비 사항</dt><dd>현재까지 진행한 연구 내용, 질문이나 어려운 점, 다음 단계에서 할 일을 간단히 정리해 주세요.</dd></div>
+            </dl>
+            <p>일정 조율 및 변경 문의: <a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a></p>
           </div>
-          <div id="notice-announcements" role="tabpanel" aria-labelledby="notice-announcements-tab">
+        </details>
 
-          
-          <details id="notice-20261028" class="notice-entry">
-            <summary><time datetime="2026-10-28">2026년 10월 28일</time><span>일반대학원 개별 연구 미팅 안내</span><span class="notice-toggle" aria-hidden="true">+</span></summary>
-            <div class="notice-body">
-              <p>일반대학원 상담심리전공 학생들과 순번을 정해 개별 연구 미팅을 진행하고자 합니다. 각자의 연구 진행 상황을 점검하고, 어려운 점과 앞으로의 계획을 함께 논의하는 시간입니다.</p>
-              <dl>
-                <div><dt>미팅 가능 시간</dt><dd>격주 수요일 오전 10시–오후 3시 (한국 시간)</dd></div>
-                <div><dt>순번 및 시간 조율</dt><dd>학생들끼리 미팅 순번과 위 시간대 내 개별 미팅 시간을 조율한 뒤, 정리한 일정을 공유해 주세요.</dd></div>
-                <div><dt>미팅 날짜</dt><dd>첫 미팅 날짜와 이후 일정은 조율 후 확정합니다.</dd></div>
-                <div><dt>준비 사항</dt><dd>현재까지 진행한 연구 내용, 질문이나 어려운 점, 다음 단계에서 할 일을 간단히 정리해 주세요.</dd></div>
-              </dl>
-              <p style="margin-top: 14px;">일정 조율 및 변경 문의: <a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a></p>
+        <details class="acc">
+          <summary><time datetime="2026-10-28">2026년 10월 28일</time><span>교육대학원 논문 지도 과정 안내</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="acc-body">
+            <p>교육대학원 학위논문을 준비하는 학생들은 아래 일정을 참고하여 연구 주제 선정부터 자료수집, 논문 작성 및 심사까지 단계적으로 준비해 주세요.</p>
+            <ol class="steps">
+              <li><h3>3학기 이후 방학 말 · 4학기 시작 전: 연구 주제 미팅</h3>
+                <p>4학기가 시작되기 전에 반드시 한 차례 미팅을 진행하여 연구 주제를 정합니다. 관심 있는 연구 분야와 주제, 관련 선행논문을 읽고 분석한 내용을 정리해 오세요. 처음부터 완성된 연구계획서를 준비할 필요는 없지만, 무엇에 관심이 있으며 어떤 질문을 탐구하고 싶은지 설명할 수 있도록 준비해 주세요.</p></li>
+              <li><h3>4학기: 연구계획 구체화 및 IRB 신청</h3>
+                <p>4학기 중 두 차례의 IRB 신청 기회가 있으므로, 해당 일정을 확인하여 신청을 준비합니다. 신청 전까지 연구 주제와 연구 방법을 충분히 구체화하고 지도 과정에서 검토받아야 합니다. 구체적인 접수 일정은 해당 학기의 공지를 확인해 주세요.</p></li>
+              <li><h3>4학기 말–방학: 자료수집</h3>
+                <p>IRB 승인 등 필요한 절차를 마친 뒤, 4학기 말부터 자료수집을 진행하여 방학 중 완료하는 것을 목표로 합니다. 연구 대상과 모집 상황을 고려해 일정을 미리 계획해 주세요.</p></li>
+              <li><h3>4학기 이후 방학 말: 서론 초안 제출</h3>
+                <p>방학이 끝날 무렵에는 서론 초안을 보내 피드백을 받아야 합니다. 자료수집과 함께 논문 작성을 진행하여, 5학기 시작 전에 연구의 필요성, 선행연구 검토, 연구 목적 및 연구문제를 정리해 주세요.</p></li>
+              <li><h3>5학기 첫 달: 분석 결과 검토 및 확정</h3>
+                <p>5학기 첫 달 안에 자료분석 결과를 검토받고 확정해야 합니다. 이후 확정된 결과를 바탕으로 결과와 논의 부분을 작성하고, 논문 전체를 수정·보완합니다.</p></li>
+              <li><h3>5학기 말 · 방학 직전: 학위논문 심사</h3>
+                <p>5학기 방학 직전의 학위논문 심사를 목표로 준비합니다. 심사 신청 및 제출 기한은 교육대학원의 공식 일정을 확인하고, 검토와 수정에 필요한 시간을 충분히 확보해 주세요.</p></li>
+            </ol>
+            <div class="note-box">
+              <h3>논문 지도 상담 안내</h3>
+              <p>논문 지도를 희망하는 교육대학원 학생은 현재 학기와 관계없이 연락해 주세요. 아직 연구 주제가 정해지지 않았더라도 관심 분야와 앞으로의 연구 방향을 함께 논의할 수 있습니다.</p>
+              <p>상담 및 미팅 문의: <a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a></p>
             </div>
-          </details>
-          <details class="notice-entry">
-            <summary><time datetime="2026-10-28">2026년 10월 28일</time><span>교육대학원 논문 지도 과정 안내</span><span class="notice-toggle" aria-hidden="true">+</span></summary>
-            <div class="notice-body">
-              <p>교육대학원 학위논문을 준비하는 학생들은 아래 일정을 참고하여 연구 주제 선정부터 자료수집, 논문 작성 및 심사까지 단계적으로 준비해 주세요.</p>
-              <ol class="thesis-guidance-steps">
-                <li><h3>3학기 이후 방학 말 · 4학기 시작 전: 연구 주제 미팅</h3>
-                  <p>4학기가 시작되기 전에 반드시 한 차례 미팅을 진행하여 연구 주제를 정합니다. 관심 있는 연구 분야와 주제, 관련 선행논문을 읽고 분석한 내용을 정리해 오세요. 처음부터 완성된 연구계획서를 준비할 필요는 없지만, 무엇에 관심이 있으며 어떤 질문을 탐구하고 싶은지 설명할 수 있도록 준비해 주세요.</p></li>
-                <li><h3>4학기: 연구계획 구체화 및 IRB 신청</h3>
-                  <p>4학기 중 두 차례의 IRB 신청 기회가 있으므로, 해당 일정을 확인하여 신청을 준비합니다. 신청 전까지 연구 주제와 연구 방법을 충분히 구체화하고 지도 과정에서 검토받아야 합니다. 구체적인 접수 일정은 해당 학기의 공지를 확인해 주세요.</p></li>
-                <li><h3>4학기 말–방학: 자료수집</h3>
-                  <p>IRB 승인 등 필요한 절차를 마친 뒤, 4학기 말부터 자료수집을 진행하여 방학 중 완료하는 것을 목표로 합니다. 연구 대상과 모집 상황을 고려해 일정을 미리 계획해 주세요.</p></li>
-                <li><h3>4학기 이후 방학 말: 서론 초안 제출</h3>
-                  <p>방학이 끝날 무렵에는 서론 초안을 보내 피드백을 받아야 합니다. 자료수집과 함께 논문 작성을 진행하여, 5학기 시작 전에 연구의 필요성, 선행연구 검토, 연구 목적 및 연구문제를 정리해 주세요.</p></li>
-                <li><h3>5학기 첫 달: 분석 결과 검토 및 확정</h3>
-                  <p>5학기 첫 달 안에 자료분석 결과를 검토받고 확정해야 합니다. 이후 확정된 결과를 바탕으로 결과와 논의 부분을 작성하고, 논문 전체를 수정·보완합니다.</p></li>
-                <li><h3>5학기 말 · 방학 직전: 학위논문 심사</h3>
-                  <p>5학기 방학 직전의 학위논문 심사를 목표로 준비합니다. 심사 신청 및 제출 기한은 교육대학원의 공식 일정을 확인하고, 검토와 수정에 필요한 시간을 충분히 확보해 주세요.</p></li>
-              </ol>
-              <div class="thesis-contact-note">
-                <h3>논문 지도 상담 안내</h3>
-                <p>논문 지도를 희망하는 교육대학원 학생은 현재 학기와 관계없이 연락해 주세요. 아직 연구 주제가 정해지지 않았더라도 관심 분야와 앞으로의 연구 방향을 함께 논의할 수 있습니다.</p>
-                <p>상담 및 미팅 문의: <a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a></p>
-              </div>
-            </div>
-          </details>
-          <details class="notice-entry">
-            <summary><time datetime="2026-10-28">2026년 10월 28일</time><span>논문스터디 안내</span><span class="notice-toggle" aria-hidden="true">+</span></summary>
-            <div class="notice-body">
-              <p>일반대학원과 교육대학원 학생들이 함께 참여하는 온라인 논문스터디를 진행합니다. 매주 논문을 읽고, 돌아가며 발표한 뒤 함께 토론합니다.</p>
-              <dl>
-                <div><dt>참여 대상</dt><dd>일반대학원 및 교육대학원 상담심리전공 학생</dd></div>
-                <div><dt>시간</dt><dd>매주 금요일 오전 11시–오후 1시 (한국 시간)</dd></div>
-                <div><dt>진행 방식</dt><dd>온라인 · 순번제 논문 발표 및 토론</dd></div>
-                <div><dt>사전 준비</dt><dd>참여자는 해당 주의 논문을 미리 읽고, 궁금한 점과 함께 논의하고 싶은 내용을 준비해 주세요.</dd></div>
-                <div><dt>발표 및 토론</dt><dd>발표자는 돌아가며 맡습니다. 논문의 연구 질문, 연구 방법, 주요 결과와 시사점을 정리하여 발표하고, 이후 참여자들과 연구의 한계 및 각자의 연구에 적용할 점을 함께 토론합니다.</dd></div>
-                <div><dt>일정 안내</dt><dd>첫 모임 날짜, 온라인 접속 링크, 읽을 논문과 발표 순번은 사전에 안내합니다.</dd></div>
-              </dl>
-              <p>참여 및 문의: <a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a></p>
-            </div>
-          </details>
           </div>
-          <div id="notice-projects" role="tabpanel" aria-labelledby="notice-projects-tab" hidden>
-            <p class="project-update">2026년 10월 28일 기준</p>
-<details class="project-record project-disclosure"><summary><span class="project-number">01</span><span class="project-heading"><span class="project-kind">공동연구 프로젝트</span><span class="project-short-title">디지털 사회와 외로움</span></span><span class="project-expand" aria-hidden="true">+</span></summary><div class="project-detail"><p class="project-official-title">디지털 전환 사회에서 외로움의 재구성: 심리-사회구조-디지털 행동 통합 분석을 통한 한국형 디지털 외로움 생성 메커니즘 모델 구축</p><p class="project-status">진행 중</p><dl><div><dt>지원 사업</dt><dd>한국연구재단 글로벌인문사회융합연구지원사업</dd></div><div><dt>연구책임자</dt><dd>안수정 · 명지대학교 심리치료학과</dd></div><div><dt>공동연구자</dt><dd>백근영 · 한국외국어대학교</dd></div><div><dt>참여 학생</dt><dd>박은정 · 한국외국어대학교 일반대학원 박사과정</dd></div></dl></div></details>
-<details class="project-record project-disclosure"><summary><span class="project-number">02</span><span class="project-heading"><span class="project-kind">성찰적 주제분석</span><span class="project-short-title">외모·몸에 대한 기대와 비출산 결정</span></span><span class="project-expand" aria-hidden="true">+</span></summary><div class="project-detail"><p class="project-official-title">한국 20대 후반 여성의 외모와 몸에 관한 사회적 기대 경험과 비출산 결정에 대한 성찰적 주제분석</p><p class="project-status">진행 중</p><dl><div><dt>연구책임자</dt><dd>백근영 · 한국외국어대학교</dd></div><div><dt>외부 공동연구자</dt><dd>황인지 · 연세대학교 교육연구소 연구원</dd></div><div><dt>참여 학생</dt><dd>강윤지 · 한국외국어대학교 일반대학원 석사과정</dd></div></dl></div></details>
-<details class="project-record project-disclosure"><summary><span class="project-number">03</span><span class="project-heading"><span class="project-kind">근거이론 연구</span><span class="project-short-title">자폐 아동의 학교생활과 가족 경험</span></span><span class="project-expand" aria-hidden="true">+</span></summary><div class="project-detail"><p class="project-official-title">기질적으로 불안에 취약한 고기능 자폐 초등학생의 학교생활 어려움과 어머니의 대처 과정: 근거이론 연구</p><p class="project-status">진행 중</p><dl><div><dt>연구책임자</dt><dd>백근영 · 한국외국어대학교</dd></div><div><dt>외부 공동연구자</dt><dd>김애란 · 연세대학교 연구원</dd></div></dl></div></details>
-<details class="project-record project-disclosure"><summary><span class="project-number">04</span><span class="project-heading"><span class="project-kind">앱 개발 연구</span><span class="project-short-title">사회적 추론 학습을 위한 챗봇</span></span><span class="project-expand" aria-hidden="true">+</span></summary><div class="project-detail"><p class="project-official-title">초등학교 4–6학년 고기능 ASD 아동을 위한 해석편향 수정훈련 기반 챗봇형 앱 개발: 사회적 추론 학습을 중심으로</p><p class="project-status">진행 중</p><dl><div><dt>연구책임자</dt><dd>백근영 · 한국외국어대학교</dd></div><div><dt>참여 학생</dt><dd>박은정 · 한국외국어대학교 일반대학원 박사과정</dd></div></dl></div></details>
-<details class="project-record project-disclosure"><summary><span class="project-number">05</span><span class="project-heading"><span class="project-kind">한·중 비교 연구</span><span class="project-short-title">성인 ADHD와 직무역량</span></span><span class="project-expand" aria-hidden="true">+</span></summary><div class="project-detail"><p class="project-official-title">성인 ADHD 증상과 직무 관련 역량: 한국과 중국 직장인의 비교 및 심리적 기제 탐색</p><p class="project-status">진행 중</p><dl><div><dt>연구진</dt><dd>백근영 · 한국외국어대학교<br>이의연 · 연세대학교 교육연구소</dd></div></dl></div></details>
-<details class="project-record project-disclosure"><summary><span class="project-number">06</span><span class="project-heading"><span class="project-kind">패널자료 연구</span><span class="project-short-title">청년의 결혼·출산의도</span></span><span class="project-expand" aria-hidden="true">+</span></summary><div class="project-detail"><p class="project-official-title">한국 청년의 결혼·출산의도 예측 요인에 관한 성별 비교 연구: 가정 위험요인과 개인 심리요인을 중심으로</p><p class="project-status">진행 중</p><dl><div><dt>연구책임자</dt><dd>백근영 · 한국외국어대학교</dd></div></dl></div></details>
+        </details>
+
+        <details class="acc">
+          <summary><time datetime="2026-10-28">2026년 10월 28일</time><span>논문스터디 안내</span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="acc-body">
+            <p>일반대학원과 교육대학원 학생들이 함께 참여하는 온라인 논문스터디를 진행합니다. 매주 논문을 읽고, 돌아가며 발표한 뒤 함께 토론합니다.</p>
+            <dl class="facts">
+              <div><dt>참여 대상</dt><dd>일반대학원 및 교육대학원 상담심리전공 학생</dd></div>
+              <div><dt>시간</dt><dd>매주 금요일 오전 11시–오후 1시 (한국 시간)</dd></div>
+              <div><dt>진행 방식</dt><dd>온라인 · 순번제 논문 발표 및 토론</dd></div>
+              <div><dt>사전 준비</dt><dd>참여자는 해당 주의 논문을 미리 읽고, 궁금한 점과 함께 논의하고 싶은 내용을 준비해 주세요.</dd></div>
+              <div><dt>발표 및 토론</dt><dd>발표자는 돌아가며 맡습니다. 논문의 연구 질문, 연구 방법, 주요 결과와 시사점을 정리하여 발표하고, 이후 참여자들과 연구의 한계 및 각자의 연구에 적용할 점을 함께 토론합니다.</dd></div>
+              <div><dt>일정 안내</dt><dd>첫 모임 날짜, 온라인 접속 링크, 읽을 논문과 발표 순번은 사전에 안내합니다.</dd></div>
+            </dl>
+            <p>참여 및 문의: <a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a></p>
           </div>
-          <div id="notice-news" role="tabpanel" aria-labelledby="notice-news-tab" hidden>
-            <div id="news" lang="en">
-          <div id="news-year-tabs" role="tablist" aria-label="Lab news by year" class="news-year-tabs"></div>
+        </details>
+      </div>
+      <div id="notice-projects" role="tabpanel" aria-labelledby="notice-projects-tab" hidden>
+        <p class="project-update">2026년 10월 28일 기준</p>
+
+        <details class="project-record"><summary><span class="project-number">01</span><span class="project-heading"><span class="project-kind">공동연구 프로젝트</span><span class="project-short-title">디지털 사회와 외로움</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="project-detail"><p class="project-official-title">디지털 전환 사회에서 외로움의 재구성: 심리-사회구조-디지털 행동 통합 분석을 통한 한국형 디지털 외로움 생성 메커니즘 모델 구축</p><span class="badge">진행 중</span>
+            <dl><div><dt>지원 사업</dt><dd>한국연구재단 글로벌인문사회융합연구지원사업</dd></div><div><dt>연구책임자</dt><dd>안수정 · 명지대학교 심리치료학과</dd></div><div><dt>공동연구자</dt><dd>백근영 · 한국외국어대학교</dd></div><div><dt>참여 학생</dt><dd>박은정 · 한국외국어대학교 일반대학원 박사과정</dd></div></dl></div></details>
+
+        <details class="project-record"><summary><span class="project-number">02</span><span class="project-heading"><span class="project-kind">성찰적 주제분석</span><span class="project-short-title">외모·몸에 대한 기대와 비출산 결정</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="project-detail"><p class="project-official-title">한국 20대 후반 여성의 외모와 몸에 관한 사회적 기대 경험과 비출산 결정에 대한 성찰적 주제분석</p><span class="badge">진행 중</span>
+            <dl><div><dt>연구책임자</dt><dd>백근영 · 한국외국어대학교</dd></div><div><dt>외부 공동연구자</dt><dd>황인지 · 연세대학교 교육연구소 연구원</dd></div><div><dt>참여 학생</dt><dd>강윤지 · 한국외국어대학교 일반대학원 석사과정</dd></div></dl></div></details>
+
+        <details class="project-record"><summary><span class="project-number">03</span><span class="project-heading"><span class="project-kind">근거이론 연구</span><span class="project-short-title">자폐 아동의 학교생활과 가족 경험</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="project-detail"><p class="project-official-title">기질적으로 불안에 취약한 고기능 자폐 초등학생의 학교생활 어려움과 어머니의 대처 과정: 근거이론 연구</p><span class="badge">진행 중</span>
+            <dl><div><dt>연구책임자</dt><dd>백근영 · 한국외국어대학교</dd></div><div><dt>외부 공동연구자</dt><dd>김애란 · 연세대학교 연구원</dd></div></dl></div></details>
+
+        <details class="project-record"><summary><span class="project-number">04</span><span class="project-heading"><span class="project-kind">앱 개발 연구</span><span class="project-short-title">사회적 추론 학습을 위한 챗봇</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="project-detail"><p class="project-official-title">초등학교 4–6학년 고기능 ASD 아동을 위한 해석편향 수정훈련 기반 챗봇형 앱 개발: 사회적 추론 학습을 중심으로</p><span class="badge">진행 중</span>
+            <dl><div><dt>연구책임자</dt><dd>백근영 · 한국외국어대학교</dd></div><div><dt>참여 학생</dt><dd>박은정 · 한국외국어대학교 일반대학원 박사과정</dd></div></dl></div></details>
+
+        <details class="project-record"><summary><span class="project-number">05</span><span class="project-heading"><span class="project-kind">한·중 비교 연구</span><span class="project-short-title">성인 ADHD와 직무역량</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="project-detail"><p class="project-official-title">성인 ADHD 증상과 직무 관련 역량: 한국과 중국 직장인의 비교 및 심리적 기제 탐색</p><span class="badge">진행 중</span>
+            <dl><div><dt>연구진</dt><dd>백근영 · 한국외국어대학교<br>이의연 · 연세대학교 교육연구소</dd></div></dl></div></details>
+
+        <details class="project-record"><summary><span class="project-number">06</span><span class="project-heading"><span class="project-kind">패널자료 연구</span><span class="project-short-title">청년의 결혼·출산의도</span></span><span class="plus" aria-hidden="true">+</span></summary>
+          <div class="project-detail"><p class="project-official-title">한국 청년의 결혼·출산의도 예측 요인에 관한 성별 비교 연구: 가정 위험요인과 개인 심리요인을 중심으로</p><span class="badge">진행 중</span>
+            <dl><div><dt>연구책임자</dt><dd>백근영 · 한국외국어대학교</dd></div></dl></div></details>
+      </div>
+      <div id="notice-news" role="tabpanel" aria-labelledby="notice-news-tab" hidden>
+        <div id="news">
+          <div id="news-year-tabs" role="tablist" aria-label="연도별 소식" class="year-tabs"></div>
           <div id="news-year-panel" role="tabpanel" tabindex="0">
-          <article data-news-year="2026" class="mb-12 pb-12 border-b border-slate-300/60">
-            <p class="text-xs text-gray-500 mb-2">CONFERENCE · June 24–27, 2026 · Osaka, Japan</p>
-            <h3 class="text-lg font-bold hufs-blue mb-3">Participation in the SPR 57th International Annual Meeting</h3>
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">Professor Keun Young Baek participated in the 57th International Annual Meeting of the Society for Psychotherapy Research (SPR), held at Ritsumeikan University in Osaka, Japan. The meeting brought together psychotherapy researchers from around the world. Photos from the visit include the conference auditorium, a research poster on social functioning in children and adolescents with high-functioning ASD, and the conference badge.</p>
-<div class="news-gallery"><figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="Enlarge: Research poster at the SPR meeting"><img src="3.jpeg" alt="Research poster at the SPR meeting" class="" loading="lazy" decoding="async"></button></figure><figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="Enlarge: Conference auditorium"><img src="1.jpeg" alt="Conference auditorium" class="" loading="lazy" decoding="async"></button></figure><figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="Enlarge: SPR 2026 conference badge"><img src="2.jpeg" alt="SPR 2026 conference badge" class="rotate-photo" loading="lazy" decoding="async"></button></figure></div>
-          </article>
-          <article data-news-year="2026">
-            <p class="text-xs text-gray-500 mb-2">ACADEMIC VISIT · June 25, 2026 · Japan</p>
-            <h3 class="text-lg font-bold hufs-blue mb-3">Visit to Ritsumeikan University’s Graduate School of Professional Teacher Education</h3>
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">On June 25, 2026, Professor Keun Young Baek, together with graduate students Soo Song and Sunwoo Lee, visited the Graduate School of Professional Teacher Education at Ritsumeikan University. Discussions with Professors Katsunori Ida and Ayako Numata focused on differences in teacher supply and demand between South Korea and Japan, as well as issues related to school non-attendance (futōkō). The researchers agreed to pursue further collaborative research.</p>
-            <p class="text-sm text-gray-700 leading-relaxed mb-6">Following the visit, a joint research proposal was submitted to the 2027 NRF–JSPS Korea–Japan Cooperation Program (Joint Research), involving the National Research Foundation of Korea (NRF) and the Japan Society for the Promotion of Science (JSPS). The proposed collaboration focuses on pathways into social withdrawal among young people in South Korea and Japan. <span class="font-medium">Status: Application submitted; funding decision pending.</span></p>
-<div class="news-gallery"><figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="Enlarge: Ritsumeikan University campus"><img src="4.jpeg" alt="Ritsumeikan University campus" class="" loading="lazy" decoding="async"></button></figure><figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="Enlarge: Learning and collaboration space"><img src="5.jpeg" alt="Learning and collaboration space" class="" loading="lazy" decoding="async"></button></figure><figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="Enlarge: Teaching materials and educational resources"><img src="6.jpeg" alt="Teaching materials and educational resources" class="" loading="lazy" decoding="async"></button></figure></div>
-          </article>
-          <p id="news-year-empty" class="text-sm text-gray-500 py-10" hidden></p>
-          </div>
-            </div>
-          </div>
-        </main>
-      </div>
 
-      <div id="neuro-workshops" class="tab-content fade-in" lang="ko">
+            <article data-news-year="2026" class="news-post">
+              <p class="meta">학술대회 · 2026년 6월 24–27일 · 일본 오사카</p>
+              <h3>심리치료연구학회(SPR) 제57차 국제학술대회 참가</h3>
+              <p>백근영 교수가 일본 오사카 리쓰메이칸대학에서 열린 심리치료연구학회(Society for Psychotherapy Research, SPR) 제57차 국제학술대회에 참가했습니다. 세계 각국의 심리치료 연구자들이 한자리에 모인 학술대회였습니다. 사진은 학회장 강당, 고기능 자폐스펙트럼장애 아동·청소년의 사회적 기능에 관한 연구 포스터, 학회 명찰입니다.</p>
+              <div class="news-gallery">
+                <figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="크게 보기: SPR 학술대회 연구 포스터"><img src="3.jpeg" alt="SPR 학술대회 연구 포스터" loading="lazy" decoding="async"></button></figure>
+                <figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="크게 보기: 학회장 강당"><img src="1.jpeg" alt="학회장 강당" loading="lazy" decoding="async"></button></figure>
+                <figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="크게 보기: SPR 2026 학회 명찰"><img src="2.jpeg" alt="SPR 2026 학회 명찰" class="rotate-photo" loading="lazy" decoding="async"></button></figure>
+              </div>
+            </article>
+
+            <article data-news-year="2026" class="news-post">
+              <p class="meta">학술 교류 · 2026년 6월 25일 · 일본</p>
+              <h3>리쓰메이칸대학 교직대학원 방문</h3>
+              <p>2026년 6월 25일, 백근영 교수가 대학원생 Soo Song, 이선우와 함께 리쓰메이칸대학 교직대학원을 방문했습니다. Katsunori Ida 교수, Ayako Numata 교수와 한국과 일본의 교원 수급 차이, 그리고 부등교(不登校) 문제를 중심으로 논의했으며, 앞으로 공동 연구를 이어 가기로 했습니다.</p>
+              <p>방문 이후 한국연구재단(NRF)과 일본학술진흥회(JSPS)의 2027년 한·일 협력연구사업(공동연구)에 공동 연구계획서를 제출했습니다. 한국과 일본 청년이 사회적 은둔에 이르는 경로를 주제로 합니다. <strong>현재 상태: 신청 완료, 선정 결과 대기 중</strong></p>
+              <div class="news-gallery">
+                <figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="크게 보기: 리쓰메이칸대학 캠퍼스"><img src="4.jpeg" alt="리쓰메이칸대학 캠퍼스" loading="lazy" decoding="async"></button></figure>
+                <figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="크게 보기: 학습 및 협업 공간"><img src="5.jpeg" alt="학습 및 협업 공간" loading="lazy" decoding="async"></button></figure>
+                <figure class="news-photo"><button type="button" onclick="openPhoto(this)" aria-label="크게 보기: 교수 자료와 교육 자원"><img src="6.jpeg" alt="교수 자료와 교육 자원" loading="lazy" decoding="async"></button></figure>
+              </div>
+            </article>
+
+            <p id="news-year-empty" class="empty" hidden></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<div id="neuro-workshops" class="tab-content fade-in" lang="ko">
+        <header class="workshop-heading">
+          <div>
+            <p>워크샵</p>
+            <h1>신경발달장애 워크샵</h1>
+          </div>
+        </header>
         <main class="program-page">
           <section aria-labelledby="neuro-board-heading">
-            <h1 id="neuro-board-heading">워크샵 소식</h1>
+            <h2 id="neuro-board-heading">워크샵 소식</h2>
             <article class="workshop-announcement" id="workshop-20261230" lang="ko" aria-labelledby="december-workshop-title">
               <div class="workshop-poster-frame">
                 <img class="workshop-poster" src="workshop-20261230.png?v=5" width="1588" height="2246" fetchpriority="high"
-                   alt="신경발달장애 아동을 위한 사회인지 중재전략 워크숍 포스터. 자세한 행사 정보와 신청 링크는 아래에서 확인하실 수 있습니다.">
+                     alt="12월 30일 신경발달장애 아동을 위한 사회인지 중재전략 워크숍 포스터">
               </div>
-              <div class="workshop-actions">
-                <a class="workshop-register" href="https://forms.gle/K7F6YRFeDzo5Puy57">워크숍 신청하기</a>
-                <a href="workshop-20261230.pdf?v=5">포스터 원본 보기 (PDF)</a>
+              <div class="workshop-information">
+                <p class="workshop-deadline"><time datetime="2026-12-28">12월 28일</time> 신청 마감</p>
+                <h3 id="december-workshop-title">신경발달장애 아동을 위한 사회인지 중재전략</h3>
+                <p class="workshop-subtitle">타인과 의미 있는 관계 형성하기</p>
+                <p class="workshop-description">인지행동치료 관점에서 신경발달장애 아동의 사회성을 <strong>정서지각, 사회지각, 마음이론, 귀납추론</strong>의 네 측면으로 나누어 살펴봅니다. 허성희 선생님이 실제 사례를 소개하고 집에서 아이와 함께 해 볼 수 있는 활동을 시연합니다.</p>
+                <div class="workshop-actions">
+                  <a class="workshop-register" href="https://forms.gle/K7F6YRFeDzo5Puy57">워크숍 신청하기</a>
+                  <a href="workshop-20261230.pdf?v=5">포스터 원본 보기 (PDF)</a>
+                </div>
+                <dl class="workshop-facts">
+                  <div><dt>일시</dt><dd><time datetime="2026-12-30T10:00:00+09:00">2026년 12월 30일(수) 오전 10시</time> ~ 낮 12시</dd></div>
+                  <div><dt>진행 방식</dt><dd>Zoom 온라인 워크숍 · 참가비 무료</dd></div>
+                  <div><dt>참여 대상</dt><dd>신경발달장애 아동의 부모님과 관련 전공 학생</dd></div>
+                  <div><dt>강사</dt><dd>허성희 (공간과 공감 인지심리연구소 · 명지대학교 아동학 박사)</dd></div>
+                  <div><dt>강의자료</dt><dd>워크숍에 처음부터 끝까지 참석한 분께만 제공합니다.</dd></div>
+                  <div><dt>신청 마감</dt><dd><time datetime="2026-12-28">2026년 12월 28일(월)</time>까지</dd></div>
+                  <div><dt>주관</dt><dd><a href="https://psvplab.github.io/PSVP-Lab/">한국외국어대학교 사회적 취약성 심리 연구실</a></dd></div>
+                  <div><dt>공동 주관</dt><dd>연세서울로심리상담센터</dd></div>
+                  <div><dt>문의</dt><dd><a href="https://open.kakao.com/o/sVjwLDZi">카카오톡 오픈채팅</a></dd></div>
+                </dl>
               </div>
-              <h2 id="december-workshop-title">신경발달장애 아동을 위한 사회인지 중재전략</h2>
-              <p class="workshop-subtitle">타인과 의미 있는 관계 형성하기</p>
-              <p>인지행동치료 관점에서 신경발달장애 아동의 사회성을 <strong>정서지각, 사회지각, 마음이론, 귀납추론</strong>의 네 측면으로 나누어 살펴봅니다. 허성희 선생님이 실제 사례를 소개하고 집에서 아이와 함께 해 볼 수 있는 활동을 시연합니다.</p>
-              <dl class="workshop-facts">
-                <div><dt>일시</dt><dd><time datetime="2026-12-30T10:00:00+09:00">2026년 12월 30일(수) 오전 10시</time> ~ 낮 12시</dd></div>
-                <div><dt>진행 방식</dt><dd>Zoom 온라인 워크숍 · 참가비 무료</dd></div>
-                <div><dt>참여 대상</dt><dd>신경발달장애 아동의 부모님과 관련 전공 학생</dd></div>
-                <div><dt>강사</dt><dd>허성희 (공간과 공감 인지심리연구소 · 명지대학교 아동학 박사)</dd></div>
-                <div><dt>강의자료</dt><dd>워크숍에 처음부터 끝까지 참석한 분께만 제공합니다.</dd></div>
-                <div><dt>신청 마감</dt><dd><time datetime="2026-12-28">2026년 12월 28일(월)</time>까지</dd></div>
-                <div><dt>주관</dt><dd><a href="https://psvplab.github.io/PSVP-Lab/">한국외국어대학교 사회적 취약성 심리 연구실</a></dd></div>
-                <div><dt>공동 주관</dt><dd>연세서울로심리상담센터</dd></div>
-                <div><dt>문의</dt><dd><a href="https://open.kakao.com/o/sVjwLDZi">카카오톡 오픈채팅</a></dd></div>
-              </dl>
             </article>
           </section>
 
           <section aria-labelledby="neuro-research-heading">
-            <h2 id="neuro-research-heading" class="map-heading">관련 연구</h2>
-            <figure class="research-map" aria-labelledby="neuro-map-caption">
-              <figcaption id="neuro-map-caption"><span>신경발달장애 <span>아동·청소년</span></span></figcaption>
-              <ul role="list">
+            <div class="workshop-research-heading">
+              <h2 id="neuro-research-heading">관련 연구 주제</h2>
+              <a href="#lab-publications">연구실 실적물 보기 <span aria-hidden="true">→</span></a>
+            </div>
+            <ul class="workshop-topics" role="list">
                 <li>
-                  <h3>사회성</h3>
-                  <p>사회적 주의 · 사회적 인지 · 사회적 기술</p>
+                  <h3>또래의 마음을 읽는 단서</h3>
+                  <p>친구가 인사에 답하지 않았을 때, 아이는 친구의 표정이나 주변 상황을 보고 어떤 이유를 떠올릴까요?</p>
+                  <p class="map-keywords">사회적 주의 · 사회적 인지 · 사회적 기술</p>
                 </li>
                 <li>
-                  <h3>정서와 행동</h3>
-                  <p>정서 조절 · 불안 · 행동 기술</p>
+                  <h3>감정 조절과 또래 관계</h3>
+                  <p>부모의 불안과 양육 태도는 ADHD 성향이 있는 아이가 감정을 조절하고 또래와 어울리는 과정과 어떻게 연결될까요?</p>
+                  <p class="map-keywords">정서 조절 · 양육 태도 · 사회적 기술</p>
                 </li>
                 <li>
-                  <h3>학교와 가족</h3>
-                  <p>또래 관계 · 학교생활 · 부모의 대처</p>
+                  <h3>학교생활과 가족의 대처</h3>
+                  <p>불안을 쉽게 느끼는 자폐 스펙트럼 초등학생은 학교에서 어떤 순간에 어려움을 겪고, 어머니는 그때 어떻게 대처할까요?</p>
+                  <p class="map-keywords">학교생활 · 불안 · 부모의 대처</p>
                 </li>
-              </ul>
-            </figure>
+            </ul>
           </section>
         </main>
       </div>
 
-      <div id="eating-workshops" class="tab-content fade-in" lang="ko">
+<div id="eating-workshops" class="tab-content fade-in" lang="ko">
+        <header class="workshop-heading">
+          <div>
+            <p>워크샵</p>
+            <h1>여성심리 워크샵</h1>
+          </div>
+        </header>
         <main class="program-page">
           <section aria-labelledby="eating-board-heading">
-            <h1 id="eating-board-heading">워크샵 소식</h1>
+            <h2 id="eating-board-heading">워크샵 소식</h2>
             <p>워크샵 일정이 확정되면 이곳에 날짜와 참여 방법을 안내하겠습니다.</p>
           </section>
 
+          <section class="objectification-theory" aria-labelledby="objectification-heading">
+            <h2 class="map-heading" id="objectification-heading">대상화 이론 소개</h2>
+            <p class="theory-lead">프레드릭슨과 로버츠(Fredrickson &amp; Roberts, 1997)는 여성이 일상에서 몸과 외모로 평가받는 경험이 마음 건강과 어떻게 연결되는지 설명하기 위해 대상화 이론을 제안했습니다.</p>
+            <p class="theory-lead">이 이론에 따르면, 반복해서 외모로 평가받은 사람은 사회가 정한 외모 기준을 자기 것으로 받아들이고 남의 눈에 자기 몸이 어떻게 보이는지 자주 점검할 수 있습니다. 이러한 자기 대상화는 신체 수치심과 외모 불안, 나아가 섭식 문제나 우울과도 관련될 수 있습니다.</p>
+
+            <!-- 도식: 청록색 실선은 이론의 기본 경로, 갈색 점선은 연구실 연구입니다. -->
+            <div class="theory-figure">
+              <svg viewBox="0 0 1040 460" role="img" aria-labelledby="obj-fig-title obj-fig-desc">
+                <title id="obj-fig-title">대상화 이론의 경로와 연구실 연구</title>
+                <desc id="obj-fig-desc">성적 대상화 경험이 자기 대상화(외모에 대한 사회문화적 기준 내면화, 신체 감시)를 거쳐 신체 수치심과 마음 건강의 어려움으로 이어지는 기본 경로 위에, 연구실이 살펴본 세 가지를 갈색 점선으로 표시한 그림입니다. 인종차별 경험은 성적 대상화 경험에서 내면화와 신체 감시로 가는 경로의 조절변인입니다.</desc>
+                <defs>
+                  <marker id="objectification-path-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#175951"/></marker>
+                  <marker id="objectification-study-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#884525"/></marker>
+                </defs>
+
+                <!-- 범례 -->
+                <line x1="20" y1="22" x2="56" y2="22" stroke="#175951" stroke-width="2"/>
+                <text x="64" y="27" class="fig-legend">대상화 이론의 기본 경로</text>
+                <line x1="250" y1="22" x2="286" y2="22" stroke="#884525" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="294" y="27" class="fig-legend">연구실에서 살펴본 부분</text>
+
+                <!-- 자기 대상화 묶음 -->
+                <rect x="258" y="92" width="304" height="222" rx="12" class="fig-group"/>
+                <text x="410" y="117" text-anchor="middle" class="fig-group-label">자기 대상화</text>
+
+                <!-- 기본 경로 -->
+                <g class="fig-box">
+                  <rect x="20" y="171" width="180" height="84" rx="8"/>
+                  <rect x="272" y="132" width="276" height="66" rx="8"/>
+                  <rect x="272" y="232" width="276" height="66" rx="8"/>
+                  <rect x="625" y="171" width="160" height="84" rx="8"/>
+                  <rect x="835" y="171" width="185" height="84" rx="8"/>
+                </g>
+                <g class="fig-arrow">
+                  <line x1="204" y1="203" x2="268" y2="167" marker-end="url(#objectification-path-arrow)"/>
+                  <line x1="204" y1="223" x2="268" y2="263" marker-end="url(#objectification-path-arrow)"/>
+                  <line x1="552" y1="167" x2="621" y2="201" marker-end="url(#objectification-path-arrow)"/>
+                  <line x1="552" y1="263" x2="621" y2="227" marker-end="url(#objectification-path-arrow)"/>
+                  <line x1="789" y1="213" x2="831" y2="213" marker-end="url(#objectification-path-arrow)"/>
+                </g>
+                <g text-anchor="middle">
+                  <text x="110" y="209" class="fig-title">성적 대상화 경험</text>
+                  <text x="110" y="232" class="fig-sub">외모 평가 · 시선 · 미디어</text>
+                  <text x="410" y="171" class="fig-title fig-title-sm">외모에 대한 사회문화적 기준 내면화</text>
+                  <text x="410" y="261" class="fig-title fig-title-sm">신체 감시</text>
+                  <text x="410" y="282" class="fig-sub">겉모습을 계속 점검하기</text>
+                  <text x="705" y="209" class="fig-title">신체 수치심</text>
+                  <text x="705" y="232" class="fig-sub">외모 불안</text>
+                  <text x="927" y="209" class="fig-title">마음 건강의 어려움</text>
+                  <text x="927" y="232" class="fig-sub">섭식 문제 · 우울</text>
+                </g>
+
+                <!-- 연구실 연구 ① -->
+                <rect x="10" y="161" width="200" height="104" rx="12" class="fig-study-line"/>
+                <text x="12" y="128" class="fig-study-title">① 청소년 여성의 성적 대상화 경험</text>
+                <text x="12" y="148" class="fig-study-sub">Hwang &amp; Baek (2026)</text>
+
+                <!-- 연구실 연구 ②: 조절변인 -->
+                <path d="M236 372V190" class="fig-study-line" marker-end="url(#objectification-study-arrow)"/>
+                <circle cx="236" cy="243" r="4.5" fill="#884525"/>
+                <rect x="225" y="376" width="290" height="66" rx="8" class="fig-study-line"/>
+                <text x="370" y="403" text-anchor="middle" class="fig-study-title">② 인종차별 경험 (조절변인)</text>
+                <text x="370" y="424" text-anchor="middle" class="fig-study-sub">재한 중국 여자 유학생 · 백근영, 김애란 (2020)</text>
+
+                <!-- 연구실 연구 ③ -->
+                <path d="M70 265V372" class="fig-study-line" marker-end="url(#objectification-study-arrow)"/>
+                <rect x="10" y="376" width="195" height="66" rx="8" class="fig-study-line"/>
+                <text x="107" y="403" text-anchor="middle" class="fig-study-title">③ 비출산 결정 (진행 중)</text>
+                <text x="107" y="424" text-anchor="middle" class="fig-study-sub">외모·몸에 대한 사회적 기대</text>
+              </svg>
+              <div class="theory-mobile">
+                <h3 class="theory-caption">대상화 이론의 경로와 연구실 연구</h3>
+                <ol role="list">
+                  <li><strong>성적 대상화 경험</strong><p>일상과 미디어에서 몸과 외모로 평가받는 경험</p>
+                    <p class="theory-note">① 청소년 여성이 경험한 성적 대상화<br>③ 외모·몸에 대한 사회적 기대와 비출산 결정</p></li>
+                  <li><strong>자기 대상화</strong><p>사회의 외모 기준을 내면화하고 자신의 겉모습을 지속적으로 점검하는 신체 감시</p>
+                    <p class="theory-note">② 재한 중국 여자 유학생 연구에서는 인종차별 경험이 성적 대상화와 자기 대상화의 관계를 조절하는지 살펴봤습니다.</p></li>
+                  <li><strong>신체 수치심과 외모 불안</strong></li>
+                  <li><strong>마음 건강의 어려움</strong><p>섭식 문제 · 우울</p></li>
+                </ol>
+              </div>
+            </div>
+
+            <h3 class="study-heading">그림 속 연구실 연구</h3>
+            <ol class="study-key" role="list">
+              <li><span class="mark">①</span><span lang="en">Hwang, I. C., &amp; Baek, K. Y. (2026). Facing Sexual Objectification: A Qualitative Study on South Korean Adolescent Girls’ Perspectives. <em>The Counseling Psychologist</em>, 54(3), 354–397.</span></li>
+              <li><span class="mark">②</span><span>백근영, 김애란 (2020). 재한 중국 여자 유학생의 성적 대상화 경험이 섭식행동에 미치는 영향. <em>한국심리학회지: 상담 및 심리치료</em>, 32(4), 1615–1646.</span></li>
+              <li><span class="mark">③</span><span>한국 20대 후반 여성의 외모와 몸에 관한 사회적 기대 경험과 비출산 결정에 대한 성찰적 주제분석 (진행 중)</span></li>
+            </ol>
+            <p class="theory-ref" lang="en">Fredrickson, B. L., &amp; Roberts, T.-A. (1997). Objectification theory: Toward understanding women’s lived experiences and mental health risks. <em>Psychology of Women Quarterly</em>, 21(2), 173–206.</p>
+          </section>
+
           <section aria-labelledby="eating-research-heading">
-            <h2 id="eating-research-heading" class="map-heading">관련 연구</h2>
-            <figure class="research-map" aria-labelledby="eating-map-caption">
-              <figcaption id="eating-map-caption"><span>여성의 삶과 <span>심리</span></span></figcaption>
-              <ul role="list">
+            <div class="workshop-research-heading">
+              <h2 id="eating-research-heading">관련 연구 주제</h2>
+              <a href="#lab-publications">연구실 실적물 보기 <span aria-hidden="true">→</span></a>
+            </div>
+            <ul class="workshop-topics" role="list">
                 <li>
                   <h3>외모 평가와 섭식</h3>
-                  <p>외모 기준 · 신체 이미지 · 섭식행동</p>
+                  <p>외모나 몸매로 평가받은 경험은 자기 몸을 바라보는 시선이나 식사 습관과 어떤 관련이 있을까요?</p>
+                  <p class="map-keywords">외모 평가 · 신체 이미지 · 섭식행동</p>
                 </li>
                 <li>
                   <h3>이주여성의 차별 경험</h3>
-                  <p>아시아 이주여성 · 성차별 · 인종차별</p>
+                  <p>한국에 사는 아시아 이주여성은 일상에서 어떤 말이나 행동을 접할 때 성별과 출신 배경에 대한 편견을 함께 느낄까요?</p>
+                  <p class="map-keywords">이주 경험 · 성차별 · 인종차별</p>
                 </li>
                 <li>
                   <h3>어머니의 양육 스트레스</h3>
-                  <p>영유아 양육 · 양육 부담 · 부모 역할</p>
+                  <p>어린 자녀를 키우며 앞일을 예측하기 어렵다고 느낄 때, 그 불안은 부모 역할에 대한 걱정이나 우울감과 어떻게 이어질까요?</p>
+                  <p class="map-keywords">영유아 양육 · 불확실성 · 양육 스트레스</p>
                 </li>
-              </ul>
-            </figure>
+            </ul>
           </section>
         </main>
       </div>
 
-      <div id="counseling" class="tab-content fade-in" lang="ko">
-        <main class="program-page">
-          <h1>상담문의</h1>
-          <p class="program-intro">한국외국어대학교 사회적 취약성 심리 연구실에서는 상담 실습의 일환으로 무료 상담을 제공합니다. 실습생이 지도교수와 수퍼바이저의 지도를 받으며 직접 상담합니다.</p>
+<div id="counseling" class="tab-content fade-in" lang="ko">
+        <header class="counsel-head">
+          <div class="counsel-intro">
+            <p class="counsel-crumb">상담</p>
+            <h1>상담문의</h1>
+            <p class="counsel-lead">한국외국어대학교 사회적 취약성 심리 연구실에서는 상담 실습의 일환으로 무료 상담을 제공합니다. 실습생이 지도교수와 수퍼바이저의 지도를 받으며 직접 상담합니다.</p>
+            <a class="counsel-jump" href="#counsel-inquiry-title">상담 문의서 작성하기 <span aria-hidden="true">↓</span></a>
+          </div>
+        </header>
+        <main class="counsel-page">
+          <section class="counsel-block" aria-labelledby="counsel-guide-title">
+            <h2 id="counsel-guide-title">상담 안내</h2>
+            <dl class="counsel-facts">
+              <div>
+                <dt>상담 대상</dt>
+                <dd>
+                  <ul>
+                    <li>신경발달장애가 있는 초등학교 4학년 이상 아동·청소년과 그 어머니</li>
+                    <li>섭식과 관련해 어려움을 겪는 청소년과 여성</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>상담 장소</dt>
+                <dd>한국외국어대학교 사회적 취약성 심리 연구실</dd>
+              </div>
+            </dl>
+          </section>
 
-          <dl class="counsel-details">
-            <div>
-              <dt>상담 대상</dt>
-              <dd>
-                <ul class="counsel-audiences">
-                  <li>신경발달장애가 있는 초등학교 4학년 이상 아동·청소년과 그 어머니</li>
-                  <li>섭식과 관련해 어려움을 겪는 청소년과 여성</li>
-                </ul>
-              </dd>
-            </div>
-            <div><dt>상담 장소</dt><dd>한국외국어대학교 사회적 취약성 심리 연구실</dd></div>
-          </dl>
-
-          <section aria-labelledby="counsel-process-title">
+          <section class="counsel-block" aria-labelledby="counsel-process-title">
             <h2 id="counsel-process-title">상담은 어떻게 진행되나요?</h2>
-            <ol class="counsel-flow" role="list">
+            <ol class="counsel-process" role="list">
               <li>
                 <h3>사례 논의</h3>
-                <p>실습생, 지도교수, 수퍼바이저(한국상담심리학회 상담심리사 1급)가 함께 각 사례를 논의합니다.</p>
+                <p>실습생과 지도교수, 수퍼바이저(한국상담심리학회 상담심리사 1급)가 함께 상담받는 분의 상황을 살펴봅니다.</p>
               </li>
               <li>
                 <h3>상담 계획 수립</h3>
-                <p>상담을 받는 분의 상황과 어려움에 맞춰 상담 목표와 방법을 정합니다.</p>
+                <p>상담받는 분의 상황과 어려움에 맞춰 상담 목표와 방법을 정합니다.</p>
               </li>
               <li>
                 <h3>실습생의 직접 상담</h3>
@@ -2016,32 +1504,30 @@ nav.site-nav {
             </ol>
           </section>
 
-          <section aria-labelledby="counsel-inquiry-title">
-            <h2 id="counsel-inquiry-title">비공개 상담 문의</h2>
-            <p>아래에서 주제를 선택해 회신받을 이메일을 남겨 주세요. 궁금한 점이나 상담받고 싶은 내용을 짧게 덧붙이셔도 됩니다.</p>
-            <div class="counsel-forms">
-              <details class="counsel-form">
-                <summary>신경발달장애 아동·청소년과 어머니 상담 문의</summary>
-                <p><a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSenqEFM_lZ3oH3TBlZn8B_qP8RR42KPx9uE7YgQMSGQvUVZwA/viewform">신경발달장애 상담 문의서를 새 창에서 작성하기 ↗</a></p>
-                <iframe title="신경발달장애 아동·청소년과 어머니 상담 문의서" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSenqEFM_lZ3oH3TBlZn8B_qP8RR42KPx9uE7YgQMSGQvUVZwA/viewform?embedded=true"></iframe>
+          <section class="counsel-block" aria-labelledby="counsel-inquiry-title">
+            <h2 id="counsel-inquiry-title" tabindex="-1">비공개 상담 문의</h2>
+            <div class="counsel-inquiries">
+              <p>아래에서 상담 주제를 선택하고 문의서에 회신받을 이메일을 남겨 주세요. 궁금한 점이나 상담받고 싶은 내용도 짧게 적으실 수 있습니다.</p>
+              <details class="counsel-option">
+                <summary>신경발달장애 아동·청소년과 어머니 상담 문의<span class="counsel-toggle" aria-hidden="true"></span></summary>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSenqEFM_lZ3oH3TBlZn8B_qP8RR42KPx9uE7YgQMSGQvUVZwA/viewform" target="_blank" rel="noopener noreferrer">신경발달장애 상담 문의서를 새 창에서 작성하기 <span aria-hidden="true">↗</span></a>
+                <iframe id="counsel-neuro-form" title="신경발달장애 아동·청소년과 어머니 상담 문의서" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSenqEFM_lZ3oH3TBlZn8B_qP8RR42KPx9uE7YgQMSGQvUVZwA/viewform?embedded=true"></iframe>
               </details>
-              <details class="counsel-form">
-                <summary>섭식 관련 어려움이 있는 청소년과 여성 상담 문의</summary>
-                <p><a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSdUY2yr1p-sVv-SQGQJOYZCApYSrWNR5QrDDvXjuIeLehPU9A/viewform">섭식 관련 상담 문의서를 새 창에서 작성하기 ↗</a></p>
-                <iframe title="섭식 관련 어려움이 있는 청소년과 여성 상담 문의서" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSdUY2yr1p-sVv-SQGQJOYZCApYSrWNR5QrDDvXjuIeLehPU9A/viewform?embedded=true"></iframe>
+              <details class="counsel-option">
+                <summary>섭식 관련 어려움이 있는 청소년과 여성 상담 문의<span class="counsel-toggle" aria-hidden="true"></span></summary>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdUY2yr1p-sVv-SQGQJOYZCApYSrWNR5QrDDvXjuIeLehPU9A/viewform" target="_blank" rel="noopener noreferrer">섭식 관련 상담 문의서를 새 창에서 작성하기 <span aria-hidden="true">↗</span></a>
+                <iframe id="counsel-eating-form" title="섭식 관련 어려움이 있는 청소년과 여성 상담 문의서" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSdUY2yr1p-sVv-SQGQJOYZCApYSrWNR5QrDDvXjuIeLehPU9A/viewform?embedded=true"></iframe>
               </details>
+              <p class="counsel-mail">이메일 문의 <a href="mailto:psvplab@gmail.com">psvplab@gmail.com</a></p>
             </div>
-            <p class="contact-line"><a href="mailto:psvplab@gmail.com">psvplab@gmail.com</a></p>
           </section>
         </main>
       </div>
-
-      <dialog id="photo-viewer" aria-label="Photo viewer">
-        <button type="button" onclick="document.getElementById('photo-viewer').close()" aria-label="Close photo viewer">Close ✕</button>
-        <img id="viewer-image" alt="">
-      </dialog>
-
-      <footer class="lab-footer" id="contact" lang="ko">
+<dialog id="photo-viewer" aria-label="사진 크게 보기">
+    <button type="button" onclick="document.getElementById('photo-viewer').close()" aria-label="사진 닫기">닫기 ✕</button>
+    <img id="viewer-image" alt="">
+  </dialog>
+<footer class="lab-footer" id="contact" lang="ko">
   <div class="footer-main">
     <div class="footer-identity">
       <a class="brand-wordmark" href="#home" aria-label="PSVP Lab 홈" lang="en">PSVP <i>Lab</i></a>
@@ -2049,7 +1535,7 @@ nav.site-nav {
     </div>
     <dl class="footer-inquiries">
       <div>
-        <dt>연구실 문의</dt>
+        <dt>워크샵 및 상담 문의</dt>
         <dd><a href="mailto:psvplab@gmail.com">psvplab@gmail.com</a></dd>
       </div>
       <div>
@@ -2058,25 +1544,13 @@ nav.site-nav {
       </div>
     </dl>
   </div>
-  <div class="footer-legal" lang="en">
-    <p>© 2026 Professor Baek, K. Y. All Rights Reserved.</p>
-    <p>Hankuk University of Foreign Studies</p>
+  <div class="footer-legal">
+    <p>한국외국어대학교</p>
   </div>
 </footer>
-
-
-    </div>
-  </div>
-
-
-
-  <!-- =========================================================
-       JavaScript
-       ========================================================= -->
-
-  <script>
-
-    // Add future posts with data-news-year="2028", etc.; their year tabs appear automatically.
+</div>
+<script>
+/* ---------- 연구실 소식: 연도 탭 ---------- */
     function initializeNewsYears() {
       const posts = Array.from(document.querySelectorAll('[data-news-year]'));
       const years = new Set(posts.map(post => Number(post.dataset.newsYear)));
@@ -2124,11 +1598,12 @@ nav.site-nav {
       document.getElementById('news-year-panel').setAttribute('aria-labelledby', 'news-year-' + year);
       const empty = document.getElementById('news-year-empty');
       empty.hidden = visibleCount > 0;
-      empty.textContent = 'No news posted for ' + year + ' yet.';
+      empty.textContent = year + '년 소식은 아직 없습니다.';
     }
 
     initializeNewsYears();
 
+    /* ---------- 구성원 탭 ---------- */
     function showPeople(group) {
       ['current', 'alumni'].forEach(name => {
         const active = name === group;
@@ -2138,7 +1613,7 @@ nav.site-nav {
         tab.tabIndex = active ? 0 : -1;
       });
     }
-    document.querySelectorAll('#profile .people-tabs button').forEach(tab => {
+    document.querySelectorAll('#profile .tabs button').forEach(tab => {
       tab.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
@@ -2148,6 +1623,7 @@ nav.site-nav {
       });
     });
 
+    /* ---------- 공지사항 탭 ---------- */
     function showNoticePanel(name) {
       ['announcements', 'projects', 'news'].forEach(key => {
         const active = key === name;
@@ -2172,6 +1648,7 @@ nav.site-nav {
       });
     });
 
+    /* ---------- 사진 크게 보기 ---------- */
     function openPhoto(button) {
       const source = button.querySelector('img');
       const viewer = document.getElementById('viewer-image');
@@ -2180,8 +1657,7 @@ nav.site-nav {
       viewer.className = source.className;
       document.getElementById('photo-viewer').showModal();
     }
-
-    const siteRoutes = {
+const siteRoutes = {
       home: ['main', 'home'],
       'lab-people': ['profile', 'lab'],
       'lab-publications': ['research', 'lab'],
@@ -2195,10 +1671,13 @@ nav.site-nav {
       const hash = window.location.hash.slice(1);
       const workshopLink = hash === 'workshop-20261230' ||
         (!hash && new URLSearchParams(window.location.search).get('notice') === '20261230');
+      const researchHeading = ['neuro-research-heading', 'eating-research-heading', 'objectification-heading']
+        .includes(hash) ? document.getElementById(hash) : null;
       let route = hash;
       if (workshopLink) route = 'neuro-workshops';
-      if (hash === 'notice-20261028') route = 'lab-notices';
-      if (hash === 'eating-counseling' || hash === 'neuro-counseling') route = 'counseling';
+      if (researchHeading) route = researchHeading.closest('.tab-content').id;
+      if (hash === 'notice-20261028' || hash === 'lab-projects') route = 'lab-notices';
+      if (['eating-counseling', 'neuro-counseling', 'counsel-inquiry-title'].includes(hash)) route = 'counseling';
       if (!Object.prototype.hasOwnProperty.call(siteRoutes, route)) route = 'home';
 
       const [pageId, group] = siteRoutes[route];
@@ -2226,8 +1705,9 @@ nav.site-nav {
       let title = selectedPage.querySelector('h1, h2').textContent.trim();
       if (route === 'home') title = 'PSVP Lab';
       if (route === 'neuro-workshops') title = '신경발달장애 워크샵';
-      if (route === 'eating-workshops') title = '여성 워크샵';
+      if (route === 'eating-workshops') title = '여성심리 워크샵';
       document.title = title + ' | 사회적 취약성 심리 연구실';
+      if (hash === 'lab-projects') showNoticePanel('projects');
       if (hash === 'notice-20261028') {
         showNoticePanel('announcements');
         const notice = document.getElementById(hash);
@@ -2235,7 +1715,7 @@ nav.site-nav {
         notice.scrollIntoView();
         return;
       }
-      if (hash === 'contact') {
+      if (hash === 'contact' || hash === 'counsel-inquiry-title' || researchHeading) {
         document.getElementById(hash).scrollIntoView();
         return;
       }
@@ -2243,10 +1723,6 @@ nav.site-nav {
     }
     window.addEventListener('hashchange', renderRoute);
     renderRoute();
-  </script>
-
-
-</div>
-
+</script>
 </body>
 </html>
