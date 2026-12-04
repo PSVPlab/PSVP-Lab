@@ -391,19 +391,51 @@
     .program-page .notice-entry time {color:#48676b;font-size:13px;min-width:132px;font-weight:400;}
     .program-page .notice-body {font-size:15px;}
     #eating-workshops .program-page > section:first-child, #neuro-workshops .program-page > section:first-child {margin-top:0;}
-    #eating-board-heading, #neuro-board-heading {font-size:clamp(19px,2vw,24px);line-height:1.5;letter-spacing:-.035em;color:#224b50;margin:0 0 12px;}
-    .research-map {margin:0;--line:#83a69e;}
-    .research-map figcaption {text-align:center;}
-    .research-map h2 {display:inline-block;color:white;background:#285d56;padding:10px 24px;border-radius:7px;margin:0;font-size:19px;line-height:1.5;}
-    .research-map figcaption::after {content:"";display:block;width:1px;height:17px;margin:auto;background:var(--line);}
-    .research-map ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;}
-    .research-map li {position:relative;padding:31px 18px 18px;text-align:center;}
-    .research-map li::before {content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--line);}
-    .research-map li:first-child::before {left:50%;}
-    .research-map li:last-child::before {right:50%;}
-    .research-map li::after {content:"";position:absolute;top:0;left:50%;height:22px;border-left:1px solid var(--line);}
-    .research-map h3 {color:#245c55;font-size:17px;font-weight:700;margin:0 0 8px;}
-    .research-map p {font-size:15px;line-height:1.8;margin:0 auto;max-width:29ch;}
+    #eating-board-heading, #neuro-board-heading, .program-page .map-heading {
+      color:#254b4d; font-size:18px; font-weight:700; letter-spacing:-.025em;
+      line-height:1.5; margin:0 0 12px;
+    }
+    #neuro-workshops .program-page, #eating-workshops .program-page {max-width:1080px;margin:0 auto;}
+    #eating-workshops section > p {font-size:14px;}
+    .research-map {
+      --paper:#f8faf7; --wire:#9aafa7; --arm:46px; --lead:24px; --hub:132px;
+      display:grid; grid-template-columns:var(--hub) minmax(0,340px); align-items:center; justify-content:center;
+      max-width:800px; padding:24px clamp(18px,5vw,72px); margin:0;
+      background:linear-gradient(120deg,#edf4ef 0%,var(--paper) 55%,#faf9f4 100%);
+      border:1px solid #d7e2da; border-radius:16px;
+    }
+    .research-map figcaption {
+      position:relative; z-index:1; display:grid; place-items:center; text-align:center;
+      width:var(--hub); height:var(--hub); border-radius:50%; background:#234d49; color:white;
+      box-shadow:0 0 0 5px #eff4ed,0 0 0 6px #b8cbc0;
+      font-size:15px; font-weight:700; line-height:1.55; letter-spacing:-.025em;
+    }
+    .research-map figcaption span span {display:block;}
+    .research-map ul {
+      display:grid; grid-auto-rows:1fr; list-style:none; margin:0;
+      padding:0 0 0 calc(var(--arm) + var(--lead));
+    }
+    .research-map li {
+      --ink:#34715e; position:relative; display:flex; flex-direction:column;
+      justify-content:center; padding:10px 0 10px 20px; min-height:64px;
+    }
+    .research-map li:nth-child(2) {--ink:#586f8e;}
+    .research-map li:nth-child(3) {--ink:#986a48;}
+    .research-map li::before {
+      content:""; position:absolute; z-index:1; left:-4px; top:calc(50% - 4px);
+      width:8px; height:8px; border-radius:50%; background:var(--ink);
+      box-shadow:0 0 0 3px var(--paper),0 0 0 4px color-mix(in srgb,var(--ink) 45%,var(--paper));
+    }
+    .research-map li::after {content:"";position:absolute;right:100%;width:var(--arm);pointer-events:none;}
+    .research-map li:first-child::after {
+      top:50%; height:100%; border-top:1px solid var(--wire); border-left:1px solid var(--wire); border-top-left-radius:18px;
+    }
+    .research-map li:nth-child(2)::after {top:50%;width:calc(var(--arm) + var(--lead));border-top:1px solid var(--wire);}
+    .research-map li:last-child::after {
+      bottom:50%; height:100%; border-bottom:1px solid var(--wire); border-left:1px solid var(--wire); border-bottom-left-radius:18px;
+    }
+    .research-map h3 {font-size:15px;line-height:1.45;letter-spacing:-.02em;font-weight:700;color:#233f43;margin:0 0 3px;}
+    .research-map p {font-size:13px;line-height:1.65;color:#4b605f;margin:0;}
     .contact-line a,.counsel-details a {text-decoration:underline;text-underline-offset:3px;}
     .program-link {display:inline-flex;color:#fff;background:#205e58;border-radius:5px;padding:11px 20px;margin-top:15px;font-size:15px;font-weight:700;text-decoration:none;}
     .program-link:hover {background:#134d48;}
@@ -424,15 +456,25 @@
       .program-page .notice-entry summary {display:grid;grid-template-columns:1fr auto;gap:4px 12px;}
       .program-page .notice-entry time{grid-column:1/-1;}
       .counsel-details > div {grid-template-columns:1fr;gap:4px;}
-      .research-map figcaption {text-align:left;}
-      .research-map figcaption::after {display:none;}
-      .research-map ul {grid-template-columns:1fr;margin-left:14px;}
-      .research-map li {text-align:left;padding:14px 0 5px 24px;}
-      .research-map li::before,.research-map li:first-child::before,.research-map li:last-child::before {left:0;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid var(--line);}
-      .research-map li:last-child::before {bottom:auto;height:27px;}
-      .research-map li::after {left:0;top:27px;width:16px;height:0;border-left:0;border-top:1px solid var(--line);}
-      .research-map p {margin:0;max-width:48ch;}
       .counsel-details {padding:14px 19px;}
+    }
+    @media (max-width:580px) {
+      #neuro-workshops .program-page, #eating-workshops .program-page {padding-left:16px;padding-right:16px;}
+      .research-map {display:block;padding:18px 18px 16px;}
+      .research-map figcaption {
+        width:max-content;max-width:100%;height:auto;display:inline-block;padding:6px 14px;
+        border-radius:24px;font-size:13px;box-shadow:0 0 0 2px var(--paper),0 0 0 3px #b8cbc0;
+      }
+      .research-map figcaption span span {display:inline;}
+      .research-map ul {margin-left:13px;padding:5px 0 0 18px;}
+      .research-map li {min-height:55px;padding:9px 0 9px 15px;}
+      .research-map li::after {right:100%!important;left:auto;width:18px!important;}
+      .research-map li:first-child::after,.research-map li:nth-child(2)::after,.research-map li:last-child::after {
+        top:auto;bottom:50%;height:100%;border:0;border-bottom:1px solid var(--wire);
+        border-left:1px solid var(--wire);border-radius:0 0 0 7px;
+      }
+      .research-map li:first-child::after {height:calc(50% + 5px);}
+      .research-map h3 {font-size:14px;}
     }
 
     .counsel-audiences { margin: 0; padding-left: 1.25em; list-style: disc; }
@@ -456,6 +498,74 @@
       .counsel-flow { grid-template-columns: 1fr; gap: 24px; }
       .counsel-flow li + li::before { left: 26px; top: -21px; width: 0; height: 15px; border-top: 0; border-left: 1.5px solid; }
       .counsel-flow li + li::after { left: 23.5px; top: -14px; transform: rotate(135deg); }
+    }
+
+    .workshop-announcement {
+      max-width: 800px;
+      color: #33474b;
+      scroll-margin-top: 9rem;
+    }
+    .workshop-poster-frame {
+      display: grid;
+      justify-items: center;
+      padding: clamp(8px, 1.7vw, 20px);
+      background: #f1f4ef;
+      border: 1px solid #dae3dc;
+      border-radius: 14px;
+    }
+    .workshop-poster {
+      display: block;
+      width: 100%;
+      max-width: 26rem;
+      height: auto;
+      border: 1px solid #d4dfdb;
+      background-color: white;
+      box-shadow: 0 3px 12px #203c3621;
+    }
+    .workshop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 1.1rem;
+      margin: 0.8rem 0 1.6rem;
+    }
+    .workshop-announcement a {
+      color: #205e58;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    .workshop-actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.91rem;
+    }
+    .workshop-actions .workshop-register {
+      padding: 0.6rem 1rem;
+      border-radius: 5px;
+      background: #205e58;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .workshop-actions .workshop-register:hover { background: #164944; }
+    .program-page .workshop-announcement h2 { margin: 0; font-size: 18px; }
+    .workshop-announcement p { margin: 0.8rem 0; line-height: 1.75; font-size: 14px; }
+    .workshop-announcement .workshop-subtitle { margin: 0.2rem 0 0.8rem; color: #4a6265; }
+    .workshop-facts { margin: 1.2rem 0 0; }
+    .workshop-facts > div {
+      display: grid;
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: 1rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid #d7e2de;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .workshop-facts dt { color: #385b59; font-weight: 700; }
+    .workshop-facts dd { margin: 0; }
+    @media (max-width: 560px) {
+      .workshop-facts > div { grid-template-columns: 1fr; gap: 0.15rem; }
     }
 
   </style>
@@ -1492,34 +1602,36 @@
         <main class="program-page">
           <section aria-labelledby="neuro-board-heading">
             <h1 id="neuro-board-heading">워크샵 소식</h1>
-            <details class="notice-entry" id="workshop-20261230">
-            <summary><time datetime="2026-12-30">2026년 12월 30일(수)</time><span>[무료 온라인 워크숍] 신경발달장애 아동을 위한 사회인지 중재전략</span><span class="notice-toggle" aria-hidden="true">+</span></summary>
-            <div class="notice-body">
-              <p style="font-size: 16px; color: #36546a; margin-bottom: 10px;">타인과 의미 있는 관계 형성하기</p>
+            <article class="workshop-announcement" id="workshop-20261230" lang="ko" aria-labelledby="december-workshop-title">
+              <div class="workshop-poster-frame">
+                <img class="workshop-poster" src="workshop-20261230.png?v=5" width="1588" height="2246" fetchpriority="high"
+                   alt="신경발달장애 아동을 위한 사회인지 중재전략 워크숍 포스터. 자세한 행사 정보와 신청 링크는 아래에서 확인하실 수 있습니다.">
+              </div>
+              <div class="workshop-actions">
+                <a class="workshop-register" href="https://forms.gle/K7F6YRFeDzo5Puy57">워크숍 신청하기</a>
+                <a href="workshop-20261230.pdf?v=5">포스터 원본 보기 (PDF)</a>
+              </div>
+              <h2 id="december-workshop-title">신경발달장애 아동을 위한 사회인지 중재전략</h2>
+              <p class="workshop-subtitle">타인과 의미 있는 관계 형성하기</p>
               <p>인지행동치료 관점에서 신경발달장애 아동의 사회성을 <strong>정서지각, 사회지각, 마음이론, 귀납추론</strong>의 네 측면으로 나누어 살펴봅니다. 허성희 선생님이 실제 사례를 소개하고 집에서 아이와 함께 해 볼 수 있는 활동을 시연합니다.</p>
-              <dl>
-                <div><dt>신청 기한</dt><dd><strong>2026년 12월 28일(월)까지</strong></dd></div>
-                <div><dt>일시</dt><dd>2026년 12월 30일(수) 오전 10시 ~ 낮 12시</dd></div>
+              <dl class="workshop-facts">
+                <div><dt>일시</dt><dd><time datetime="2026-12-30T10:00:00+09:00">2026년 12월 30일(수) 오전 10시</time> ~ 낮 12시</dd></div>
                 <div><dt>진행 방식</dt><dd>Zoom 온라인 워크숍 · 참가비 무료</dd></div>
                 <div><dt>참여 대상</dt><dd>신경발달장애 아동의 부모님과 관련 전공 학생</dd></div>
                 <div><dt>강사</dt><dd>허성희 (공간과 공감 인지심리연구소 · 명지대학교 아동학 박사)</dd></div>
                 <div><dt>강의자료</dt><dd>워크숍에 처음부터 끝까지 참석한 분께만 제공합니다.</dd></div>
-                <div><dt>주관</dt><dd>한국외국어대학교 사회적 취약성 심리 연구실<br><a href="https://psvplab.github.io/PSVP-Lab/" target="_blank" rel="noopener">psvplab.github.io/PSVP-Lab/</a></dd></div>
+                <div><dt>신청 마감</dt><dd><time datetime="2026-12-28">2026년 12월 28일(월)</time>까지</dd></div>
+                <div><dt>주관</dt><dd><a href="https://psvplab.github.io/PSVP-Lab/">한국외국어대학교 사회적 취약성 심리 연구실</a></dd></div>
                 <div><dt>공동 주관</dt><dd>연세서울로심리상담센터</dd></div>
-                <div><dt>문의</dt><dd><a href="https://open.kakao.com/o/sVjwLDZi" target="_blank" rel="noopener">카카오톡 오픈채팅</a></dd></div>
+                <div><dt>문의</dt><dd><a href="https://open.kakao.com/o/sVjwLDZi">카카오톡 오픈채팅</a></dd></div>
               </dl>
-              <p style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
-                <a href="https://forms.gle/K7F6YRFeDzo5Puy57" target="_blank" rel="noopener" style="display: inline-block; padding: 8px 18px; background: #36546a; color: white; text-decoration: none; border-radius: 5px;">워크숍 신청하기 ↗</a>
-                <a href="workshop-20261230.pdf?v=5" target="_blank" rel="noopener">포스터 보기 (PDF)</a>
-              </p>
-              <img src="workshop-20261230.png?v=5" loading="lazy" alt="신경발달장애 아동을 위한 사회인지 중재전략 워크숍 포스터. 참가 신청은 위 링크를 이용하세요." style="display: block; margin-top: 24px; width: 100%; max-width: 600px; height: auto;">
-            </div>
-          </details>
+            </article>
           </section>
 
           <section aria-labelledby="neuro-research-heading">
-            <figure class="research-map">
-              <figcaption><h2 id="neuro-research-heading">신경발달장애 아동·청소년 연구</h2></figcaption>
+            <h2 id="neuro-research-heading" class="map-heading">관련 연구</h2>
+            <figure class="research-map" aria-labelledby="neuro-map-caption">
+              <figcaption id="neuro-map-caption"><span>신경발달장애 <span>아동·청소년</span></span></figcaption>
               <ul role="list">
                 <li>
                   <h3>사회성</h3>
@@ -1536,12 +1648,6 @@
               </ul>
             </figure>
           </section>
-
-          <section aria-labelledby="neuro-counseling-heading">
-            <h2 id="neuro-counseling-heading">상담문의</h2>
-            <p>신경발달장애가 있는 초등학교 4학년 이상 아동·청소년과 그 어머니가 상담을 신청하실 수 있습니다. 상담은 한국외국어대학교 사회적 취약성 심리 연구실에서 진행합니다.</p>
-            <a class="program-link" href="#counseling">상담문의</a>
-          </section>
         </main>
       </div>
 
@@ -1553,29 +1659,24 @@
           </section>
 
           <section aria-labelledby="eating-research-heading">
-            <figure class="research-map">
-              <figcaption><h2 id="eating-research-heading">여성의 삶과 심리</h2></figcaption>
+            <h2 id="eating-research-heading" class="map-heading">관련 연구</h2>
+            <figure class="research-map" aria-labelledby="eating-map-caption">
+              <figcaption id="eating-map-caption"><span>여성의 삶과 <span>심리</span></span></figcaption>
               <ul role="list">
                 <li>
                   <h3>외모 평가와 섭식</h3>
-                  <p>여자 청소년과 성인 여성이 경험하는 외모 평가가 자신의 몸을 바라보는 시선, 식생활과 어떻게 연결되는지 살펴봅니다.</p>
+                  <p>외모 기준 · 신체 이미지 · 섭식행동</p>
                 </li>
                 <li>
                   <h3>이주여성의 차별 경험</h3>
-                  <p>한국에 사는 아시아 이주여성의 일상에서 성차별과 인종차별이 어떻게 겹쳐 나타나는지 살펴봅니다.</p>
+                  <p>아시아 이주여성 · 성차별 · 인종차별</p>
                 </li>
                 <li>
                   <h3>어머니의 양육 스트레스</h3>
-                  <p>영유아를 키우는 어머니가 느끼는 양육 부담과 부모 역할에 대한 걱정을 살펴봅니다.</p>
+                  <p>영유아 양육 · 양육 부담 · 부모 역할</p>
                 </li>
               </ul>
             </figure>
-          </section>
-
-          <section aria-labelledby="eating-counseling-heading">
-            <h2 id="eating-counseling-heading">상담문의</h2>
-            <p>섭식 문제로 어려움을 겪는 청소년과 성인 여성은 한국외국어대학교 사회적 취약성 심리 연구실에 상담을 신청하실 수 있습니다.</p>
-            <a class="program-link" href="#counseling">상담문의</a>
           </section>
         </main>
       </div>
@@ -1843,8 +1944,10 @@
         else link.removeAttribute('aria-current');
       });
 
-      if (workshopLink) document.getElementById('workshop-20261230').open = true;
-      const title = route === 'home' ? 'PSVP Lab' : selectedPage.querySelector('h1, h2').textContent.trim();
+      let title = selectedPage.querySelector('h1, h2').textContent.trim();
+      if (route === 'home') title = 'PSVP Lab';
+      if (route === 'neuro-workshops') title = '신경발달장애 워크샵';
+      if (route === 'eating-workshops') title = '여성 워크샵';
       document.title = title + ' | 사회적 취약성 심리 연구실';
       window.scrollTo(0, 0);
     }
