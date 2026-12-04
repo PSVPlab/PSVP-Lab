@@ -386,24 +386,25 @@
     .program-intro {max-width:740px;color:#52686c;font-size:clamp(15px,1.2vw,18px);line-height:1.85;margin:0;}
     .program-page section {margin-top:40px;max-width:1060px;}
     .program-page h2 {color:#224b50;font-size:clamp(19px,2vw,24px);line-height:1.5;letter-spacing:-.035em;font-weight:700;margin:0 0 14px;}
-    .program-page section > p,.schedule-list dd p,.research-citations p {font-size:15px;line-height:1.85;}
+    .program-page section > p {font-size:15px;line-height:1.85;}
     .program-page .notice-entry summary {align-items:center;gap:18px;font-size:16px;font-weight:700;padding:18px 6px;}
     .program-page .notice-entry time {color:#48676b;font-size:13px;min-width:132px;font-weight:400;}
     .program-page .notice-body {font-size:15px;}
-    #eating-workshops .program-page > section:first-child {margin-top:0;}
-    #eating-research-heading {font-size:clamp(19px,2vw,24px);line-height:1.5;letter-spacing:-.035em;color:#224b50;margin:0 0 10px;}
-    .women-research-intro {max-width:740px;margin:0 0 21px;}
-    .research-citations .study-year {display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:#436965;}
-    .schedule-list {border-top:1px solid #d0dfdd}
-    .schedule-list > div {display:grid;grid-template-columns:165px 1fr;gap:20px;border-bottom:1px solid #d0dfdd;padding:18px 5px;}
-    .schedule-list dt {font-size:14px;font-weight:700;color:#336460;}
-    .schedule-list dd strong,.research-citations h3 {font-weight:700;font-size:16px;color:#25464c;}
-    .schedule-list dd p {color:#50656a;margin-top:6px;}
-    .research-citations {padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}
-    .research-citations li {padding:20px;border:1px solid #d7e2df;border-radius:8px;background:#f9fbfa;}
-    .research-citations p {margin:9px 0 0;}
-    .research-citations p:last-child {color:#53656c;font-size:13px;overflow-wrap:anywhere;}
-    .research-citations a,.contact-line a,.counsel-details a {text-decoration:underline;text-underline-offset:3px;}
+    #eating-workshops .program-page > section:first-child, #neuro-workshops .program-page > section:first-child {margin-top:0;}
+    #eating-board-heading, #neuro-board-heading {font-size:clamp(19px,2vw,24px);line-height:1.5;letter-spacing:-.035em;color:#224b50;margin:0 0 12px;}
+    .research-map {margin:0;--line:#83a69e;}
+    .research-map figcaption {text-align:center;}
+    .research-map h2 {display:inline-block;color:white;background:#285d56;padding:10px 24px;border-radius:7px;margin:0;font-size:19px;line-height:1.5;}
+    .research-map figcaption::after {content:"";display:block;width:1px;height:17px;margin:auto;background:var(--line);}
+    .research-map ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;}
+    .research-map li {position:relative;padding:31px 18px 18px;text-align:center;}
+    .research-map li::before {content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--line);}
+    .research-map li:first-child::before {left:50%;}
+    .research-map li:last-child::before {right:50%;}
+    .research-map li::after {content:"";position:absolute;top:0;left:50%;height:22px;border-left:1px solid var(--line);}
+    .research-map h3 {color:#245c55;font-size:17px;font-weight:700;margin:0 0 8px;}
+    .research-map p {font-size:15px;line-height:1.8;margin:0 auto;max-width:29ch;}
+    .contact-line a,.counsel-details a {text-decoration:underline;text-underline-offset:3px;}
     .program-link {display:inline-flex;color:#fff;background:#205e58;border-radius:5px;padding:11px 20px;margin-top:15px;font-size:15px;font-weight:700;text-decoration:none;}
     .program-link:hover {background:#134d48;}
     .counsel-details {max-width:840px;padding:24px 28px;margin:28px 0 8px;background:#ebf2ef;border-left:3px solid #668e83;border-radius:3px;}
@@ -422,8 +423,15 @@
       .program-page section {margin-top:28px;}
       .program-page .notice-entry summary {display:grid;grid-template-columns:1fr auto;gap:4px 12px;}
       .program-page .notice-entry time{grid-column:1/-1;}
-      .schedule-list > div,.counsel-details > div {grid-template-columns:1fr;gap:4px;}
-      .research-citations {grid-template-columns:1fr;}
+      .counsel-details > div {grid-template-columns:1fr;gap:4px;}
+      .research-map figcaption {text-align:left;}
+      .research-map figcaption::after {display:none;}
+      .research-map ul {grid-template-columns:1fr;margin-left:14px;}
+      .research-map li {text-align:left;padding:14px 0 5px 24px;}
+      .research-map li::before,.research-map li:first-child::before,.research-map li:last-child::before {left:0;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid var(--line);}
+      .research-map li:last-child::before {bottom:auto;height:27px;}
+      .research-map li::after {left:0;top:27px;width:16px;height:0;border-left:0;border-top:1px solid var(--line);}
+      .research-map p {margin:0;max-width:48ch;}
       .counsel-details {padding:14px 19px;}
     }
 
@@ -566,9 +574,8 @@
             <div class="home-section-label"><h2 id="home-contact-heading">Contact &amp; Join Us</h2></div>
             <div>
               <a class="home-email" href="mailto:psvplab@gmail.com">psvplab@gmail.com</a>
-              <p lang="ko">연구실 간사 정혜진</p>
               <p>Psychology of Social Vulnerability Lab<br>Hankuk University of Foreign Studies</p>
-              <p class="home-admissions" lang="ko">일반대학원 입학을 희망하는 분은 지원 전에 <a href="mailto:kybaek@hufs.ac.kr">백근영 교수에게 이메일로 면담을 신청해 주세요</a>.</p>
+              <p class="home-admissions" lang="ko">일반대학원 입학 문의와 지원 전 면담 신청은 <a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a>로 보내 주세요.</p>
             </div>
           </section>
         </main>
@@ -1483,11 +1490,8 @@
 
       <div id="neuro-workshops" class="tab-content fade-in" lang="ko">
         <main class="program-page">
-          <h1>신경발달장애 아동·청소년 워크샵</h1>
-          <p class="program-intro">한국외국어대학교 사회적 취약성 심리 연구실은 신경발달장애 아동·청소년과 가족을 위해 사회적 주의, 사회적 인지, 사회적 기술과 정서적 어려움을 지속적으로 다룹니다. 아이들이 자신의 감정을 알아차리고 조절하면서 또래와 어울리거나 일상에서 필요한 행동을 연습할 수 있도록 돕습니다.</p>
-
           <section aria-labelledby="neuro-board-heading">
-            <h2 id="neuro-board-heading">워크숍 게시판</h2>
+            <h1 id="neuro-board-heading">워크샵 소식</h1>
             <details class="notice-entry" id="workshop-20261230">
             <summary><time datetime="2026-12-30">2026년 12월 30일(수)</time><span>[무료 온라인 워크숍] 신경발달장애 아동을 위한 사회인지 중재전략</span><span class="notice-toggle" aria-hidden="true">+</span></summary>
             <div class="notice-body">
@@ -1511,28 +1515,26 @@
               <img src="workshop-20261230.png?v=5" loading="lazy" alt="신경발달장애 아동을 위한 사회인지 중재전략 워크숍 포스터. 참가 신청은 위 링크를 이용하세요." style="display: block; margin-top: 24px; width: 100%; max-width: 600px; height: auto;">
             </div>
           </details>
-            <details class="notice-entry" id="social-thinking-workshop">
-              <summary><time datetime="2027-02">2027년 2월 예정</time><span>Social Thinking 워크숍</span><span class="notice-toggle" aria-hidden="true">+</span></summary>
-              <div class="notice-body">
-                <p>아이가 친구들과 어울릴 때 어떤 단서를 보고 상황을 이해할까요? 또래 사이에서 일어나는 일상적인 장면을 예로 들어, 서로의 생각과 감정을 짐작하고 내가 한 말과 행동이 상대에게 어떻게 전해지는지 살펴볼 예정입니다.</p>
-              </div>
-            </details>
           </section>
 
-          <section aria-labelledby="neuro-activities-heading">
-            <h2 id="neuro-activities-heading">연구 및 활동 일정</h2>
-            <dl class="schedule-list">
-              <div>
-                <dt>2027년 1~2월 예정</dt>
-                <dd><strong>자폐 스펙트럼 아동 어머니 인터뷰 연구</strong>
-                  <p>불안에 취약한 자폐 스펙트럼 초등학생이 학교생활에서 어떤 어려움을 겪고, 어머니는 그 상황에 어떻게 대처해 왔는지 인터뷰를 통해 살펴봅니다.</p>
-                </dd>
-              </div>
-              <div>
-                <dt>2027년 3월부터 예정</dt>
-                <dd><strong>신경발달장애 아동·청소년을 위한 사회성 훈련</strong></dd>
-              </div>
-            </dl>
+          <section aria-labelledby="neuro-research-heading">
+            <figure class="research-map">
+              <figcaption><h2 id="neuro-research-heading">신경발달장애 아동·청소년 연구</h2></figcaption>
+              <ul role="list">
+                <li>
+                  <h3>사회성</h3>
+                  <p>사회적 주의 · 사회적 인지 · 사회적 기술</p>
+                </li>
+                <li>
+                  <h3>정서와 행동</h3>
+                  <p>정서 조절 · 불안 · 행동 기술</p>
+                </li>
+                <li>
+                  <h3>학교와 가족</h3>
+                  <p>또래 관계 · 학교생활 · 부모의 대처</p>
+                </li>
+              </ul>
+            </figure>
           </section>
 
           <section aria-labelledby="neuro-counseling-heading">
@@ -1545,40 +1547,29 @@
 
       <div id="eating-workshops" class="tab-content fade-in" lang="ko">
         <main class="program-page">
-          <section aria-labelledby="eating-research-heading">
-            <h1 id="eating-research-heading">여성의 외모 경험과 섭식에 관한 연구</h1>
-            <p class="women-research-intro">백근영 교수가 공동으로 발표한 연구 네 편을 소개합니다. 여자 청소년과 대학생, 유학생들이 일상에서 외모 평가를 어떻게 경험하는지, 그 경험이 몸을 바라보는 시선과 식생활에 어떻게 연결되는지 살펴봤습니다.</p>
-            <ul class="research-citations">
-              <li>
-                <time class="study-year" datetime="2026">2026</time>
-                <h3>여자 청소년이 경험한 외모 평가</h3>
-                <p>다이어트 경험이 있는 국내 여자 청소년 9명을 인터뷰했습니다. 참여자들은 가족이 기대하는 외모, 학교에서 들은 외모 놀림, 미디어가 보여주는 미의 기준을 이야기했습니다.</p>
-                <p>Hwang, I. C., &amp; Baek, K. (2026). <a href="https://doi.org/10.1177/00110000261434593">Facing Sexual Objectification: A Qualitative Study on South Korean Adolescent Girls’ Perspectives</a>. <em>The Counseling Psychologist</em>, 54(3), 354–397.</p>
-              </li>
-              <li>
-                <time class="study-year" datetime="2020">2020</time>
-                <h3>중국 여성 유학생의 차별 경험과 섭식행동</h3>
-                <p>한국에서 공부하는 중국 여성 유학생 228명을 조사했습니다. 외모로 평가받은 경험과 자신의 몸을 남의 눈으로 살피는 경향 사이의 관계는 차별을 얼마나 느꼈는지에 따라 달랐습니다.</p>
-                <p>백근영·김애란 (2020). <a href="https://doi.org/10.23844/kjcp.2020.11.32.4.1615">재한 중국 여자 유학생의 대인관계에서의 성적 대상화 경험이 섭식행동에 미치는 영향: 지각된 차별감의 조절된 매개효과</a>. <em>한국심리학회지: 상담 및 심리치료</em>, 32(4), 1615–1646.</p>
-              </li>
-              <li>
-                <time class="study-year" datetime="2014">2014</time>
-                <h3>여대생이 얼굴과 몸을 의식하는 경험</h3>
-                <p>한국 여대생 562명을 조사해 미디어의 외모 기준과 섭식장애 증상의 관계를 살펴봤습니다. 자신의 얼굴이 남에게 어떻게 보이는지 자주 의식하는 경험도 이 관계에 관여했습니다.</p>
-                <p>Kim, S. Y., Seo, Y. S., &amp; Baek, K. Y. (2014). <a href="https://doi.org/10.1037/a0034433">Face consciousness among South Korean women: A culture-specific extension of objectification theory</a>. <em>Journal of Counseling Psychology</em>, 61(1), 24–36.</p>
-              </li>
-              <li>
-                <time class="study-year" datetime="2010">2010</time>
-                <h3>무용 전공 여대생과 다른 전공 여대생의 신체 경험</h3>
-                <p>무용을 전공한 여대생과 다른 전공의 여대생을 비교해, 사회가 제시하는 외모 기준과 자신의 몸에 대한 수치심이 섭식장애 증상과 어떻게 연결되는지 살펴봤습니다.</p>
-                <p>김시연·백근영·서영석 (2010). <a href="https://doi.org/10.18205/kpa.2010.15.4.004">대인 성적 대상화 경험과 외모에 대한 사회문화적 기준의 내면화가 섭식장애 증상에 미치는 영향: 무용 전공 여대생과 일반 여대생 비교</a>. <em>한국심리학회지: 여성</em>, 15(4), 613–634.</p>
-              </li>
-            </ul>
+          <section aria-labelledby="eating-board-heading">
+            <h1 id="eating-board-heading">워크샵 소식</h1>
+            <p>워크샵 일정이 확정되면 이곳에 날짜와 참여 방법을 안내하겠습니다.</p>
           </section>
 
-          <section aria-labelledby="eating-board-heading">
-            <h2 id="eating-board-heading">워크샵 소식</h2>
-            <p>워크샵 일정이 확정되면 이곳에 날짜와 참여 방법을 안내하겠습니다.</p>
+          <section aria-labelledby="eating-research-heading">
+            <figure class="research-map">
+              <figcaption><h2 id="eating-research-heading">여성의 삶과 심리</h2></figcaption>
+              <ul role="list">
+                <li>
+                  <h3>외모 평가와 섭식</h3>
+                  <p>여자 청소년과 성인 여성이 경험하는 외모 평가가 자신의 몸을 바라보는 시선, 식생활과 어떻게 연결되는지 살펴봅니다.</p>
+                </li>
+                <li>
+                  <h3>이주여성의 차별 경험</h3>
+                  <p>한국에 사는 아시아 이주여성의 일상에서 성차별과 인종차별이 어떻게 겹쳐 나타나는지 살펴봅니다.</p>
+                </li>
+                <li>
+                  <h3>어머니의 양육 스트레스</h3>
+                  <p>영유아를 키우는 어머니가 느끼는 양육 부담과 부모 역할에 대한 걱정을 살펴봅니다.</p>
+                </li>
+              </ul>
+            </figure>
           </section>
 
           <section aria-labelledby="eating-counseling-heading">
@@ -1640,7 +1631,7 @@
                 <iframe title="섭식 관련 어려움이 있는 청소년과 여성 상담 문의서" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSdUY2yr1p-sVv-SQGQJOYZCApYSrWNR5QrDDvXjuIeLehPU9A/viewform?embedded=true"></iframe>
               </details>
             </div>
-            <p class="contact-line">연구실 간사 정혜진 · <a href="mailto:psvplab@gmail.com">psvplab@gmail.com</a></p>
+            <p class="contact-line"><a href="mailto:psvplab@gmail.com">psvplab@gmail.com</a></p>
           </section>
         </main>
       </div>
