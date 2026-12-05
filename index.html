@@ -835,13 +835,40 @@ nav.site-nav {
 }
 
 /* Let text flow naturally at every screen size. */
-.tab-content :where(p, dd, li, h1, h2, h3, h4) {text-align:start;text-align-last:auto;text-justify:auto;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap;hyphens:manual;}
-.tab-content .counsel-lead {display:block;inline-size:auto;max-inline-size:100%;}
-.counsel-lead > span, .tab-content .reading-phrase {display:inline;white-space:normal;text-align-last:auto;text-wrap:wrap;}
-.tab-content .counsel-process li p {max-inline-size:none;text-wrap:wrap;text-align:center;}
-@media(max-width:680px){.lab-interior .member-grid.degree-row{grid-template-columns:minmax(0,1fr);}}
-@media(max-width:400px){.site-nav .nav-primary{flex-wrap:wrap;gap:0;padding-top:12px;}.site-nav .nav-groups{width:100%;justify-content:space-between;}.site-nav .nav-groups a{min-height:44px;}}
-
+.tab-content :where(p, dd, li, h1, h2, h3, h4) {
+  text-align: start;
+  text-align-last: auto;
+  text-justify: auto;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+  hyphens: manual;
+}
+.tab-content .counsel-lead {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+.counsel-lead > span, .tab-content .reading-phrase {
+  display: inline;
+  white-space: normal;
+  text-align-last: auto;
+  text-wrap: wrap;
+}
+.tab-content .counsel-process li p {
+  max-inline-size: none;
+  text-wrap: wrap;
+  text-align: center;
+}
+@media (max-width: 680px) {
+  .lab-interior .member-grid.degree-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  .site-nav .nav-primary { flex-wrap: wrap; gap: 0; padding-top: 12px; }
+  .site-nav .nav-groups { width: 100%; justify-content: space-between; }
+  .site-nav .nav-groups a { min-height: 44px; }
+}
   </style>
 </head>
 <body>
@@ -852,10 +879,10 @@ nav.site-nav {
       <span class="brand-university">한국외국어대학교</span>
     </a>
     <div class="nav-groups">
-      <a data-group="home" href="#home" aria-current="page">홈</a>
-      <a data-group="lab" href="#lab-people">연구실</a>
-      <a data-group="workshops" href="#neuro-workshops">workshop</a>
-      <a data-group="counseling" href="#counseling">상담문의</a>
+      <a data-group="home" href="#home" aria-current="page">HOME</a>
+      <a data-group="lab" href="#lab-people">LAB</a>
+      <a data-group="workshops" href="#workshop">workshop</a>
+      <a data-group="counseling" href="#counseling">상담신청</a>
     </div>
   </div>
   <div class="nav-secondary" hidden>
@@ -863,10 +890,6 @@ nav.site-nav {
       <a href="#lab-people">구성원</a>
       <a href="#lab-publications">실적물</a>
       <a href="#lab-notices">공지사항</a>
-    </div>
-    <div class="nav-subgroup" data-section="workshops" role="group" aria-label="workshop 하위 메뉴" hidden>
-      <a href="#neuro-workshops">신경발달장애</a>
-      <a href="#eating-workshops">여성심리</a>
     </div>
   </div>
 </nav>
@@ -893,16 +916,16 @@ nav.site-nav {
             </div>
             <div class="landing-areas">
               <article>
-                <h3><a href="#neuro-workshops">신경발달장애 아동·청소년 <span aria-hidden="true">↗</span></a></h3>
-                <p>자폐 스펙트럼이나 ADHD가 있는 아동·청소년의 정서 조절과 또래 관계를 살펴보고, 학교생활을 돕는 방법을 연구합니다.</p>
+                <h3><a href="#lab-publications">신경발달장애 아동·청소년과 가족 <span aria-hidden="true">↗</span></a></h3>
+                <p>자폐 스펙트럼이나 ADHD가 있는 아동·청소년과 그 가족이 학교와 지역사회에서 관계를 맺고 적응하며 성장하는 과정을 연구합니다. 사회적 주의와 인지, 정서 조절, 사회적 기술을 살펴보고, 아이와 가족이 일상에서 겪는 어려움을 이해하며 함께 활용할 수 있는 지원 방법을 찾습니다.</p>
               </article>
               <article>
-                <h3><a href="#eating-workshops">여성의 삶과 심리 <span aria-hidden="true">↗</span></a></h3>
-                <p>외모 평가와 섭식, 이주 과정에서 겪는 차별, 양육 부담이 여성의 삶에 어떤 의미를 갖는지 탐구합니다.</p>
+                <h3><a href="#lab-publications">여성의 삶과 심리 <span aria-hidden="true">↗</span></a></h3>
+                <p>여성이 삶의 여러 단계에서 경험하는 심리적 어려움을 관계와 사회문화적 맥락 속에서 연구합니다. 몸과 외모에 대한 사회적 기대, 섭식의 어려움, 이주와 차별 경험, 어머니의 양육 스트레스 등을 살펴보며, 여성이 자신을 이해하고 존중하며 주체적으로 살아갈 수 있도록 돕는 방법을 찾습니다.</p>
               </article>
               <article>
                 <h3><a href="#lab-publications">사회적 취약성과 회복 <span aria-hidden="true">↗</span></a></h3>
-                <p>이주민과 경제적 어려움을 겪는 청년이 관계를 맺고 자립해 가는 과정에서 어떤 사회적 지원이 힘이 되는지 살펴봅니다.</p>
+                <p>개인의 특성과 관계, 사회적 환경이 맞물려 심리적 어려움이 생기고 지속되는 과정을 연구합니다. 차별과 배제, 관계의 어려움 속에서도 자신을 지키고 타인과 연결되며 일상을 회복해 가는 경험을 살펴보고, 적응과 성장을 뒷받침하는 자원과 지원 방법을 찾습니다.</p>
               </article>
             </div>
           </section>
@@ -925,7 +948,7 @@ nav.site-nav {
               <aside class="landing-counsel" aria-labelledby="landing-counsel-heading">
                 <h3 id="landing-counsel-heading">무료 상담 안내</h3>
                 <p>연구실에서 진행하는 상담의 대상과 절차를 확인하고 문의하실 수 있습니다.</p>
-                <a class="landing-link" href="#counseling">상담문의 <span aria-hidden="true">→</span></a>
+                <a class="landing-link" href="#counseling">상담신청 <span aria-hidden="true">→</span></a>
               </aside>
             </div>
             <a class="landing-notice" href="#notice-20261028">
@@ -1303,11 +1326,10 @@ nav.site-nav {
     </main>
   </div>
 
-<div id="neuro-workshops" class="tab-content fade-in" lang="ko">
+<div id="workshop" class="tab-content fade-in" lang="ko">
         <header class="workshop-heading">
           <div>
-            <p>workshop</p>
-            <h1>신경발달장애 workshop</h1>
+            <h1>workshop</h1>
           </div>
         </header>
         <main class="program-page">
@@ -1344,142 +1366,11 @@ nav.site-nav {
         </main>
       </div>
 
-<div id="eating-workshops" class="tab-content fade-in" lang="ko">
-        <header class="workshop-heading">
-          <div>
-            <p>workshop</p>
-            <h1>여성심리 workshop</h1>
-          </div>
-        </header>
-        <main class="program-page">
-          <section aria-labelledby="eating-board-heading">
-            <h2 id="eating-board-heading">workshop 소식</h2>
-            <p>workshop 일정이 확정되면 이곳에 날짜와 참여 방법을 안내하겠습니다.</p>
-          </section>
-
-          <section class="objectification-theory" aria-labelledby="objectification-heading">
-            <h2 class="map-heading" id="objectification-heading">대상화 이론 소개</h2>
-            <p class="theory-lead">프레드릭슨과 로버츠(Fredrickson &amp; Roberts, 1997)는 여성이 일상에서 몸과 외모로 평가받는 경험이 마음 건강과 어떻게 연결되는지 설명하기 위해 대상화 이론을 제안했습니다.</p>
-            <p class="theory-lead">이 이론에 따르면, 반복해서 외모로 평가받은 사람은 사회가 정한 외모 기준을 자기 것으로 받아들이고 남의 눈에 자기 몸이 어떻게 보이는지 자주 점검할 수 있습니다. 이러한 자기 대상화는 신체 수치심과 외모 불안, 나아가 섭식 문제나 우울과도 관련될 수 있습니다.</p>
-
-            <!-- 도식: 청록색 실선은 이론의 기본 경로, 갈색 점선은 연구실 연구입니다. -->
-            <div class="theory-figure">
-              <svg viewBox="0 0 1040 460" role="img" aria-labelledby="obj-fig-title obj-fig-desc">
-                <title id="obj-fig-title">대상화 이론의 경로와 연구실 연구</title>
-                <desc id="obj-fig-desc">성적 대상화 경험이 자기 대상화(외모에 대한 사회문화적 기준 내면화, 신체 감시)를 거쳐 신체 수치심과 마음 건강의 어려움으로 이어지는 기본 경로 위에, 연구실이 살펴본 세 가지를 갈색 점선으로 표시한 그림입니다. 인종차별 경험은 성적 대상화 경험에서 내면화와 신체 감시로 가는 경로의 조절변인입니다.</desc>
-                <defs>
-                  <marker id="objectification-path-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#175951"/></marker>
-                  <marker id="objectification-study-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#884525"/></marker>
-                </defs>
-
-                <!-- 범례 -->
-                <line x1="20" y1="22" x2="56" y2="22" stroke="#175951" stroke-width="2"/>
-                <text x="64" y="27" class="fig-legend">대상화 이론의 기본 경로</text>
-                <line x1="250" y1="22" x2="286" y2="22" stroke="#884525" stroke-width="2" stroke-dasharray="6 5"/>
-                <text x="294" y="27" class="fig-legend">연구실에서 살펴본 부분</text>
-
-                <!-- 자기 대상화 묶음 -->
-                <rect x="258" y="92" width="304" height="222" rx="12" class="fig-group"/>
-                <text x="410" y="117" text-anchor="middle" class="fig-group-label">자기 대상화</text>
-
-                <!-- 기본 경로 -->
-                <g class="fig-box">
-                  <rect x="20" y="171" width="180" height="84" rx="8"/>
-                  <rect x="272" y="132" width="276" height="66" rx="8"/>
-                  <rect x="272" y="232" width="276" height="66" rx="8"/>
-                  <rect x="625" y="171" width="160" height="84" rx="8"/>
-                  <rect x="835" y="171" width="185" height="84" rx="8"/>
-                </g>
-                <g class="fig-arrow">
-                  <line x1="204" y1="203" x2="268" y2="167" marker-end="url(#objectification-path-arrow)"/>
-                  <line x1="204" y1="223" x2="268" y2="263" marker-end="url(#objectification-path-arrow)"/>
-                  <line x1="552" y1="167" x2="621" y2="201" marker-end="url(#objectification-path-arrow)"/>
-                  <line x1="552" y1="263" x2="621" y2="227" marker-end="url(#objectification-path-arrow)"/>
-                  <line x1="789" y1="213" x2="831" y2="213" marker-end="url(#objectification-path-arrow)"/>
-                </g>
-                <g text-anchor="middle">
-                  <text x="110" y="209" class="fig-title">성적 대상화 경험</text>
-                  <text x="110" y="232" class="fig-sub">외모 평가 · 시선 · 미디어</text>
-                  <text x="410" y="171" class="fig-title fig-title-sm">외모에 대한 사회문화적 기준 내면화</text>
-                  <text x="410" y="261" class="fig-title fig-title-sm">신체 감시</text>
-                  <text x="410" y="282" class="fig-sub">겉모습을 계속 점검하기</text>
-                  <text x="705" y="209" class="fig-title">신체 수치심</text>
-                  <text x="705" y="232" class="fig-sub">외모 불안</text>
-                  <text x="927" y="209" class="fig-title">마음 건강의 어려움</text>
-                  <text x="927" y="232" class="fig-sub">섭식 문제 · 우울</text>
-                </g>
-
-                <!-- 연구실 연구 ① -->
-                <rect x="10" y="161" width="200" height="104" rx="12" class="fig-study-line"/>
-                <text x="12" y="128" class="fig-study-title">① 청소년 여성의 성적 대상화 경험</text>
-                <text x="12" y="148" class="fig-study-sub">Hwang &amp; Baek (2026)</text>
-
-                <!-- 연구실 연구 ②: 조절변인 -->
-                <path d="M236 372V190" class="fig-study-line" marker-end="url(#objectification-study-arrow)"/>
-                <circle cx="236" cy="243" r="4.5" fill="#884525"/>
-                <rect x="225" y="376" width="290" height="66" rx="8" class="fig-study-line"/>
-                <text x="370" y="403" text-anchor="middle" class="fig-study-title">② 인종차별 경험 (조절변인)</text>
-                <text x="370" y="424" text-anchor="middle" class="fig-study-sub">재한 중국 여자 유학생 · 백근영, 김애란 (2020)</text>
-
-                <!-- 연구실 연구 ③ -->
-                <path d="M70 265V372" class="fig-study-line" marker-end="url(#objectification-study-arrow)"/>
-                <rect x="10" y="376" width="195" height="66" rx="8" class="fig-study-line"/>
-                <text x="107" y="403" text-anchor="middle" class="fig-study-title">③ 비출산 결정 (진행 중)</text>
-                <text x="107" y="424" text-anchor="middle" class="fig-study-sub">외모·몸에 대한 사회적 기대</text>
-              </svg>
-              <div class="theory-mobile">
-                <h3 class="theory-caption">대상화 이론의 경로와 연구실 연구</h3>
-                <ol role="list">
-                  <li><strong>성적 대상화 경험</strong><p>일상과 미디어에서 몸과 외모로 평가받는 경험</p>
-                    <p class="theory-note">① 청소년 여성이 경험한 성적 대상화<br>③ 외모·몸에 대한 사회적 기대와 비출산 결정</p></li>
-                  <li><strong>자기 대상화</strong><p>사회의 외모 기준을 내면화하고 자신의 겉모습을 지속적으로 점검하는 신체 감시</p>
-                    <p class="theory-note">② 재한 중국 여자 유학생 연구에서는 인종차별 경험이 성적 대상화와 자기 대상화의 관계를 조절하는지 살펴봤습니다.</p></li>
-                  <li><strong>신체 수치심과 외모 불안</strong></li>
-                  <li><strong>마음 건강의 어려움</strong><p>섭식 문제 · 우울</p></li>
-                </ol>
-              </div>
-            </div>
-
-            <h3 class="study-heading">그림 속 연구실 연구</h3>
-            <ol class="study-key" role="list">
-              <li><span class="mark">①</span><span lang="en">Hwang, I. C., &amp; Baek, K. Y. (2026). Facing Sexual Objectification: A Qualitative Study on South Korean Adolescent Girls’ Perspectives. <em>The Counseling Psychologist</em>, 54(3), 354–397.</span></li>
-              <li><span class="mark">②</span><span>백근영, 김애란 (2020). 재한 중국 여자 유학생의 성적 대상화 경험이 섭식행동에 미치는 영향. <em>한국심리학회지: 상담 및 심리치료</em>, 32(4), 1615–1646.</span></li>
-              <li><span class="mark">③</span><span>한국 20대 후반 여성의 외모와 몸에 관한 사회적 기대 경험과 비출산 결정에 대한 성찰적 주제분석 (진행 중)</span></li>
-            </ol>
-            <p class="theory-ref" lang="en">Fredrickson, B. L., &amp; Roberts, T.-A. (1997). Objectification theory: Toward understanding women’s lived experiences and mental health risks. <em>Psychology of Women Quarterly</em>, 21(2), 173–206.</p>
-          </section>
-
-          <section aria-labelledby="eating-research-heading">
-            <div class="workshop-research-heading">
-              <h2 id="eating-research-heading">관련 연구 주제</h2>
-              <a href="#lab-publications">연구실 실적물 보기 <span aria-hidden="true">→</span></a>
-            </div>
-            <ul class="workshop-topics" role="list">
-                <li>
-                  <h3>외모 평가와 섭식</h3>
-                  <p>외모나 몸매로 평가받은 경험은 자기 몸을 바라보는 시선이나 식사 습관과 어떤 관련이 있을까요?</p>
-                  <p class="map-keywords">외모 평가 · 신체 이미지 · 섭식행동</p>
-                </li>
-                <li>
-                  <h3>이주여성의 차별 경험</h3>
-                  <p>한국에 사는 아시아 이주여성은 일상에서 어떤 말이나 행동을 접할 때 성별과 출신 배경에 대한 편견을 함께 느낄까요?</p>
-                  <p class="map-keywords">이주 경험 · 성차별 · 인종차별</p>
-                </li>
-                <li>
-                  <h3>어머니의 양육 스트레스</h3>
-                  <p>어린 자녀를 키우며 앞일을 예측하기 어렵다고 느낄 때, 그 불안은 부모 역할에 대한 걱정이나 우울감과 어떻게 이어질까요?</p>
-                  <p class="map-keywords">영유아 양육 · 불확실성 · 양육 스트레스</p>
-                </li>
-            </ul>
-          </section>
-        </main>
-      </div>
-
 <div id="counseling" class="tab-content fade-in" lang="ko">
         <header class="counsel-head">
           <div class="counsel-intro">
             <p class="counsel-crumb">상담</p>
-            <h1>상담문의</h1>
+            <h1>상담신청</h1>
             <p class="counsel-lead">상담 실습생이 직접 무료 상담을 진행하고, 지도교수와 수퍼바이저가 함께 지도합니다.</p>
             <a class="counsel-jump" href="#counsel-inquiry-title">상담 문의서 작성하기 <span aria-hidden="true">↓</span></a>
           </div>
@@ -1680,8 +1571,7 @@ const siteRoutes = {
       'lab-people': ['profile', 'lab'],
       'lab-publications': ['research', 'lab'],
       'lab-notices': ['notices', 'lab'],
-      'neuro-workshops': ['neuro-workshops', 'workshops'],
-      'eating-workshops': ['eating-workshops', 'workshops'],
+      workshop: ['workshop', 'workshops'],
       counseling: ['counseling', 'counseling']
     };
 
@@ -1689,10 +1579,11 @@ const siteRoutes = {
       const hash = window.location.hash.slice(1);
       const workshopLink = hash === 'workshop-20261230' ||
         (!hash && new URLSearchParams(window.location.search).get('notice') === '20261230');
-      const sectionHeading = ['eating-research-heading', 'objectification-heading', 'counsel-process-title']
+      const sectionHeading = ['counsel-process-title']
         .includes(hash) ? document.getElementById(hash) : null;
       let route = hash;
-      if (workshopLink || hash === 'neuro-research-heading') route = 'neuro-workshops';
+      if (workshopLink || ['neuro-workshops', 'eating-workshops', 'neuro-research-heading'].includes(hash)) route = 'workshop';
+      if (['eating-research-heading', 'objectification-heading'].includes(hash)) route = 'lab-publications';
       if (sectionHeading) route = sectionHeading.closest('.tab-content').id;
       if (hash === 'notice-20261028' || hash === 'lab-projects') route = 'lab-notices';
       if (['eating-counseling', 'neuro-counseling', 'counsel-inquiry-title'].includes(hash)) route = 'counseling';
@@ -1722,8 +1613,7 @@ const siteRoutes = {
 
       let title = selectedPage.querySelector('h1, h2').textContent.trim();
       if (route === 'home') title = 'PSV LAB';
-      if (route === 'neuro-workshops') title = '신경발달장애 workshop';
-      if (route === 'eating-workshops') title = '여성심리 workshop';
+      if (route === 'workshop') title = 'workshop';
       document.title = title + ' | 사회적 취약성 심리 연구실';
       if (hash === 'lab-projects') showNoticePanel('projects');
       if (hash === 'notice-20261028') {
