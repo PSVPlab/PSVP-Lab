@@ -2,6 +2,26 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+<!-- Google Analytics: production visits only. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (window.location.hostname === 'psvplab.github.io' &&
+      /^\/PSVP-Lab(?:\/|$)/.test(window.location.pathname)) {
+    gtag('js', new Date());
+    gtag('config', 'G-CL58EEXCSY', {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: 'https://psvplab.github.io/PSVP-Lab/',
+      page_referrer: document.referrer ? new URL(document.referrer).origin + '/' : ''
+    });
+    const googleTag = document.createElement('script');
+    googleTag.async = true;
+    googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-CL58EEXCSY';
+    document.head.appendChild(googleTag);
+  }
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>PSV LAB | 사회적 취약성 심리 연구실</title>
@@ -1582,6 +1602,35 @@ const siteRoutes = {
       counseling: ['counseling', 'counseling']
     };
 
+    let lastTrackedRoute = '';
+    let lastTrackedLocation = '';
+    function trackLabPage(route) {
+      if (window.location.hostname !== 'psvplab.github.io' ||
+          !/^\/PSVP-Lab(?:\/|$)/.test(window.location.pathname) ||
+          typeof gtag !== 'function' || route === lastTrackedRoute) return;
+      const titles = {
+        home: 'HOME',
+        'lab-people': 'LAB · 구성원',
+        'lab-publications': 'LAB · 실적물',
+        'lab-notices': 'LAB · 공지사항',
+        workshop: 'WORKSHOP',
+        counseling: 'COUNSELING'
+      };
+      if (!Object.prototype.hasOwnProperty.call(titles, route)) return;
+      const location = 'https://psvplab.github.io/PSVP-Lab/#' + route;
+      const page = {
+        page_title: titles[route] + ' | PSV LAB',
+        page_location: location,
+        page_referrer: lastTrackedLocation ||
+          (document.referrer ? new URL(document.referrer).origin + '/' : ''),
+        content_group: route.startsWith('lab-') ? 'LAB' : titles[route]
+      };
+      gtag('set', page);
+      gtag('event', 'page_view', { ...page, send_to: 'G-CL58EEXCSY' });
+      lastTrackedRoute = route;
+      lastTrackedLocation = location;
+    }
+
     function renderRoute() {
       const hash = window.location.hash.slice(1);
       const workshopLink = hash === 'workshop-20261230' ||
@@ -1622,6 +1671,7 @@ const siteRoutes = {
       if (route === 'home') title = 'PSV LAB';
       if (route === 'workshop') title = 'workshop';
       document.title = title + ' | 사회적 취약성 심리 연구실';
+      trackLabPage(route);
       if (hash === 'lab-projects') showNoticePanel('projects');
       if (hash === 'notice-20261028') {
         showNoticePanel('announcements');
