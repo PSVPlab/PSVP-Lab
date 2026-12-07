@@ -778,6 +778,8 @@ nav.site-nav {
 .counsel-facts dt { color: var(--counsel-teal); font-weight: 700; }
 .counsel-facts ul { padding-inline-start: 1.05em; list-style: disc; }
 .counsel-facts li::marker { color: var(--counsel-teal); }
+.counsel-facts dd > p + ul { margin-top: 9px; }
+.counsel-facts li + li { margin-top: 6px; }
 
 .counsel-process { counter-reset: counsel-step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); padding: 0; list-style: none; }
 .counsel-process li { counter-increment: counsel-step; text-align: center; }
@@ -798,6 +800,9 @@ nav.site-nav {
 .counsel-process li p { max-inline-size: 20em; margin: 6px auto 0; text-align: center; text-wrap: balance; line-height: 1.7; }
 
 .counsel-inquiries > p:first-child { margin-bottom: 17px; }
+.counsel-inquiries .counsel-apply { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 20px; padding: 10px 16px; border: 1px solid var(--counsel-teal); font-size: 14px; text-decoration: none; }
+.counsel-inquiries .counsel-apply:hover { color: #fff; background: var(--counsel-teal); }
+.counsel-form-frame { display: block; width: 100%; height: 1160px; border: 1px solid var(--counsel-rule); background: #fff; }
 .counsel-option { border-bottom: 1px solid var(--counsel-rule); }
 .counsel-option:first-of-type { border-top: 1px solid var(--counsel-teal); }
 .counsel-option summary {
@@ -829,6 +834,7 @@ nav.site-nav {
   .counsel-block { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 @media (max-width: 600px) {
+  .counsel-form-frame { height: 1440px; }
   .counsel-page { font-size: 14px; }
   .counsel-facts > div { grid-template-columns: minmax(0, 1fr); gap: 3px; padding-block: 12px; }
   .counsel-process { grid-template-columns: minmax(0, 1fr); gap: 22px; }
@@ -1374,9 +1380,9 @@ nav.site-nav {
         <header class="counsel-head">
           <div class="counsel-intro">
             <p class="counsel-crumb">상담</p>
-            <h1>심리상담신청방법</h1>
+            <h1>심리상담 신청 방법</h1>
             <p class="counsel-lead">상담 실습생이 심리상담을 진행하고, 지도교수와 수퍼바이저가 함께 지도합니다.</p>
-            <a class="counsel-jump" href="#counsel-inquiry-title">상담 문의서 작성하기 <span aria-hidden="true">↓</span></a>
+            <a class="counsel-jump" href="#counsel-inquiry-title">상담 신청서 작성하기 <span aria-hidden="true">↓</span></a>
           </div>
         </header>
         <main class="counsel-page">
@@ -1385,19 +1391,15 @@ nav.site-nav {
             <dl class="counsel-facts">
               <div>
                 <dt>상담 대상</dt>
-                <dd>
-                  <ul>
-                    <li>경계선 지적, 자폐, ADHD 등 고기능 신경발달장애 초등학교 4학년 이상 아동·청소년과 그 어머니</li>
-                    <li>섭식과 관련해 어려움을 겪는 청소년과 여성</li>
-                  </ul>
-                </dd>
+                <dd>초등학교 4학년 이상 아동·청소년</dd>
               </div>
-                            <div>
+              <div>
                 <dt>상담 내용</dt>
                 <dd>
+                  <p>정서, 행동, 대인관계, 학교생활 적응 등 일상에서 겪는 심리적 어려움을 함께 살펴봅니다. 특히 다음과 같은 어려움을 다룹니다.</p>
                   <ul>
-                    <li>고기능 신경발달장애 아동청소년들의 심리, 정서, 행동, 대인관계적 어려움을 개선하고 돕습니다 </li>
-                    <li>섭섭식장애로 인해 겪는 일상생활의 어려움과 그에 따른 정서적 어려움을 상담에서 다룹니다</li>
+                    <li>경계선 지능, 자폐 스펙트럼, ADHD 등 발달 특성과 관련된 정서·행동·대인관계의 어려움</li>
+                    <li>섭식 문제로 인한 일상생활과 정서적 어려움, 몸과 외모에 대한 고민</li>
                   </ul>
                 </dd>
               </div>
@@ -1427,19 +1429,11 @@ nav.site-nav {
           </section>
 
           <section class="counsel-block" aria-labelledby="counsel-inquiry-title">
-            <h2 id="counsel-inquiry-title" tabindex="-1">상담 문의</h2>
+            <h2 id="counsel-inquiry-title" tabindex="-1">상담 신청</h2>
             <div class="counsel-inquiries">
-              <p>아래에서 상담 주제를 선택한 뒤, 문의서에 상담 안내를 받을 연락처를 남겨 주세요. 궁금한 점이나 상담받고 싶은 내용도 짧게 적으실 수 있습니다.</p>
-              <details class="counsel-option">
-                <summary>신경발달장애 아동·청소년과 어머니 상담 문의<span class="counsel-toggle" aria-hidden="true"></span></summary>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSenqEFM_lZ3oH3TBlZn8B_qP8RR42KPx9uE7YgQMSGQvUVZwA/viewform" target="_blank" rel="noopener noreferrer">신경발달장애 상담 문의서를 새 창에서 작성하기 <span aria-hidden="true">↗</span></a>
-                <iframe id="counsel-neuro-form" title="신경발달장애 아동·청소년과 어머니 상담 문의서" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSenqEFM_lZ3oH3TBlZn8B_qP8RR42KPx9uE7YgQMSGQvUVZwA/viewform?embedded=true"></iframe>
-              </details>
-              <details class="counsel-option">
-                <summary>섭식 관련 어려움이 있는 청소년과 여성 상담 문의<span class="counsel-toggle" aria-hidden="true"></span></summary>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdUY2yr1p-sVv-SQGQJOYZCApYSrWNR5QrDDvXjuIeLehPU9A/viewform" target="_blank" rel="noopener noreferrer">섭식 관련 상담 문의서를 새 창에서 작성하기 <span aria-hidden="true">↗</span></a>
-                <iframe id="counsel-eating-form" title="섭식 관련 어려움이 있는 청소년과 여성 상담 문의서" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSdUY2yr1p-sVv-SQGQJOYZCApYSrWNR5QrDDvXjuIeLehPU9A/viewform?embedded=true"></iframe>
-              </details>
+              <p>연락 가능한 휴대전화번호 또는 이메일과 상담받고 싶은 어려움을 간단히 남겨 주세요. 담당자가 상담 가능 여부와 일정을 안내합니다.</p>
+              <a class="counsel-apply" href="https://docs.google.com/forms/d/e/1FAIpQLSenqEFM_lZ3oH3TBlZn8B_qP8RR42KPx9uE7YgQMSGQvUVZwA/viewform" target="_blank" rel="noopener noreferrer">상담 신청서를 새 창에서 작성하기 <span aria-hidden="true">↗</span></a>
+              <iframe class="counsel-form-frame" id="counsel-application-form" title="아동·청소년 심리상담 신청서" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSenqEFM_lZ3oH3TBlZn8B_qP8RR42KPx9uE7YgQMSGQvUVZwA/viewform?embedded=true"></iframe>
               <p class="counsel-mail">이메일 문의 <a href="mailto:psvplab@gmail.com">psvplab@gmail.com</a></p>
             </div>
           </section>
