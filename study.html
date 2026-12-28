@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; object-src 'none'">
 <title>어머니 면담 연구 참여 신청 | 한국외국어대학교 교육대학원</title>
 <meta name="description" content="고기능 자폐 초등학생의 학교생활과 어머니의 대처 경험에 관한 1대1 면담 연구입니다. 참여 조건과 절차를 확인하고 연구자에게 직접 신청하세요.">
 <style>
@@ -147,6 +147,9 @@ footer{background:#e8eee8;padding:27px 0}
  .method{flex-direction:column;align-items:stretch}.bar{gap:4px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+#send{width:100%;margin-top:18px}.btn:disabled{opacity:.65;cursor:wait}
+#result{padding:24px 0 12px}#result h3{font-size:1.35rem;margin-bottom:7px}
+#status:not(:empty){padding:12px 0;font-weight:600;color:#8a3127}
 </style>
 </head>
 <body id="top">
@@ -365,6 +368,7 @@ footer{background:#e8eee8;padding:27px 0}
     </div>
     <noscript>아래 연락처로 ‘연구 참여 문의’와 어머니 성함을 보내주세요. 자녀의 개인정보는 보내지 마세요.</noscript>
     <form id="request" autocomplete="off" novalidate hidden>
+      <div hidden aria-hidden="true"><label for="website">이 칸은 비워 주세요</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
       <div class="field">
         <label for="mother">어머니 성함</label>
         <input id="mother" type="text" maxlength="40" placeholder="어머니 본인의 성함" autocomplete="off" spellcheck="false" required aria-describedby="nameError">
@@ -372,35 +376,41 @@ footer{background:#e8eee8;padding:27px 0}
       </div>
       <div class="field">
         <label for="contact">연락받으실 전화번호 또는 이메일</label>
-        <input id="contact" type="text" maxlength="120" placeholder="전화번호와 이메일 중 하나만 입력" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="contactError">
-        <p id="contactError" class="err" role="alert" hidden>연락 가능한 전화번호나 이메일 주소 한 가지를 확인해 주세요.</p>
+        <input id="contact" type="text" maxlength="120" placeholder="국내 전화번호 또는 이메일 주소" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="contactError">
+        <p id="contactError" class="err" role="alert" hidden>국내 전화번호 또는 이메일 주소를 확인해 주세요.</p>
       </div>
       <div class="privacy">
         <p class="short">연구진은 어머니 성함과 연락처를 참여 안내와 일정 조율에 사용합니다. 참여하지 않으시면 결정 통보 후 7일 이내에 삭제합니다.</p>
         <details><summary>개인정보 이용 및 보관 안내</summary>
           <p>연구책임자 백근영과 담당 연구진이 신청을 관리합니다. 참여자의 연락처는 일정 조율과 보상 지급 등에 사용하며 연구자료와 분리해 관리합니다. 마지막 면담, 선택적 결과 확인, 보상 지급과 철회 기간이 모두 끝난 후 30일 이내에, 늦어도 연구 종료 시 삭제합니다.</p>
           <p>동의를 거부하실 수 있습니다. 동의 없이 신청서를 작성할 수는 없지만 아래 연락처로 연구에 대해 문의하실 수 있습니다.</p>
-          <p>이 페이지는 입력값을 서버에 저장하지 않습니다. 전송하시면 문자 또는 이메일 앱에 발신 기록이 남을 수 있습니다. 본면담 참여와 자녀 정보 수집에 대한 동의는 별도로 받습니다.</p>
+          <p>신청을 제출하시면 접수 시각과 어머니 성함, 연락처, 동의 여부를 연구용 계정의 비공개 Google 스프레드시트에 기록합니다. 본면담 참여와 자녀 정보 수집에 대한 동의는 별도로 받습니다.</p>
         </details>
         <label class="agree"><input id="consent" type="checkbox" required aria-describedby="consentError"><span>참여 안내를 위한 개인정보 수집·이용에 동의합니다. (필수)</span></label>
         <p id="consentError" class="err" role="alert" hidden>개인정보 안내를 읽고 동의 여부를 확인해 주세요.</p>
       </div>
       <button type="submit" id="draft" class="btn">신청 내용 확인하기</button>
-      <p class="tiny">다음 화면에서 문자나 이메일을 선택하고<br>해당 앱에서 직접 전송하시면 신청됩니다.</p>
+      <p class="tiny">다음 화면에서 내용을 확인하고 제출해 주세요.</p>
     </form>
     <div id="preview" hidden>
       <h3 id="reviewTitle" tabindex="-1">신청 내용을 확인해 주세요.</h3>
       <div class="message" id="message"></div>
-      <p><strong>아직 전송되지 않았습니다.</strong> 아래에서 문자 또는 이메일을 선택한 뒤, 열린 앱에서 <strong>보내기</strong>를 눌러주세요. 한 가지 방법으로만 보내시면 됩니다.</p>
-      <div class="method">
-        <a id="sms" class="btn" href="sms:01087939197"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17.5a8.5 8.5 0 0 1-2.5-6.1C2.5 6.6 6.7 3 12 3s9.5 3.6 9.5 8.4-4.2 8.5-9.5 8.5c-1.1 0-2.1-.1-3.1-.4L4 21.3Z"/><path d="M7.5 11.5h.2m4.2 0h.2m4.2 0h.2"/></svg>문자 앱 열기</a>
-        <a id="email" class="btn outline" href="mailto:kybaek@hufs.ac.kr"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>이메일 앱 열기</a>
-      </div>
-      <div class="secondary"><button id="edit" class="plain" type="button">다시 수정하기</button><button id="copy" type="button" class="plain">신청 문구 복사</button></div>
+      <p>연락처가 맞는지 확인해 주세요. 아래 버튼을 누르면 신청서가 연구진에게 전달됩니다.</p>
+      <form id="delivery" method="post" target="_top" accept-charset="UTF-8" autocomplete="off">
+        <input id="sendMother" type="hidden" name="mother">
+        <input id="sendContact" type="hidden" name="contact">
+        <input id="sendConsent" type="hidden" name="consent">
+        <input id="sendWebsite" type="hidden" name="website">
+        <button id="send" class="btn" type="submit">참여 신청서 제출하기</button>
+      </form>
       <p id="status" role="status" aria-live="polite"></p>
-      <p class="tiny">앱이 열리지 않거나 내용이 비어 있으면 신청 문구를 복사해 아래 연락처로 직접 보내주세요.</p>
-      <button id="clear" class="plain" type="button">입력 내용 지우기</button>
+      <div class="secondary"><button id="edit" class="plain" type="button">다시 수정하기</button><button id="clear" class="plain" type="button">입력 내용 지우기</button></div>
     </div>
+    <div id="result" hidden role="status" tabindex="-1">
+      <h3>신청을 받았습니다</h3>
+      <p>연구진이 남겨주신 연락처로 연락드립니다. 참여 여부는 사전 통화 후 결정됩니다.</p>
+    </div>
+    <p id="notReady" hidden>현재 온라인 신청을 받지 않습니다. 아래 연락처로 문의해 주세요.</p>
     <div class="contact">
       <p>문의 · 연구책임자 백근영</p>
       <div class="pair"><a href="sms:01087939197">문자 010-8793-9197</a><a href="mailto:kybaek@hufs.ac.kr">kybaek@hufs.ac.kr</a></div>
@@ -416,60 +426,88 @@ const byId = id => document.getElementById(id);
 const form = byId('request'), mother = byId('mother'), contact = byId('contact'), consent = byId('consent');
 const preview = byId('preview'), message = byId('message'), statusLine = byId('status');
 const errors = [[mother,'nameError'],[contact,'contactError'],[consent,'consentError']];
-const smsTo = 'sms:01087939197', mailTo = 'mailto:kybaek@hufs.ac.kr';
-const subject = '연구 참여 문의';
-const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-function validContact(value){
-  const email = /^[^\s@<>,;:?#&]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,63}$/;
-  const phone = /^(?:0\d{8,10}|\+[1-9]\d{7,14})$/;
-  const digits = value.replace(/[()\s-]/g,'');
-  if(!value.includes('@') && digits.startsWith('010')) return /^010\d{8}$/.test(digits);
-  return email.test(value) || phone.test(digits);
+function registrationContact_(value) {
+  if (value.includes('@')) {
+    if (/^[A-Za-z0-9_][A-Za-z0-9._%+'-]{0,63}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/.test(value)
+        && !value.includes('..') && !value.includes('.@')) return value;
+    return '';
+  }
+  if (!/^(?:\+82|0)[0-9() -]+$/.test(value)) return '';
+  const raw = value.replace(/[() -]/g,'').replace(/^\+820?/,'0');
+  return /^(?:010\d{8}|02\d{7,8}|0(?:3[1-3]|4[1-4]|5[1-5]|6[1-4])\d{7,8}|070\d{8})$/.test(raw) ? raw : '';
 }
+
 function flag(el,id,wrong){
   byId(id).hidden = !wrong;
   if(wrong) el.setAttribute('aria-invalid','true');
   else el.removeAttribute('aria-invalid');
 }
-function showForm(reset){
+
+const endpoint = 'https://script.google.com/macros/s/AKfycbyaQsr9ZYMsRi6c7lTFeEUUsMNXr7GyNpwa_VJDYAR4g5gmjSyPAnNS8JImck3-HGbj_Q/exec';
+const viaGoogle = typeof google !== 'undefined' && !!google.script && !!google.script.run;
+const result = byId('result'), send = byId('send'), delivery = byId('delivery');
+const keys = {mother:'sendMother',contact:'sendContact',consent:'sendConsent',website:'sendWebsite'};
+const ready = viaGoogle || /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{30,}\/exec$/.test(endpoint);
+let pending = false;
+function waiting(v){
+  pending = v;
+  send.disabled = byId('edit').disabled = byId('clear').disabled = v;
+  send.textContent = v?'제출 중입니다…':'참여 신청서 제출하기';
+}
+function clearPreview(){
   message.textContent = ''; statusLine.textContent = '';
-  byId('sms').href = smsTo; byId('email').href = mailTo;
-  preview.hidden = true; form.hidden = false;
+  Object.values(keys).forEach(id=>{byId(id).value='';});
+  preview.hidden = true;
+}
+function showForm(reset){
+  clearPreview(); waiting(false); result.hidden = true;
+  form.hidden = !ready;
+  byId('notReady').hidden = ready;
   errors.forEach(([el,id])=>flag(el,id,false));
   if(reset) form.reset();
 }
 for (const [el,id] of errors) el.addEventListener('input',()=>flag(el,id,false));
 form.addEventListener('submit',event=>{
   event.preventDefault();
-  const name = mother.value.trim().replace(/\s+/g,' '), address = contact.value.trim();
-  const validName = /^[\p{L}\p{M}][\p{L}\p{M} .·'’-]{0,39}$/u.test(name);
-  const invalid = [!validName,!validContact(address),!consent.checked];
+  if(!ready || pending || form.hidden) return;
+  const name = mother.value.normalize('NFC').trim().replace(/ +/g,' '), address = contact.value.trim();
+  const invalid = [!/^[\p{L}][\p{L}\p{M} .·'’-]{0,39}$/u.test(name),!registrationContact_(address)||address.length>120,!consent.checked];
   errors.forEach(([el,id],i)=>flag(el,id,invalid[i]));
   if(invalid.some(Boolean)){errors[invalid.indexOf(true)][0].focus();return;}
-  const body = [subject,'어머니 성함: '+name,'연락처: '+address,
-    '참여 안내를 위한 개인정보 수집·이용에 동의합니다.'].join('\r\n');
-  const encoded = encodeURIComponent(body);
-  message.textContent = body;
-  byId('sms').href = smsTo+(apple?'&':'?')+'body='+encoded;
-  byId('email').href = mailTo+'?subject='+encodeURIComponent(subject)+'&body='+encoded;
+  const data={mother:name,contact:address,consent:'yes',website:byId('website').value};
+  for(const k of Object.keys(keys)) byId(keys[k]).value=data[k];
+  message.textContent = '어머니 성함   '+name+'\n연락처   '+address+'\n개인정보 수집·이용에 동의함';
   form.hidden = true; preview.hidden = false;
-  byId('reviewTitle').focus({preventScroll:true});
-  byId('apply').scrollIntoView({block:'start'});
+  byId('reviewTitle').focus({preventScroll:true});byId('apply').scrollIntoView({block:'start'});
 });
-byId('edit').addEventListener('click',()=>{showForm(false);mother.focus();});
-byId('clear').addEventListener('click',()=>{showForm(true);byId('apply').focus();});
-byId('copy').addEventListener('click',async()=>{
-  try{
-    await navigator.clipboard.writeText(message.textContent);
-    statusLine.textContent = '신청 문구를 복사했습니다. 전송할 앱에 붙여넣어 주세요.';
-  }catch{
-    const selection = window.getSelection(), range = document.createRange();
-    range.selectNodeContents(message); selection.removeAllRanges(); selection.addRange(range);
-    statusLine.textContent = '선택한 문구를 길게 누르거나 복사 단축키를 사용해 주세요.';
+byId('edit').addEventListener('click',()=>{if(!pending){showForm(false);mother.focus();}});
+byId('clear').addEventListener('click',()=>{if(!pending){showForm(true);byId('apply').focus();}});
+function complete(response){
+  waiting(false);
+  if(response && response.ok===true){
+    clearPreview(); form.reset(); form.hidden=true;
+    result.hidden=false; result.focus(); return;
+  }
+  const code=response && response.code;
+  if(code==='closed'){showForm(true); form.hidden=true; byId('notReady').hidden=false;return;}
+  statusLine.textContent=code==='invalid'?'입력값을 확인하고 다시 제출해 주세요.':'저장 여부를 확인하지 못했습니다. 잠시 후 다시 시도하시거나 연구진에게 문의해 주세요.';
+}
+delivery.addEventListener('submit',event=>{
+  if(!ready || pending || preview.hidden || !consent.checked){event.preventDefault();return;}
+  statusLine.textContent=''; waiting(true);
+  if(viaGoogle){
+    event.preventDefault();
+    const data={};
+    for(const k of Object.keys(keys)) data[k]=byId(keys[k]).value;
+    try{
+      google.script.run.withSuccessHandler(complete).withFailureHandler(()=>complete(null)).submitApplication(data);
+    }catch(e){complete(null);}
+  }else{
+    delivery.action=endpoint;
   }
 });
-window.addEventListener('pagehide',()=>showForm(true));
+window.addEventListener('pagehide',()=>{if(viaGoogle || !pending) showForm(true);});
+window.addEventListener('pageshow',e=>{if(e.persisted)showForm(true);});
 showForm(true);
 </script>
 </body>
