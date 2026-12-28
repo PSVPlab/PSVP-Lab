@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; object-src 'none'">
-<title>어머니 면담 연구 참여 신청 | 한국외국어대학교 교육대학원</title>
+<title>어머니 면담 연구 참여 신청 | 한국외국어대학교 일반대학원 심리학과 상담심리전공 / 교육대학원 상담심리전공</title>
 <meta name="description" content="고기능 자폐 초등학생의 학교생활과 어머니의 대처 경험에 관한 1대1 면담 연구입니다. 참여 조건과 절차를 확인하고 연구자에게 직접 신청하세요.">
 <style>
 :root{--deep:#103f3b;--ink:#153b37;--pine:#136254;--light:#f8f8f3;--gold:#ffdb95;--fade:#4b635e;--line:#d7e1da;--mint:#e2f1e8;--error:#a1352e}
@@ -27,7 +27,8 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 .bar,.identity,nav,.actions,.method,.pair,.copyright,.secondary,.badge,.applyhead{display:flex;align-items:center}
 .bar{justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff2a;gap:16px}
 .identity{gap:12px;font-size:1.08rem;line-height:1.4;font-weight:750}
-.identity span{font-size:.94rem;font-weight:500;padding-left:14px;border-left:1px solid #ffffff55;color:#d5e8e4}
+.affiliation{margin-right:auto;font-size:.94rem;font-weight:500;padding-left:14px;border-left:1px solid #ffffff55;color:#d5e8e4}
+.second{white-space:nowrap}
 .mark{width:31px;height:31px}
 nav{gap:28px;font-size:.95rem}
 nav a{text-decoration:none}
@@ -122,7 +123,7 @@ footer{background:#e8eee8;padding:27px 0}
 @media(max-width:980px){
  .wrap{width:91%}.hero{grid-template-columns:59% 41%;padding:42px 0}
  .bodygrid{gap:30px;grid-template-columns:1fr 1fr;padding-top:38px}
- .identity span{display:none}.panel{padding:24px}.intro{font-size:1.03rem}
+ .bar{flex-wrap:wrap;row-gap:9px}.affiliation{order:1;flex-basis:100%;padding:0;border:0;font-size:.9rem;line-height:1.55}nav{flex-shrink:0}.panel{padding:24px}.intro{font-size:1.03rem}
  .timeline>div{grid-template-columns:87px 1fr;gap:6px}.pair{justify-content:flex-start;gap:5px 20px}
  h2{font-size:1.48rem}
 }
@@ -144,8 +145,9 @@ footer{background:#e8eee8;padding:27px 0}
 @media(max-width:440px){
  .panel{margin-inline:-7px;padding:21px 18px}.intro br{display:none}
  .compensation{padding:16px}.badge{font-size:.84rem}.timeline>div{grid-template-columns:83px 1fr}
- .method{flex-direction:column;align-items:stretch}.bar{gap:4px}
+ .method{flex-direction:column;align-items:stretch}.bar{gap:9px 4px}
 }
+@media(max-width:520px){.divider{display:none}.second{display:block}.affiliation{font-size:.875rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 #send{width:100%;margin-top:18px}.btn:disabled{opacity:.65;cursor:wait}
 #result{padding:24px 0 12px}#result h3{font-size:1.35rem;margin-bottom:7px}
@@ -160,8 +162,9 @@ footer{background:#e8eee8;padding:27px 0}
         <svg class="mark" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
           <path d="M20 23a11.5 10 0 1 0-11-1l-1 6 7-4" stroke="#b8e4cf"/>
           <path d="M16 22c0-5 4-8 9-8s9 3 9 8a8 8 0 0 1-4 7l1 4-6-3c-5 0-9-3-9-8Z" fill="#103f3b" stroke="#ffdb95"/>
-        </svg>한국외국어대학교<span>교육대학원 상담심리전공</span>
+        </svg>한국외국어대학교
       </div>
+      <div class="affiliation">일반대학원 심리학과 상담심리전공 <span class="divider">/</span> <span class="second">교육대학원 상담심리전공</span></div>
       <nav aria-label="본문 바로가기"><a href="#who">참여 대상</a><a href="#how">면담 안내</a><a href="#apply" class="applyjump">참여 신청</a></nav>
     </div>
     <div class="hero">
@@ -418,7 +421,7 @@ footer{background:#e8eee8;padding:27px 0}
   </section>
 </main>
 <footer>
-  <div class="wrap copyright"><div><b>한국외국어대학교 교육대학원</b> 상담심리전공<br>연구책임자 백근영 부교수</div><a href="#top">맨 위로</a></div>
+  <div class="wrap copyright"><div><b>한국외국어대학교</b><br>일반대학원 심리학과 상담심리전공 <span class="divider">/</span> <span class="second">교육대학원 상담심리전공</span><br>연구책임자 백근영 부교수</div><a href="#top">맨 위로</a></div>
 </footer>
 <script>
 'use strict';
